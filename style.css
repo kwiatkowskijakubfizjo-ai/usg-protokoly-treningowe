@@ -100,34 +100,42 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .tile.is-soon { opacity: .45; cursor: default; }
 .tile.is-soon .tile__body { border-top-color: #2a2b1c; }
 
-/* powrót do listy protokołów: subtelna strzałka w żółtym nagłówku menu */
-.menu__back {
-  flex: none; display: grid; place-items: center;
-  width: 28px; height: 28px; margin-left: 10px; border-radius: 50%;
-  color: var(--black); opacity: .45; text-decoration: none; transition: opacity .15s, background .15s;
-}
-.menu__back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.menu__back:hover, .menu__back:focus-visible { opacity: 1; background: rgba(0,0,0,.08); }
-
-/* ---------- MENU ---------- */
+/* ---------- MENU ----------
+   Nad listą sekcji: przycisk powrotu (sama strzałka) i nazwa protokołu,
+   oba w tym samym stylu co zakładki Obraz / Nagranie. Lista sekcji to osobny panel. */
 .menu {
-  background: var(--panel);
-  border-radius: var(--radius);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  gap: var(--gap);
   min-height: 0;
 }
-.menu nav { flex: 1; min-height: 0; display: flex; }
-.menu__head { background: var(--yellow); color: var(--black); flex: none; display: flex; align-items: center; }
-.menu__head .menu__title { flex: 1; min-width: 0; padding-left: 6px; }
+.menu__head { flex: none; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.menu__back {
+  flex: none; display: grid; place-items: center;
+  width: 40px; height: 38px; border-radius: 999px;
+  background: var(--panel); color: var(--muted); text-decoration: none;
+  transition: color .15s;
+}
+.menu__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.menu__back:hover, .menu__back:focus-visible { color: var(--text); }
 .menu__title {
   font-family: var(--head);
   font-weight: 900;
-  font-size: 15px;
-  letter-spacing: .01em;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  line-height: 20px;
   margin: 0;
-  padding: 22px 18px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--yellow); color: var(--black);
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.menu nav {
+  flex: 1; min-height: 0; display: flex;
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 .menu__toggle { display: none; }
 .menu__list {
@@ -136,6 +144,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   overflow-y: auto;
 }
 .menu__list li { flex: 1 1 0; display: flex; min-height: 44px; }
+.menu__list li:first-child a { border-top: 0; }
 .menu__list a {
   flex: 1;
   display: flex; align-items: center;
@@ -419,7 +428,6 @@ a.tile:hover .tile__cover img { opacity: 1; }
 /* ---------- NISKIE EKRANY LAPTOPA (np. 1280×650 z paskami przeglądarki) ---------- */
 @media (max-height: 720px) {
   :root { --gap: 10px; --fs: 13.5px; --side-w: 320px; --pad-y: 32px; --pad-x: 40px; }
-  .menu__title { padding: 16px 18px; font-size: 14px; }
   .menu__list a { font-size: 12.5px; }
   .card__body { padding: 11px 16px; }
   .obraz { --fs-leg: 13.5px; }
@@ -438,12 +446,11 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .tile__body { padding: 12px 14px 14px; }
   .view { flex: none; }
   .menu { position: sticky; top: 0; z-index: 10; }
-  .menu__head { display: flex; align-items: center; justify-content: space-between; }
-  .menu__title { font-size: 13px; padding: 14px 16px; }
+  .menu { gap: 8px; }
   .menu__toggle {
     display: flex; align-items: center; gap: 6px;
-    background: var(--black); color: var(--yellow);
-    border: 0; border-radius: 999px; margin-right: 10px;
+    background: var(--panel); color: var(--text); margin-left: auto;
+    border: 0; border-radius: 999px;
     padding: 8px 12px; font: 900 13px var(--head); cursor: pointer;
   }
   .menu__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
