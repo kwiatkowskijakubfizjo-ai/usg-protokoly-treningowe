@@ -225,7 +225,8 @@
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
     var os = s.obraz && s.obraz.os;
     $("hint-os").hidden = !!s.wkrotce || !os;
-    $("hint-os-text").innerHTML = os ? "<p>" + fmt(os) + "</p>" : "";
+    // "os" może być tekstem albo listą linii
+    $("hint-os-text").innerHTML = os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : "";
     var showInfo = !s.wkrotce;
     $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);

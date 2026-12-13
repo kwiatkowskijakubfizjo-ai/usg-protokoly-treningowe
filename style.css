@@ -299,13 +299,13 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .obraz__frame--foto { width: calc(var(--img-h) * .55); }
 .obraz__frame--usg  { width: calc(var(--img-h) * 1.45); }
 /* przycięcie: wewnątrz leży cała grafika 2:1, przesunięta tak, żeby było widać właściwą część */
-.obraz__frame--foto, .obraz__frame--usg { overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
+.obraz__frame--foto { overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
+/* panel USG nie przycina warstwy (podpowiedzi opisów mogą wychodzić poza panel) – przycinany jest tylko obraz */
+.obraz__frame--usg img { clip-path: inset(0 0 0 27.5% round 0 0 var(--radius) var(--radius)); }
 .obraz__full { position: absolute; top: 0; height: 100%; container-type: inline-size; }
 .obraz__frame--foto .obraz__full { left: 0; width: calc(2000% / 5.5); }
 .obraz__frame--usg  .obraz__full { left: calc(-550% / 14.5); width: calc(2000% / 14.5); }
 .obraz__full img { display: block; width: 100%; height: 100%; max-width: none; }
-/* podpowiedzi opisów mogą wychodzić poza panel USG */
-.obraz__frame--usg:has(.lab:hover, .lab:focus-visible, .lab.is-pinned) { overflow: visible; }
 
 /* ---------- WARSTWA OPISÓW ---------- */
 .labels { position: absolute; inset: 0; pointer-events: none; }
