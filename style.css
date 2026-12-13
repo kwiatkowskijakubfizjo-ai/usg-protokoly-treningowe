@@ -15,7 +15,7 @@
   --pad-y: 48px;   /* margines od góry i dołu ekranu */
   --pad-x: 56px;   /* margines od lewej i prawej krawędzi ekranu */
   --head: "Lato", "Segoe UI", Arial, sans-serif;
-  --body: "Sanchez", Georgia, serif;
+  --body: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 * { box-sizing: border-box; }
