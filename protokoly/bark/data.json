@@ -214,7 +214,9 @@
       },
       "nagranie": {
         "kadr": "img/03-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=Us_8gKPbrdk",
+        "od": "4:13",
+        "do": "4:49"
       }
     },
     {
@@ -287,7 +289,9 @@
       },
       "nagranie": {
         "kadr": "img/04-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=Us_8gKPbrdk",
+        "od": "5:26",
+        "do": "9:02"
       }
     },
     {
@@ -387,7 +391,9 @@
       },
       "nagranie": {
         "kadr": "img/05-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=xVSCA7b_QQI",
+        "od": "0:41",
+        "do": "4:23"
       }
     },
     {
@@ -444,7 +450,9 @@
       },
       "nagranie": {
         "kadr": "img/06-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=xVSCA7b_QQI",
+        "od": "8:50",
+        "do": "13:07"
       }
     },
     {
