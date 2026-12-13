@@ -416,6 +416,17 @@
       if (b) openNote(b);
     });
     $("btn-note").addEventListener("click", function (e) { e.stopPropagation(); closeInfo(); openNote(this); });
+    // 2× klik w ikonę skrótów: przyciski od „Oś” w prawo zwijają się do samych ikon (zapamiętane)
+    var topbar = document.querySelector("#protocol .topbar");
+    function setCompact(on) {
+      topbar.classList.toggle("is-compact", on);
+      try { localStorage.setItem("usg-pasek-ikony", on ? "1" : "0"); } catch (e) {}
+    }
+    try { if (localStorage.getItem("usg-pasek-ikony") === "1") topbar.classList.add("is-compact"); } catch (e) {}
+    topbar.querySelector(".hint__btn--icon").addEventListener("dblclick", function (e) {
+      e.preventDefault();
+      setCompact(!topbar.classList.contains("is-compact"));
+    });
     // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
       h.querySelector(".hint__btn").addEventListener("click", function (e) {

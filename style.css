@@ -231,6 +231,10 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .hint__pop--short { width: max-content; max-width: 360px; }
 /* Skróty: sama ikona */
 .hint__btn.hint__btn--icon { padding: 9px 13px; gap: 0; }
+/* pasek przycisków zwinięty (2× klik w ikonę skrótów): same ikony; tekst ukryty tylko wizualnie */
+.topbar.is-compact .btxt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topbar.is-compact .hint__btn, .topbar.is-compact .toggle { padding-left: 13px; padding-right: 13px; gap: 0; }
+.topbar.is-compact .toggle { gap: 8px; }
 /* suwak wł. / wył. */
 .toggle__switch {
   position: relative; flex: none;

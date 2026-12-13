@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=58">
+  <link rel="stylesheet" href="style.css?v=59">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -69,28 +69,29 @@
           <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: →"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5L21 7.5V16.5L15.5 13.5"/></svg>Nagranie</a>
         </div>
         <div class="hint hint--info" id="hint-os" hidden>
-          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12H20.5M7 8.5L3.5 12L7 15.5M17 8.5L20.5 12L17 15.5"/></svg>Oś</button>
+          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12H20.5M7 8.5L3.5 12L7 15.5M17 8.5L20.5 12L17 15.5"/></svg><span class="btxt">Oś</span></button>
           <div class="hint__pop hint__pop--text hint__pop--short" id="hint-os-text"></div>
         </div>
         <button class="toggle" id="toggle-labels" type="button" aria-pressed="true" title="Pokaż / ukryj opisy na obrazie (O)" hidden>
-          <svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V5C3.5 4.2 4.2 3.5 5 3.5H12L20.5 12L12 20.5Z"/><circle cx="8" cy="8" r="1.5"/></svg>Opisy<span class="toggle__switch" aria-hidden="true"></span>
+          <svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V5C3.5 4.2 4.2 3.5 5 3.5H12L20.5 12L12 20.5Z"/><circle cx="8" cy="8" r="1.5"/></svg><span class="btxt">Opisy</span><span class="toggle__switch" aria-hidden="true"></span>
         </button>
         <div class="hint hint--info" id="hint-pw" hidden>
-          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="3.5" height="10.5" rx="1.75"/><rect x="4" y="12" width="15" height="3.5" rx="1.75"/><path d="M6.5 15.5V21.5M17 15.5V21.5M6.5 19H17"/></svg>PW pacjenta</button>
+          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="3.5" height="10.5" rx="1.75"/><rect x="4" y="12" width="15" height="3.5" rx="1.75"/><path d="M6.5 15.5V21.5M17 15.5V21.5M6.5 19H17"/></svg><span class="btxt">PW pacjenta</span></button>
           <div class="hint__pop hint__pop--text" id="hint-pw-text"></div>
         </div>
         <div class="hint hint--info" id="hint-badanie" hidden>
-          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5V3C12 1.9 12.9 1.5 14 1.5H17"/><rect x="9.5" y="4.5" width="5" height="7.5" rx="1.5"/><path d="M9.5 11L6.5 14.5V19.5C6.5 20.1 6.9 20.5 7.5 20.5H16.5C17.1 20.5 17.5 20.1 17.5 19.5V14.5L14.5 11"/><path d="M8.5 17.5H15.5"/></svg>Badanie</button>
+          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5V3C12 1.9 12.9 1.5 14 1.5H17"/><rect x="9.5" y="4.5" width="5" height="7.5" rx="1.5"/><path d="M9.5 11L6.5 14.5V19.5C6.5 20.1 6.9 20.5 7.5 20.5H16.5C17.1 20.5 17.5 20.1 17.5 19.5V14.5L14.5 11"/><path d="M8.5 17.5H15.5"/></svg><span class="btxt">Badanie</span></button>
           <div class="hint__pop hint__pop--text" id="hint-badanie-text"></div>
         </div>
-        <button class="hint__btn note-btn" id="btn-note" type="button" title="Notatka do tej sekcji" hidden><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6.5C5.4 3.5 4.5 4.4 4.5 5.5V18.5C4.5 19.6 5.4 20.5 6.5 20.5H17.5C18.6 20.5 19.5 19.6 19.5 18.5V11"/><path d="M8 9H11M8 13H13M8 17H15"/><path d="M18.3 2.8L20.2 4.7L14.5 10.4L12 11L12.6 8.5Z"/></svg>Notatka</button>
+        <button class="hint__btn note-btn" id="btn-note" type="button" title="Notatka do tej sekcji" hidden><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6.5C5.4 3.5 4.5 4.4 4.5 5.5V18.5C4.5 19.6 5.4 20.5 6.5 20.5H17.5C18.6 20.5 19.5 19.6 19.5 18.5V11"/><path d="M8 9H11M8 13H13M8 17H15"/><path d="M18.3 2.8L20.2 4.7L14.5 10.4L12 11L12.6 8.5Z"/></svg><span class="btxt">Notatka</span></button>
         <div class="hint">
-          <button class="hint__btn hint__btn--icon" type="button" aria-label="Skróty klawiszowe" title="Skróty klawiszowe"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10H6.01M10 10H10.01M14 10H14.01M18 10H18.01M7.5 14H16.5"/></svg></button>
+          <button class="hint__btn hint__btn--icon" type="button" aria-label="Skróty klawiszowe" title="Skróty klawiszowe (2× klik: same ikony / pełne przyciski)"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10H6.01M10 10H10.01M14 10H14.01M18 10H18.01M7.5 14H16.5"/></svg></button>
           <ul class="hint__pop">
             <li><span><kbd>↑</kbd><kbd>↓</kbd></span> poprzednia / następna sekcja</li>
             <li><span><kbd>←</kbd><kbd>→</kbd></span> obraz / nagranie</li>
             <li><span><kbd>0</kbd>–<kbd>8</kbd></span> skok do sekcji</li>
             <li><span><kbd>W</kbd></span> wprowadzenie</li>
+            <li><span>2× klik</span> w tę ikonę: same ikony / pełne przyciski</li>
             <li><span><kbd>O</kbd></span> pokaż / ukryj opisy na obrazie</li>
             <li><span><kbd>Backspace</kbd></span> wszystkie protokoły</li>
           </ul>
@@ -107,6 +108,6 @@
     <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=49"></script>
+  <script src="app.js?v=50"></script>
 </body>
 </html>
