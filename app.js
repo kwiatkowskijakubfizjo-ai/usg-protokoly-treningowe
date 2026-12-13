@@ -210,13 +210,13 @@
     tO.href = base() + s.id;
     tN.href = base() + s.id + "/nagranie";
     tO.hidden = tN.hidden = !!s.wkrotce;
-    $("toggle-labels").hidden = !!s.wkrotce || tab !== "obraz";
+    $("toggle-labels").hidden = !!s.wkrotce;
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
     var os = s.obraz && s.obraz.os;
-    $("hint-os").hidden = !!s.wkrotce || tab !== "obraz" || !os;
+    $("hint-os").hidden = !!s.wkrotce || !os;
     $("hint-os-text").innerHTML = os ? "<p>" + fmt(os) + "</p>" : "";
-    var showInfo = !s.wkrotce && tab === "nagranie";
+    var showInfo = !s.wkrotce;
     $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
     $("hint-pw-text").innerHTML =
