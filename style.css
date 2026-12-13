@@ -388,6 +388,22 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toc a:hover { background: #222314; color: var(--yellow); }
 .toc a.is-soon { color: var(--muted); opacity: .6; }
 .toc__nr { flex: none; min-width: 1.4em; color: var(--yellow); font-weight: 700; }
+/* poziom opanowania w spisie treści */
+.toc__row { display: flex; align-items: center; gap: 12px; }
+.toc__row > a { flex: 1; min-width: 0; }
+.lvl { flex: none; display: flex; gap: 4px; }
+.lvl__b {
+  font: 900 11px var(--head); text-transform: uppercase; letter-spacing: .04em;
+  background: var(--panel-2, #222314); color: var(--muted);
+  border: 0; border-radius: 999px; padding: 6px 11px; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lvl__b:hover { color: var(--text); }
+.lvl__b[aria-pressed="true"] { color: var(--black); }
+.lvl__b--0[aria-pressed="true"] { background: #ff6b5e; }
+.lvl__b--1[aria-pressed="true"] { background: #ffa83a; }
+.lvl__b--2[aria-pressed="true"] { background: var(--yellow); }
+.lvl__b--3[aria-pressed="true"] { background: #5fd17a; }
 .soon strong { display: block; font-family: var(--head); font-size: 22px; color: var(--yellow); margin-bottom: 6px; }
 
 /* ---------- LIGHTBOX ---------- */
@@ -475,6 +491,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .obraz__frame--usg { aspect-ratio: 1450 / 1000; }
   .obraz__os { top: 6px; left: calc(27.5% + 8px); font-size: 11px; }
   .toggle { padding: 8px 14px; }
+  .toc__row { flex-wrap: wrap; gap: 4px 12px; padding-bottom: 6px; }
+  .lvl { flex-wrap: wrap; padding-left: 10px; }
   .legend { flex: none; min-height: 0; }
 
   .nagranie { height: auto; grid-template-columns: 1fr; }

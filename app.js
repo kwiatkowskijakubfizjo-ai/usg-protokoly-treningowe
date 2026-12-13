@@ -175,11 +175,30 @@
       "</div>";
   }
 
-  // sekcja 0: wprowadzenie (tekst z "tresc" + automatyczny spis treści)
+  // poziom opanowania każdej sekcji (zapamiętany w przeglądarce, osobno dla każdego protokołu)
+  var LEVELS = ["Słabo", "Średnio", "Dobrze", "Bardzo dobrze"];
+  function getLevels() {
+    try { return JSON.parse(localStorage.getItem("usg-poziom-" + pid)) || {}; } catch (e) { return {}; }
+  }
+  function setLevel(id, lvl) {
+    var all = getLevels();
+    if (all[id] === lvl) delete all[id]; else all[id] = lvl;   // ponowne kliknięcie czyści wybór
+    try { localStorage.setItem("usg-poziom-" + pid, JSON.stringify(all)); } catch (e) {}
+    return all[id];
+  }
+  function levelsHtml(id, cur) {
+    return '<div class="lvl" role="group" aria-label="Poziom opanowania">' + LEVELS.map(function (name, i) {
+      return '<button type="button" class="lvl__b lvl__b--' + i + '" data-sec="' + id + '" data-lvl="' + i + '" aria-pressed="' + (cur === i) + '">' + name + "</button>";
+    }).join("") + "</div>";
+  }
+
+  // sekcja 0: wprowadzenie (tekst z "tresc" + automatyczny spis treści z poziomem opanowania)
   function viewIntro(s) {
+    var lv = getLevels();
     var toc = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
-      return '<li><a href="' + base() + x.id + '"' + (x.wkrotce ? ' class="is-soon"' : "") + ">" +
-        '<span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></li>";
+      return '<li class="toc__row"><a href="' + base() + x.id + '"' + (x.wkrotce ? ' class="is-soon"' : "") + ">" +
+        '<span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a>" +
+        (x.wkrotce ? "" : levelsHtml(x.id, lv[x.id])) + "</li>";
     }).join("");
     return '<section class="card intro">' +
       '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
@@ -306,6 +325,12 @@
     var lb = $("lightbox"), img = lb.querySelector("img"), lbFrame = $("lightbox-frame");
     document.addEventListener("click", function (e) {
       var t = e.target;
+      var lvl = t.closest && t.closest(".lvl__b");
+      if (lvl) {
+        var cur = setLevel(lvl.dataset.sec, +lvl.dataset.lvl);
+        Array.prototype.forEach.call(lvl.parentNode.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.lvl === cur)); });
+        return;
+      }
       var lab = t.closest && t.closest(".lab");
       if (lab) {
         // kliknięcie / dotknięcie opisu przypina podpowiedź (na ekranach dotykowych nie ma najechania)
