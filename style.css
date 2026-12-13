@@ -221,6 +221,11 @@ a.tile:hover .tile__cover img { opacity: 1; }
 /* przełącznik przy prawej krawędzi, tuż na lewo od „Skróty” */
 .topbar .toggle:not([hidden]) { margin-left: auto; }
 .topbar .toggle:not([hidden]) ~ .hint { margin-left: 0; }
+/* Oś stoi tuż na lewo od Opisów; cała grupa przy prawej krawędzi */
+.hint--info:not([hidden]) ~ .toggle { margin-left: 0; }
+.hint__pop--short { width: max-content; max-width: 360px; }
+/* Skróty: sama ikona */
+.hint__btn.hint__btn--icon { padding: 9px 13px; gap: 0; }
 /* suwak wł. / wył. */
 .toggle__switch {
   position: relative; flex: none;

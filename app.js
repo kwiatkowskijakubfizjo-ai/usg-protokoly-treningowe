@@ -132,7 +132,6 @@
         '<div class="obraz__frame">' +
           '<img class="zoomable" src="' + esc(src(pid, o.grafika)) + '" alt="Ustawienie głowicy i obraz USG: ' +
             esc(plain(s.tytul)) + '">' +
-          (o.os ? '<span class="obraz__os">' + fmt(o.os) + "</span>" : "") +
           '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
         "</div>" +
       "</figure>" +
@@ -213,6 +212,10 @@
     tO.hidden = tN.hidden = !!s.wkrotce;
     $("toggle-labels").hidden = !!s.wkrotce || tab !== "obraz";
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
+    // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
+    var os = s.obraz && s.obraz.os;
+    $("hint-os").hidden = !!s.wkrotce || tab !== "obraz" || !os;
+    $("hint-os-text").innerHTML = os ? "<p>" + fmt(os) + "</p>" : "";
     var showInfo = !s.wkrotce && tab === "nagranie";
     $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
