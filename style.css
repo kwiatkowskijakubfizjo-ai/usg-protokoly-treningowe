@@ -203,8 +203,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
 /* ---------- OBRAZ (jak slajd w PDF-ie) ---------- */
 /* JEDNA GRAFIKA, STAŁY WYMIAR: 2000 × 1000 px (2:1)
      lewe 550 px = zdjęcia (głowica + prowadzący), prawe 1450 px = USG z opisami.
-   Ramka wypełnia całe miejsce między zakładkami a legendą; grafika jest do niej
-   dopasowana (bez przycinania) i przyklejona do lewej, nadmiar to czarne tło. */
+   Obszar między zakładkami a legendą jest dla grafiki; sama grafika ma zawsze
+   proporcje 2:1, jest przyklejona do lewej i ma zaokrąglone wszystkie 4 rogi. */
 .obraz {
   --ar: 2;             /* 2000 / 1000 */
   --photo-part: .275;  /* 550 / 2000  */
@@ -218,9 +218,13 @@ a.tile:hover .tile__cover img { opacity: 1; }
   flex: 1; min-height: 0;
   margin: 0; position: relative;
   container-type: size;
-  border-radius: var(--radius); overflow: hidden; background: #000;
+  display: flex; align-items: center;
 }
-.obraz__stage img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.obraz__stage img {
+  --img-h: min(100cqh, 100cqw / var(--ar));
+  height: var(--img-h); width: calc(var(--img-h) * var(--ar)); max-width: none;
+  border-radius: var(--radius);
+}
 /* „oś krótka” w lewym górnym rogu części USG */
 .obraz__stage figcaption {
   --img-h: min(100cqh, 100cqw / var(--ar));
@@ -322,7 +326,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .tab { flex: 1; text-align: center; }
 
   .obraz { height: auto; }
-  .obraz__stage { flex: none; container-type: normal; aspect-ratio: 2 / 1; }
+  .obraz__stage { flex: none; container-type: normal; }
+  .obraz__stage img { width: 100%; height: auto; }
   .obraz__stage figcaption { top: 6px; left: calc(27.5% + 8px); font-size: 11px; }
   .legend { height: auto; }
 
