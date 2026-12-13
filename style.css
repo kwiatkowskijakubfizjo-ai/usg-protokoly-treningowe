@@ -427,6 +427,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .note.is-empty { color: var(--muted); }
+.note.has-note { width: auto; cursor: pointer; font: 900 11px var(--head); text-transform: uppercase; letter-spacing: .05em; color: var(--black); background: var(--yellow); border-radius: 999px; padding: 6px 14px; }
 /* przycisk „Notatka” w pasku przycisków; żółta kropka = do tej sekcji jest już notatka */
 .note-btn { cursor: pointer; position: relative; }
 .note-btn[hidden] { display: none; }

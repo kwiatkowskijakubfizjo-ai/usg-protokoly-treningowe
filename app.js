@@ -208,8 +208,8 @@
         '<td class="toc__name"><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></td>" +
         cells +
         '<td class="toc__note">' + (x.wkrotce ? "" :
-          '<button type="button" class="note' + (notes[x.id] ? "" : " is-empty") + '" data-sec="' + x.id + '" aria-label="Notatka do sekcji ' + x.id + '">' +
-          esc(notes[x.id] || "Dodaj notatkę…") + "</button>") + "</td></tr>";
+          '<button type="button" class="note' + (notes[x.id] ? " has-note" : " is-empty") + '" data-sec="' + x.id + '" aria-label="Notatka do sekcji ' + x.id + '">' +
+          (notes[x.id] ? "Pokaż" : "Dodaj notatkę…") + "</button>") + "</td></tr>";
     }).join("");
     return '<section class="card intro">' +
       '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
@@ -400,8 +400,10 @@
       var v = nbText.value.trim();
       setNote(nbBtn.dataset.sec, v);
       if (nbBtn.classList.contains("note")) {          // pole w spisie treści
-        nbBtn.textContent = v || "Dodaj notatkę…";
+        // treści notatki nie pokazujemy w tabeli – tylko „Pokaż”, gdy notatka istnieje
+        nbBtn.textContent = v ? "Pokaż" : "Dodaj notatkę…";
         nbBtn.classList.toggle("is-empty", !v);
+        nbBtn.classList.toggle("has-note", !!v);
       } else {                                          // przycisk „Notatka” w pasku przycisków
         nbBtn.classList.toggle("has-note", !!v);
       }
@@ -461,6 +463,11 @@
         return;
       }
       if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
+      if (k === "w" && data) {                                                         // W: wprowadzenie
+        var intro = data.sekcje.find(function (x) { return x.wstep; });
+        if (intro) location.hash = base() + intro.id;
+        return;
+      }
       if (/^[0-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
         location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
       }
