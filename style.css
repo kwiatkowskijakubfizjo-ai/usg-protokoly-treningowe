@@ -199,7 +199,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .hint__pop--text p { margin: 0 0 10px; } .hint__pop--text p:last-child { margin: 0; }
 /* schemat pozycji wyjściowej pacjenta (PW pacjenta) */
 .hint__fig { display: flex; justify-content: center; margin: 0 0 12px; }
-.hint__img { display: block; width: auto; height: min(360px, 52vh); max-width: 100%; aspect-ratio: 438 / 430; object-fit: contain; }
+.hint__img { display: block; width: auto; height: min(360px, 52vh); max-width: 100%; aspect-ratio: 438 / 448; object-fit: contain; }
 .hint--info:not([hidden]) { margin-left: auto; }
 .hint--info:not([hidden]) ~ .hint { margin-left: 0; }
 .hint--info:not([hidden]) ~ .hint--info:not([hidden]) { margin-left: 0; }
