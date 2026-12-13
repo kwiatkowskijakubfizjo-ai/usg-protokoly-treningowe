@@ -1,5 +1,5 @@
 {
-  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie. Opisy na obrazie USG to osobna warstwa: 'etykiety' w sekcji 'obraz'. Każda etykieta: t = tekst (lub * dla gwiazdki), x i y = środek w % szerokości i wysokości grafiki 2000x1000, rozm = względny rozmiar napisu (domyślnie 1), opis = pełna nazwa pokazywana po najechaniu, kolor (tylko dla *) = zolty lub bialy. Grafiki 'obraz' są czyste, bez wpisanych opisów.",
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Dla YouTube można dodać 'od' i 'do' (np. \"0:31\", \"2:43\" albo liczba sekund) - film zagra tylko ten fragment. Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie. Opisy na obrazie USG to osobna warstwa: 'etykiety' w sekcji 'obraz'. Każda etykieta: t = tekst (lub * dla gwiazdki), x i y = środek w % szerokości i wysokości grafiki 2000x1000, rozm = względny rozmiar napisu (domyślnie 1), opis = pełna nazwa pokazywana po najechaniu, kolor (tylko dla *) = zolty lub bialy. Grafiki 'obraz' są czyste, bez wpisanych opisów.",
   "tytul": "BARK - PROTOKÓŁ TRENINGOWY",
   "sekcje": [
     {
@@ -70,7 +70,9 @@
       },
       "nagranie": {
         "kadr": "img/01-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=Us_8gKPbrdk",
+        "od": "0:31",
+        "do": "2:43"
       }
     },
     {

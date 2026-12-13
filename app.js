@@ -73,12 +73,24 @@
   }
 
   // ---------- wideo ----------
+  // "1:05" / "0:31" / "95" -> sekundy (0, gdy puste)
+  function secs(x) {
+    if (x == null || x === "") return 0;
+    var parts = String(x).split(":").map(Number);
+    if (parts.some(isNaN)) return 0;
+    return parts.reduce(function (acc, v) { return acc * 60 + v; }, 0);
+  }
+
   function videoHtml(n) {
     var v = (n && n.wideo) || "";
     var poster = n && n.kadr ? esc(src(pid, n.kadr)) : "";
     var yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     if (yt) {
-      return '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] +
+      var q = "?rel=0&playsinline=1";
+      var t0 = secs(n.od), t1 = secs(n["do"]);
+      if (t0) q += "&start=" + t0;
+      if (t1) q += "&end=" + t1;
+      return '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + q +
         '" title="Nagranie" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     }
     var vm = v.match(/vimeo\.com\/(?:video\/)?(\d+)/);
