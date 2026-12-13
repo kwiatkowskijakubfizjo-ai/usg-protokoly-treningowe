@@ -208,8 +208,8 @@
         '<td class="toc__name"><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></td>" +
         cells +
         '<td class="toc__note">' + (x.wkrotce ? "" :
-          '<input class="note" type="text" data-sec="' + x.id + '" placeholder="Dodaj notatkę…" aria-label="Notatka do sekcji ' + x.id +
-          '" value="' + esc(notes[x.id] || "") + '">') + "</td></tr>";
+          '<button type="button" class="note' + (notes[x.id] ? "" : " is-empty") + '" data-sec="' + x.id + '" aria-label="Notatka do sekcji ' + x.id + '">' +
+          esc(notes[x.id] || "Dodaj notatkę…") + "</button>") + "</td></tr>";
     }).join("");
     return '<section class="card intro">' +
       '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
@@ -375,9 +375,33 @@
       }
     });
     $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
-    // notatki w spisie treści zapisują się w trakcie pisania
-    $("view").addEventListener("input", function (e) {
-      if (e.target.classList.contains("note")) setNote(e.target.dataset.sec, e.target.value.trim());
+    // notatki: kliknięcie pola otwiera większe okno; tekst zapisuje się w trakcie pisania
+    var nb = $("notebox"), nbText = $("notebox-text"), nbBtn = null;
+    function openNote(btn) {
+      nbBtn = btn;
+      var sec = data.sekcje.find(function (x) { return String(x.id) === btn.dataset.sec; });
+      $("notebox-title").textContent = "Notatka – " + sec.id + ". " + plain(sec.tytul);
+      nbText.value = getNotes()[sec.id] || "";
+      nb.hidden = false;
+      nbText.focus();
+    }
+    function closeNote() {
+      if (nb.hidden) return;
+      nb.hidden = true;
+      if (nbBtn) nbBtn.focus();
+    }
+    nbText.addEventListener("input", function () {
+      var v = nbText.value.trim();
+      setNote(nbBtn.dataset.sec, v);
+      nbBtn.textContent = v || "Dodaj notatkę…";
+      nbBtn.classList.toggle("is-empty", !v);
+    });
+    $("notebox-close").addEventListener("click", closeNote);
+    nb.addEventListener("click", function (e) { if (e.target === nb) closeNote(); });
+    nb.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeNote(); } });
+    $("view").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".note");
+      if (b) openNote(b);
     });
     // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {

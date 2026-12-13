@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=51">
+  <link rel="stylesheet" href="style.css?v=54">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -35,6 +35,17 @@
   </div>
 
   <!-- PROTOKÓŁ -->
+  <!-- okno notatki (spis treści we wprowadzeniu) -->
+  <div class="notebox" id="notebox" hidden role="dialog" aria-modal="true" aria-labelledby="notebox-title">
+    <div class="card notebox__card">
+      <div class="card__head"><span class="card__label" id="notebox-title">Notatka</span></div>
+      <div class="card__body">
+        <textarea id="notebox-text" placeholder="Wpisz notatkę…"></textarea>
+        <div class="notebox__foot"><span class="notebox__hint">Zapisuje się automatycznie</span><button type="button" class="notebox__close" id="notebox-close">Gotowe</button></div>
+      </div>
+    </div>
+  </div>
+
   <div class="app" id="protocol" hidden>
     <!-- MENU 1-8 -->
     <aside class="menu" id="menu">
@@ -94,6 +105,6 @@
     <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=46"></script>
+  <script src="app.js?v=47"></script>
 </body>
 </html>

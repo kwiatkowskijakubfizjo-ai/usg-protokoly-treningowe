@@ -387,11 +387,12 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toc { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
 .toc th {
   font: 900 11px var(--head); text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
-  text-align: center; padding: 0 6px 4px; white-space: nowrap;
+  text-align: center; padding: 0 14px 6px; white-space: nowrap;
 }
 .toc th.toc__name, .toc th.toc__note { text-align: left; }
 .toc th.toc__name { padding-left: 10px; }
-.toc td { padding: 0 6px; vertical-align: middle; }
+.toc td { padding: 0 14px; vertical-align: middle; }
+.toc td.toc__name { padding-right: 28px; }
 .toc tbody tr:hover td { background: #1b1c10; }
 .toc tbody td:first-child { border-radius: 10px 0 0 10px; }
 .toc tbody td:last-child { border-radius: 0 10px 10px 0; }
@@ -401,7 +402,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toc__nr { flex: none; min-width: 1.4em; color: var(--yellow); font-weight: 700; }
 .toc__lv { width: 1%; text-align: center; }
 .toc th.toc__lv { width: 1%; }
-.toc__note { width: 30%; }
+.toc__note { width: 20%; }
+.toc td.toc__note { max-width: 0; }   /* długa notatka nie rozpycha kolumny (skraca się wielokropkiem) */
 /* pole wyboru: puste kółko; zaznaczone wypełnia się kolorem poziomu */
 .chk {
   display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; cursor: pointer;
@@ -419,11 +421,30 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toc__lv--2 { color: var(--yellow) !important; }
 .toc__lv--3 { color: #7ddc94 !important; }
 .note {
-  width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; color: var(--text);
+  display: block; width: 100%; box-sizing: border-box; text-align: left; cursor: text;
+  font: inherit; font-size: 13px; color: var(--text);
   background: #222314; border: 1px solid transparent; border-radius: 8px; padding: 6px 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.note::placeholder { color: var(--muted); opacity: .7; }
-.note:focus { outline: none; border-color: var(--yellow); }
+.note.is-empty { color: var(--muted); }
+.note:hover, .note:focus-visible { border-color: var(--yellow); outline: none; }
+/* większe okno do pisania notatki */
+.notebox { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.notebox[hidden] { display: none; }
+.notebox__card { width: min(640px, 100%); display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.notebox__card .card__label { white-space: normal; }
+.notebox textarea {
+  display: block; width: 100%; box-sizing: border-box; height: min(320px, 50vh); resize: vertical;
+  font: inherit; font-size: 14px; line-height: 1.5; color: var(--text);
+  background: #222314; border: 1px solid #3a3b28; border-radius: 10px; padding: 12px 14px;
+}
+.notebox textarea:focus { outline: none; border-color: var(--yellow); }
+.notebox__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.notebox__hint { font-size: 12px; color: var(--muted); }
+.notebox__close {
+  font: 900 13px var(--head); text-transform: uppercase; letter-spacing: .05em;
+  background: var(--yellow); color: var(--black); border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer;
+}
 .soon strong { display: block; font-family: var(--head); font-size: 22px; color: var(--yellow); margin-bottom: 6px; }
 
 /* ---------- LIGHTBOX ---------- */
