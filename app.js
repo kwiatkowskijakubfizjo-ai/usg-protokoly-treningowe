@@ -212,9 +212,12 @@
     $("toggle-labels").hidden = !!s.wkrotce || tab !== "obraz";
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     var showInfo = !s.wkrotce && tab === "nagranie";
-    $("hint-pw").hidden = !(showInfo && s.pozycja);
+    $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
-    $("hint-pw-text").innerHTML = "<p>" + fmt(s.pozycja || "") + "</p>";
+    $("hint-pw-text").innerHTML =
+      (s.pozycja_obraz ? '<img class="hint__img" src="' + esc(src(pid, s.pozycja_obraz)) +
+        '" alt="Schemat pozycji wyjściowej pacjenta">' : "") +
+      (s.pozycja ? "<p>" + fmt(s.pozycja) + "</p>" : "");
     $("hint-badanie-text").innerHTML = paras(s.badanie);
     closeInfo();
     tO.setAttribute("aria-selected", String(tab === "obraz"));
