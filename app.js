@@ -65,7 +65,7 @@
         "</span>";
       return "<li>" + (p.wkrotce
         ? '<div class="tile is-soon" aria-disabled="true">' + inner + "</div>"
-        : '<a class="tile" href="#/' + esc(p.id) + '/1">' + inner + "</a>") + "</li>";
+        : '<a class="tile" href="#/' + esc(p.id) + '">' + inner + "</a>") + "</li>";
     }).join("");
     $("home").hidden = false;
     $("protocol").hidden = true;
@@ -175,6 +175,19 @@
       "</div>";
   }
 
+  // sekcja 0: wprowadzenie (tekst z "tresc" + automatyczny spis treści)
+  function viewIntro(s) {
+    var toc = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
+      return '<li><a href="' + base() + x.id + '"' + (x.wkrotce ? ' class="is-soon"' : "") + ">" +
+        '<span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></li>";
+    }).join("");
+    return '<section class="card intro">' +
+      '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
+      '<div class="card__body">' + paras(s.tresc) +
+        '<h2 class="intro__h">Spis treści</h2><ol class="toc">' + toc + "</ol>" +
+      "</div></section>";
+  }
+
   function viewSoon(s) {
     return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
       "</strong>Ta część protokołu jest jeszcze w przygotowaniu.</div>";
@@ -197,7 +210,7 @@
   }
 
   function renderProtocol(sectionId, tab) {
-    var idx = data.sekcje.findIndex(function (s) { return s.id === sectionId; });
+    var idx = sectionId === null ? 0 : data.sekcje.findIndex(function (s) { return s.id === sectionId; });
     if (idx < 0) idx = 0;
     var s = data.sekcje[idx];
 
@@ -211,22 +224,23 @@
       if (+a.dataset.id === s.id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    $("menu-current").textContent = s.id + " / " + data.sekcje.length;
+    $("menu-current").textContent = s.id + " / " + data.sekcje[data.sekcje.length - 1].id;
     setMenuOpen(false);
 
     // zakładki
     var tO = $("tab-obraz"), tN = $("tab-nagranie");
     tO.href = base() + s.id;
     tN.href = base() + s.id + "/nagranie";
-    tO.hidden = tN.hidden = !!s.wkrotce;
-    $("toggle-labels").hidden = !!s.wkrotce;
+    var bare = !!(s.wkrotce || s.wstep);   // wprowadzenie i sekcje „w przygotowaniu”: bez zakładek i przycisków
+    tO.hidden = tN.hidden = bare;
+    $("toggle-labels").hidden = bare;
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
     var os = s.obraz && s.obraz.os;
-    $("hint-os").hidden = !!s.wkrotce || !os;
+    $("hint-os").hidden = bare || !os;
     // "os" może być tekstem albo listą linii
     $("hint-os-text").innerHTML = os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : "";
-    var showInfo = !s.wkrotce;
+    var showInfo = !bare;
     $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
     $("hint-pw-text").innerHTML =
@@ -239,7 +253,7 @@
     tN.setAttribute("aria-selected", String(tab === "nagranie"));
 
     // treść
-    $("view").innerHTML = s.wkrotce ? viewSoon(s) : tab === "nagranie" ? viewNagranie(s) : viewObraz(s);
+    $("view").innerHTML = s.wstep ? viewIntro(s) : s.wkrotce ? viewSoon(s) : tab === "nagranie" ? viewNagranie(s) : viewObraz(s);
 
     // poprzednia / następna (ta sama zakładka)
     var suffix = tab === "nagranie" ? "/nagranie" : "";
@@ -267,7 +281,7 @@
       window.scrollTo(0, 0);
       return;
     }
-    var sectionId = m[2] ? +m[2] : 1;
+    var sectionId = m[2] ? +m[2] : null;   // bez numeru: pierwsza sekcja (wprowadzenie)
     var tab = m[3] || "obraz";
 
     var ready = cache[p.id] ? Promise.resolve(cache[p.id]) : getJSON(src(p.id, "data.json"));
@@ -364,11 +378,11 @@
 
       if (onHome) {
         var p = /^[1-9]$/.test(k) && list.protokoly[+k - 1];
-        if (p && !p.wkrotce) location.hash = "#/" + p.id + "/1";
+        if (p && !p.wkrotce) location.hash = "#/" + p.id;
         return;
       }
       if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
-      if (/^[1-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
+      if (/^[0-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
         location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
       }
       // ← → : zakładki Obraz / Nagranie
