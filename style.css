@@ -214,7 +214,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toggle[hidden] { display: none; }
 /* przełącznik przy prawej krawędzi, tuż na lewo od „Skróty” */
 .topbar .toggle:not([hidden]) { margin-left: auto; }
-.topbar .toggle:not([hidden]) + .hint { margin-left: 0; }
+.topbar .toggle:not([hidden]) ~ .hint { margin-left: 0; }
 /* suwak wł. / wył. */
 .toggle__switch {
   position: relative; flex: none;
