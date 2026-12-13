@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 14 438 398" width="438" height="398" font-family="Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 -18 438 430" width="438" height="430" font-family="Arial, sans-serif">
   <defs>
     <linearGradient id="skin" x1="0" x2="1">
       <stop offset="0" stop-color="#b98a6e"/>
@@ -17,7 +17,8 @@
       <path d="M0 0L10 5L0 10z" fill="#ffed00"/>
     </marker>
   </defs>
-  <rect width="480" height="440" fill="#15160b"/>
+  <rect y="-40" width="480" height="480" fill="#15160b"/>
+  <text x="243" y="6" text-anchor="middle" fill="#ffed00" font-size="20" font-weight="700">Pozycja kelnera</text>
 
   <!-- taboret -->
   <g fill="#3a3b2e">
