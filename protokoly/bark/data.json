@@ -151,7 +151,8 @@
     {
       "id": 3,
       "tytul": "Brzuśce bicepsa pod ścięgnem końcowym mięśnia piersiowego większego",
-      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji.",
+      "pozycja_obraz": "img/01-pozycja.svg?v=5",
       "badanie": [
         "Głowica przyłożona jak do lokalizowania LHBT w bruździe w osi krótkiej.",
         "Śledzimy dystalnie LHB, aż dotrzemy do ścięgna końcowego PM.",
@@ -224,7 +225,8 @@
     {
       "id": 4,
       "tytul": "Interwał rotatorów w osi krótkiej",
-      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji.",
+      "pozycja_obraz": "img/01-pozycja.svg?v=5",
       "badanie": [
         "Głowicę ustawiamy tak jak do badania LHBT w bruździe międzyguzkowej w osi krótkiej.",
         "Potem jedziemy do góry i zatrzymujemy się w momencie, w którym guzek mniejszy znika, a widoczny jest nadal guzek większy.",
@@ -300,6 +302,7 @@
       "id": 5,
       "tytul": "Supraspinatus w osi krótkiej + subacromial-subdeltoid bursa",
       "pozycja": "Ramię w wyproście (ręka mniej więcej na linii pośladka). Taka pozycja „wyciąga” ścięgno SupraS spod wyrostka barkowego.",
+      "pozycja_obraz": "img/05-pozycja.svg?v=1",
       "badanie": [
         "Głowicę ustawiamy jak do badania LHBT w osi krótkiej, ale z uwzględnieniem zmiany pozycji kości ramiennej.",
         "Jeśli widzimy bruzdę, zjeżdżamy do boku, aby dobrze widzieć guzek większy.",
@@ -402,6 +405,7 @@
       "id": 6,
       "tytul": "Supraspinatus w osi długiej",
       "pozycja": "Ramię w wyproście (ręka mniej więcej na linii pośladka). Taka pozycja „wyciąga” ścięgno SupraS spod wyrostka barkowego.",
+      "pozycja_obraz": "img/05-pozycja.svg?v=1",
       "badanie": [
         "Głowicę ustawiamy tak, aby ścięgno SupraS było widoczne w osi krótkiej.",
         "Następnie obracamy głowicę o 90° i w ten sposób powinniśmy otrzymać widok w osi długiej.",
