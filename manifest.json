@@ -1,7 +1,7 @@
 {
-  "name": "BARK - Protokół treningowy",
-  "short_name": "BARK",
-  "description": "Protokół treningowy USG barku",
+  "name": "Protokoły treningowe",
+  "short_name": "Protokoły",
+  "description": "Protokoły treningowe USG",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",

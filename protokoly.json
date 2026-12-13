@@ -1,0 +1,31 @@
+{
+  "_instrukcja": "Lista protokołów na stronie startowej. Każdy gotowy protokół ma swój folder protokoly/<id>/ z plikiem data.json i folderem img/. 'wkrotce': true = kafelek nieaktywny.",
+  "tytul": "PROTOKOŁY TRENINGOWE",
+  "podtytul": "Wybierz protokół do nauki",
+  "protokoly": [
+    {
+      "id": "bark",
+      "nazwa": "BARK",
+      "opis": "Protokół treningowy USG barku",
+      "okladka": "img/01-usg.jpg"
+    },
+    {
+      "id": "protokol-2",
+      "nazwa": "Protokół 2",
+      "opis": "W przygotowaniu",
+      "wkrotce": true
+    },
+    {
+      "id": "protokol-3",
+      "nazwa": "Protokół 3",
+      "opis": "W przygotowaniu",
+      "wkrotce": true
+    },
+    {
+      "id": "protokol-4",
+      "nazwa": "Protokół 4",
+      "opis": "W przygotowaniu",
+      "wkrotce": true
+    }
+  ]
+}

@@ -1,12 +1,18 @@
-// BARK - protokół treningowy
-// Adresy: #/1 (zakładka Obraz), #/1/nagranie (zakładka Nagranie) ... #/8
+// Protokoły treningowe
+// Adresy:  #/                      strona startowa (wybór protokołu)
+//          #/bark/1                protokół BARK, sekcja 1, zakładka Obraz
+//          #/bark/1/nagranie       ta sama sekcja, zakładka Nagranie
+// Dane:    protokoly.json (lista)  +  protokoly/<id>/data.json (treść, ścieżki obrazów względem tego folderu)
 (function () {
   "use strict";
 
-  var data = null;
+  var list = null;        // protokoly.json
+  var cache = {};         // id -> data.json
+  var pid = null;         // bieżący protokół
+  var data = null;        // jego data.json
   var $ = function (id) { return document.getElementById(id); };
 
-  // ---------- formatowanie tekstu z data.json ----------
+  // ---------- pomocnicze ----------
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -19,14 +25,54 @@
       .replace(/__(.+?)__/g, "<u>$1</u>")
       .replace(/(^|[\s(])_(.+?)_(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
   }
-  function paras(list) {
-    return (list || []).map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("");
+  function plain(s) { return String(s).replace(/==|__|_/g, ""); }
+  function paras(arr) {
+    return (arr || []).map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("");
+  }
+  // ścieżka obrazu/filmu względem folderu protokołu
+  function src(id, path) {
+    if (!path) return "";
+    if (/^(https?:)?\/\//.test(path) || path.charAt(0) === "/") return path;
+    return "protokoly/" + id + "/" + path;
+  }
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(url + " (" + r.status + ")");
+      return r.json();
+    });
+  }
+  function findProt(id) {
+    return list.protokoly.filter(function (p) { return p.id === id; })[0];
+  }
+
+  // ---------- strona startowa ----------
+  function renderHome() {
+    $("home-title").textContent = list.tytul;
+    $("home-sub").textContent = list.podtytul || "";
+    $("home-grid").innerHTML = list.protokoly.map(function (p, i) {
+      var cover = p.okladka
+        ? '<img src="' + esc(src(p.id, p.okladka)) + '" alt="" loading="lazy">'
+        : '<span class="tile__placeholder">' + esc(p.nazwa.charAt(0)) + "</span>";
+      var inner =
+        '<span class="tile__cover">' + cover + "</span>" +
+        '<span class="tile__body">' +
+          '<span class="tile__num">' + String(i + 1).padStart(2, "0") + "</span>" +
+          '<span class="tile__name">' + fmt(p.nazwa) + "</span>" +
+          '<span class="tile__desc">' + fmt(p.opis || "") + "</span>" +
+        "</span>";
+      return "<li>" + (p.wkrotce
+        ? '<div class="tile is-soon" aria-disabled="true">' + inner + "</div>"
+        : '<a class="tile" href="#/' + esc(p.id) + '/1">' + inner + "</a>") + "</li>";
+    }).join("");
+    $("home").hidden = false;
+    $("protocol").hidden = true;
+    document.title = plain(list.tytul);
   }
 
   // ---------- wideo ----------
   function videoHtml(n) {
     var v = (n && n.wideo) || "";
-    var poster = n && n.kadr ? esc(n.kadr) : "";
+    var poster = n && n.kadr ? esc(src(pid, n.kadr)) : "";
     var yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     if (yt) {
       return '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] +
@@ -38,21 +84,21 @@
         '" title="Nagranie" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
     }
     if (v) {
-      return '<video controls playsinline preload="metadata" poster="' + poster + '" src="' + esc(v) + '"></video>';
+      return '<video controls playsinline preload="metadata" poster="' + poster + '" src="' + esc(src(pid, v)) + '"></video>';
     }
     return '<img class="zoomable" src="' + poster + '" alt="Kadr z nagrania" loading="lazy">' +
       '<span class="video__note">Kadr z nagrania</span>';
   }
 
-  // ---------- widoki ----------
+  // ---------- widoki sekcji ----------
   function viewObraz(s) {
     var o = s.obraz || {};
     return '<div class="obraz">' +
-      '<div class="obraz__photos"><img class="zoomable" src="' + esc(o.zdjecia) +
+      '<div class="obraz__photos"><img class="zoomable" src="' + esc(src(pid, o.zdjecia)) +
         '" alt="Ustawienie głowicy i prowadzący" loading="lazy"></div>' +
       '<figure class="obraz__usg" style="margin:0">' +
         (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
-        '<img class="zoomable" src="' + esc(o.usg) + '" alt="Obraz USG: ' + esc(s.tytul) + '">' +
+        '<img class="zoomable" src="' + esc(src(pid, o.usg)) + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
       "</figure>" +
       (o.legenda && o.legenda.length
         ? '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>"
@@ -81,11 +127,13 @@
       "</strong>Ta część protokołu jest jeszcze w przygotowaniu.</div>";
   }
 
-  // ---------- menu ----------
+  // ---------- protokół ----------
+  function base() { return "#/" + pid + "/"; }
+
   function buildMenu() {
     $("app-title").textContent = data.tytul;
     $("menu-list").innerHTML = data.sekcje.map(function (s) {
-      return '<li><a href="#/' + s.id + '" data-id="' + s.id + '"' +
+      return '<li><a href="' + base() + s.id + '" data-id="' + s.id + '"' +
         (s.wkrotce ? ' class="is-soon"' : "") + ">" + s.id + ". " + fmt(s.tytul) + "</a></li>";
     }).join("");
   }
@@ -95,19 +143,13 @@
     $("menu-toggle").setAttribute("aria-expanded", String(open));
   }
 
-  // ---------- router ----------
-  function parse() {
-    var m = location.hash.match(/^#\/(\d+)(?:\/(obraz|nagranie))?/);
-    var id = m ? +m[1] : 1;
-    var idx = data.sekcje.findIndex(function (s) { return s.id === id; });
+  function renderProtocol(sectionId, tab) {
+    var idx = data.sekcje.findIndex(function (s) { return s.id === sectionId; });
     if (idx < 0) idx = 0;
-    return { idx: idx, tab: (m && m[2]) || "obraz" };
-  }
+    var s = data.sekcje[idx];
 
-  function render() {
-    var r = parse();
-    var s = data.sekcje[r.idx];
-    var tab = r.tab;
+    $("home").hidden = true;
+    $("protocol").hidden = false;
 
     // menu
     Array.prototype.forEach.call(document.querySelectorAll(".menu__list a"), function (a) {
@@ -116,12 +158,11 @@
     });
     $("menu-current").textContent = s.id + " / " + data.sekcje.length;
     setMenuOpen(false);
-    $("lightbox").hidden = true;
 
     // zakładki
     var tO = $("tab-obraz"), tN = $("tab-nagranie");
-    tO.href = "#/" + s.id;
-    tN.href = "#/" + s.id + "/nagranie";
+    tO.href = base() + s.id;
+    tN.href = base() + s.id + "/nagranie";
     tO.hidden = tN.hidden = !!s.wkrotce;
     tO.setAttribute("aria-selected", String(tab === "obraz"));
     tN.setAttribute("aria-selected", String(tab === "nagranie"));
@@ -131,21 +172,56 @@
 
     // poprzednia / następna (ta sama zakładka)
     var suffix = tab === "nagranie" ? "/nagranie" : "";
-    var prev = data.sekcje[r.idx - 1], next = data.sekcje[r.idx + 1];
-    $("prev").href = prev ? "#/" + prev.id + suffix : "#";
+    var prev = data.sekcje[idx - 1], next = data.sekcje[idx + 1];
+    $("prev").href = prev ? base() + prev.id + suffix : "#";
     $("prev").setAttribute("aria-disabled", String(!prev));
-    $("next").href = next ? "#/" + next.id + suffix : "#";
+    $("prev").title = prev ? prev.id + ". " + plain(prev.tytul) : "";
+    $("next").href = next ? base() + next.id + suffix : "#";
     $("next").setAttribute("aria-disabled", String(!next));
+    $("next").title = next ? next.id + ". " + plain(next.tytul) : "";
     $("pager-pos").textContent = s.id + " / " + data.sekcje.length;
-    $("prev").title = prev ? prev.id + ". " + prev.tytul : "";
-    $("next").title = next ? next.id + ". " + next.tytul : "";
 
-    document.title = s.id + ". " + s.tytul.replace(/==|__|_/g, "") + " – " + data.tytul;
-    window.scrollTo(0, 0);
+    document.title = s.id + ". " + plain(s.tytul) + " – " + plain(data.tytul);
   }
 
-  // ---------- lightbox ----------
-  function initLightbox() {
+  // ---------- router ----------
+  function route() {
+    $("lightbox").hidden = true;
+    var h = location.hash.replace(/^#\/?/, "");
+
+    // stare adresy (#/1, #/1/nagranie) -> #/bark/...
+    if (/^\d+(\/|$)/.test(h)) { location.replace("#/bark/" + h); return; }
+
+    var m = h.match(/^([\w-]+)(?:\/(\d+))?(?:\/(obraz|nagranie))?/);
+    var p = m && findProt(m[1]);
+    if (!p || p.wkrotce) {
+      if (h) { location.replace("#/"); return; }
+      renderHome();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var sectionId = m[2] ? +m[2] : 1;
+    var tab = m[3] || "obraz";
+
+    var ready = cache[p.id] ? Promise.resolve(cache[p.id]) : getJSON(src(p.id, "data.json"));
+    ready.then(function (json) {
+      cache[p.id] = json;
+      if (pid !== p.id) { pid = p.id; data = json; buildMenu(); }
+      renderProtocol(sectionId, tab);
+      window.scrollTo(0, 0);
+    }).catch(showError);
+  }
+
+  function showError(err) {
+    $("home").hidden = false;
+    $("protocol").hidden = true;
+    $("home-grid").innerHTML = '<li class="home__error"><strong>Nie udało się wczytać danych</strong>' +
+      "Otwórz stronę przez serwer (GitHub Pages albo <code>python -m http.server</code>), " +
+      "a nie przez dwuklik na pliku. (" + esc(err.message) + ")</li>";
+  }
+
+  // ---------- lightbox + klawiatura ----------
+  function initEvents() {
     var lb = $("lightbox"), img = lb.querySelector("img");
     document.addEventListener("click", function (e) {
       var t = e.target;
@@ -157,15 +233,33 @@
         lb.hidden = true;
       }
     });
+    $("menu-toggle").addEventListener("click", function () {
+      setMenuOpen(!$("menu").classList.contains("is-open"));
+    });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { lb.hidden = true; setMenuOpen(false); }
       var inField = e.target && e.target.closest && e.target.closest("input,textarea,select,[contenteditable]");
-      if (!lb.hidden || inField ||e.ctrlKey || e.metaKey || e.altKey) return;
+      if (inField || e.ctrlKey || e.metaKey || e.altKey || !list) return;
+      var onHome = !$("home").hidden;
+
+      if (e.key === "Escape") {
+        if (!lb.hidden) { lb.hidden = true; return; }
+        if ($("menu").classList.contains("is-open")) { setMenuOpen(false); return; }
+        if (!onHome) location.hash = "#/";
+        return;
+      }
+      if (!lb.hidden) return;
       var k = e.key.toLowerCase();
+
+      if (onHome) {
+        var p = /^[1-9]$/.test(k) && list.protokoly[+k - 1];
+        if (p && !p.wkrotce) location.hash = "#/" + p.id + "/1";
+        return;
+      }
       if (k === "o" && !$("tab-obraz").hidden) location.hash = $("tab-obraz").hash;
       if (k === "n" && !$("tab-nagranie").hidden) location.hash = $("tab-nagranie").hash;
       if (/^[1-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
-        location.hash = "#/" + k + (parse().tab === "nagranie" ? "/nagranie" : "");
+        location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
       }
       if (e.key === "ArrowLeft" && $("prev").getAttribute("aria-disabled") === "false") location.hash = $("prev").hash;
       if (e.key === "ArrowRight" && $("next").getAttribute("aria-disabled") === "false") location.hash = $("next").hash;
@@ -173,22 +267,12 @@
   }
 
   // ---------- start ----------
-  $("menu-toggle").addEventListener("click", function () {
-    setMenuOpen(!$("menu").classList.contains("is-open"));
-  });
-  initLightbox();
-
-  fetch("data.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  initEvents();
+  getJSON("protokoly.json")
     .then(function (json) {
-      data = json;
-      buildMenu();
-      window.addEventListener("hashchange", render);
-      render();
+      list = json;
+      window.addEventListener("hashchange", route);
+      route();
     })
-    .catch(function (err) {
-      $("view").innerHTML = '<div class="card soon"><strong>Nie udało się wczytać data.json</strong>' +
-        "Otwórz stronę przez serwer (GitHub Pages albo <code>python -m http.server</code>), " +
-        "a nie przez dwuklik na pliku. (" + esc(err.message) + ")</div>";
-    });
+    .catch(showError);
 })();
