@@ -190,7 +190,16 @@ a.tile:hover .tile__cover img { opacity: 1; }
   font-size: 13px; color: var(--text); white-space: nowrap;
 }
 .hint--up .hint__pop { top: auto; bottom: calc(100% + 8px); }
-.hint:hover .hint__pop, .hint:focus-within .hint__pop { display: block; }
+.hint:not(.hint--info):hover .hint__pop, .hint:not(.hint--info):focus-within .hint__pop, .hint.is-open .hint__pop { display: block; }
+.hint--info.is-open .hint__btn { color: var(--text); }
+.hint__pop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }   /* mostek, żeby podpowiedź nie znikała w drodze z przycisku */
+/* PW pacjenta / Badanie: tekst w podpowiedzi */
+.hint[hidden] { display: none; }
+.hint__pop--text { white-space: normal; width: 440px; max-width: calc(100vw - 40px); max-height: 70vh; overflow-y: auto; font-size: 14.5px; line-height: 1.5; }
+.hint__pop--text p { margin: 0 0 10px; } .hint__pop--text p:last-child { margin: 0; }
+.hint--info:not([hidden]) { margin-left: auto; }
+.hint--info:not([hidden]) ~ .hint { margin-left: 0; }
+.hint--info:not([hidden]) ~ .hint--info:not([hidden]) { margin-left: 0; }
 .hint__pop li { display: flex; align-items: center; gap: 14px; padding: 4px 0; }
 .hint__pop li span { flex: none; min-width: 92px; }
 .home__keys { flex: none; display: flex; justify-content: flex-end; }
@@ -348,13 +357,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .nagranie {
   height: 100%;
   display: grid;
-  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
 }
-.nagranie__side { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
-.nagranie__side .card { flex: none; }
-.nagranie__side .card--grow { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.nagranie__side .card--grow .card__body { overflow-y: auto; }
 .nagranie__video { display: flex; flex-direction: column; min-height: 0; }
 .video { position: relative; flex: 1; min-height: 0; background: #0b0b0b; }
 .video img, .video video, .video iframe {
@@ -407,7 +412,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .card__body { padding: 11px 16px; }
   .obraz { --fs-leg: 12.5px; }
 }
-@media (hover: none) { .hint { display: none; } }
+@media (hover: none) { .hint:not(.hint--info) { display: none; } }
 
 /* ---------- MAŁE OKNO / TELEFON: zwykłe przewijanie ---------- */
 @media (max-width: 900px), (max-height: 520px) {
@@ -436,8 +441,13 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .menu__list li { display: block; min-height: 0; }
   .menu__list a { padding: 13px 16px; }
 
-  .hint { display: none; }
+  .hint:not(.hint--info) { display: none; }
+  .topbar { flex-wrap: wrap; position: relative; }
+  .hint--info:not([hidden]), .hint--info:not([hidden]) ~ .hint--info:not([hidden]) { position: static; flex: 1 1 0; margin-left: 0; }
+  .hint--info .hint__btn { width: 100%; padding: 9px 10px; }
+  .hint--info .hint__pop { left: 0; right: 0; top: calc(100% + 8px); width: auto; max-width: none; }
   .tabs { flex: 1; }
+  .topbar:has(.hint--info:not([hidden])) .tabs { flex: 1 1 100%; }
   .tab { flex: 1; text-align: center; }
 
   .obraz { height: auto; container-type: normal; }
@@ -454,3 +464,6 @@ a.tile:hover .tile__cover img { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* gdy otwarta jest podpowiedź (PW pacjenta / Badanie), odtwarzacz nie przechwytuje kursora – podpowiedź zamyka się po zjechaniu */
+.app:has(.hint--info.is-open) .video iframe, .app:has(.hint--info.is-open) .video video { pointer-events: none; }

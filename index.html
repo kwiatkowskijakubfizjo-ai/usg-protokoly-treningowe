@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -61,6 +61,14 @@
         <button class="toggle" id="toggle-labels" type="button" aria-pressed="true" title="Pokaż / ukryj opisy na obrazie (O)" hidden>
           Opisy<span class="toggle__switch" aria-hidden="true"></span>
         </button>
+        <div class="hint hint--info" id="hint-pw" hidden>
+          <button class="hint__btn" type="button" aria-haspopup="true">PW pacjenta</button>
+          <div class="hint__pop hint__pop--text" id="hint-pw-text"></div>
+        </div>
+        <div class="hint hint--info" id="hint-badanie" hidden>
+          <button class="hint__btn" type="button" aria-haspopup="true">Badanie</button>
+          <div class="hint__pop hint__pop--text" id="hint-badanie-text"></div>
+        </div>
         <div class="hint">
           <button class="hint__btn" type="button" aria-label="Skróty klawiszowe">Skróty</button>
           <ul class="hint__pop">
@@ -83,6 +91,6 @@
     <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

@@ -149,18 +149,16 @@
     if (ob) ob.classList.toggle("labels-off", !on);
     unpin();
   }
+  function closeInfo() {
+    Array.prototype.forEach.call(document.querySelectorAll(".hint--info.is-open"), function (h) { h.classList.remove("is-open"); });
+  }
   function unpin() {
     Array.prototype.forEach.call(document.querySelectorAll(".lab.is-pinned"), function (b) { b.classList.remove("is-pinned"); });
   }
 
+  // PW pacjenta i Badanie są przyciskami w górnym pasku (tekst po najechaniu) – całe pole zajmuje nagranie
   function viewNagranie(s) {
     return '<div class="nagranie">' +
-      '<div class="nagranie__side">' +
-        '<section class="card"><div class="card__head"><span class="card__label">PW pacjenta:</span></div>' +
-          '<div class="card__body"><p>' + fmt(s.pozycja || "") + "</p></div></section>" +
-        '<section class="card card--grow"><div class="card__head"><span class="card__label">Badanie:</span></div>' +
-          '<div class="card__body">' + paras(s.badanie) + "</div></section>" +
-      "</div>" +
       '<section class="card nagranie__video">' +
         '<div class="card__head"><span class="card__label">Nagranie</span><span class="card__sub">' +
           s.id + ". " + fmt(s.tytul) + "</span></div>" +
@@ -213,6 +211,12 @@
     tO.hidden = tN.hidden = !!s.wkrotce;
     $("toggle-labels").hidden = !!s.wkrotce || tab !== "obraz";
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
+    var showInfo = !s.wkrotce && tab === "nagranie";
+    $("hint-pw").hidden = !(showInfo && s.pozycja);
+    $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
+    $("hint-pw-text").innerHTML = "<p>" + fmt(s.pozycja || "") + "</p>";
+    $("hint-badanie-text").innerHTML = paras(s.badanie);
+    closeInfo();
     tO.setAttribute("aria-selected", String(tab === "obraz"));
     tN.setAttribute("aria-selected", String(tab === "nagranie"));
 
@@ -298,6 +302,21 @@
       }
     });
     $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
+    // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
+    Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
+      h.querySelector(".hint__btn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = h.classList.contains("is-open");
+        closeInfo();
+        if (!open) h.classList.add("is-open");
+      });
+    });
+    document.addEventListener("click", closeInfo);
+    // hover sterowany z JS (CSS :hover potrafi „zostać” po wjechaniu kursora na odtwarzacz w iframe)
+    Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
+      h.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) { closeInfo(); h.classList.add("is-open"); } });
+      h.addEventListener("mouseleave", function () { h.classList.remove("is-open"); });
+    });
     $("menu-toggle").addEventListener("click", function () {
       setMenuOpen(!$("menu").classList.contains("is-open"));
     });
