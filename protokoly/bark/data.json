@@ -79,7 +79,8 @@
     {
       "id": 2,
       "tytul": "Ścięgno końcowe mięśnia piersiowego większego",
-      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji.",
+      "pozycja_obraz": "img/01-pozycja.svg?v=5",
       "badanie": [
         "Głowica przyłożona jak do lokalizowania LHBT w bruździe w osi krótkiej.",
         "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego piersiowego większego."
