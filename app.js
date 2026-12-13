@@ -114,7 +114,7 @@
     return (list || []).map(function (l) {
       var star = l.t === "*";
       var cls = "lab" + (star ? " lab--ast lab--" + (l.kolor || "bialy") : "");
-      if (l.x > 78) cls += " lab--r"; else if (l.x < 22) cls += " lab--l";   // podpowiedź nie wychodzi poza obraz
+      if (l.x > 84) cls += " lab--r"; else if (l.x < 43) cls += " lab--l";   // podpowiedź nie wychodzi poza panel USG
       if (l.y > 72) cls += " lab--up";
       var name = l.opis ? (star ? "" : l.t + " – ") + l.opis : (star ? "gwiazdka" : l.t);
       return '<button type="button" class="' + cls + '" style="left:' + l.x + "%;top:" + l.y + "%" + (l.rozm ? ";--z:" + l.rozm : "") + '" aria-label="' + esc(name) + '">' +
@@ -126,14 +126,24 @@
 
   function viewObraz(s) {
     var o = s.obraz || {};
-    // Jedna czysta grafika 2000×1000 px: zdjęcia (lewe 550 px) + USG (prawe 1450 px); opisy leżą nad nią jako osobna warstwa
+    var img = esc(src(pid, o.grafika));
+    // Jedna grafika 2000×1000 px, pokazana w dwóch panelach: lewe 550 px (przyłożenie głowicy)
+    // i prawe 1450 px (USG). Warstwa opisów ma rozmiar całej grafiki, więc współrzędne zostają w % całości.
     return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
       '<figure class="obraz__stage">' +
-        '<div class="obraz__frame">' +
-          '<img class="zoomable" src="' + esc(src(pid, o.grafika)) + '" alt="Ustawienie głowicy i obraz USG: ' +
-            esc(plain(s.tytul)) + '">' +
-          '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
-        "</div>" +
+        '<section class="card obraz__part obraz__part--foto">' +
+          '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span></div>' +
+          '<div class="obraz__frame obraz__frame--foto"><div class="obraz__full">' +
+            '<img class="zoomable" src="' + img + '" alt="Przyłożenie głowicy: ' + esc(plain(s.tytul)) + '">' +
+          "</div></div>" +
+        "</section>" +
+        '<section class="card obraz__part obraz__part--usg">' +
+          '<div class="card__head"><span class="card__label">USG</span></div>' +
+          '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
+            '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
+            '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
+          "</div></div>" +
+        "</section>" +
       "</figure>" +
       '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>" +
       "</div>";
@@ -294,9 +304,10 @@
       if (t.classList && t.classList.contains("zoomable")) {
         var frame = t.closest(".obraz__frame");
         if (frame) {
-          // powiększenie obrazu USG razem z warstwą opisów
-          lbFrame.innerHTML = frame.outerHTML;
-          lbFrame.querySelector("img").classList.remove("zoomable");
+          // powiększenie: cała grafika (oba panele) razem z warstwą opisów
+          var labs = document.querySelector(".obraz .labels");
+          lbFrame.innerHTML = '<div class="obraz__frame obraz__frame--lb"><img src="' + esc(t.currentSrc || t.src) + '" alt="' + esc(t.alt) + '">' +
+            '<div class="labels">' + (labs ? labs.innerHTML : "") + "</div></div>";
           lb.classList.toggle("labels-off", !labelsOn);
           lb.classList.add("is-frame");
         } else {

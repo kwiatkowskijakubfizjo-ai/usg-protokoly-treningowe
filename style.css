@@ -282,42 +282,30 @@ a.tile:hover .tile__cover img { opacity: 1; }
   display: flex; flex-direction: column;
   gap: var(--gap);
 }
-/* wysokość sceny = dokładnie wysokość grafiki (2:1), żeby odstęp do legendy
-   był taki sam jak odstęp między kolumnami; legenda dostaje całą resztę miejsca */
+/* Dwa panele z żółtymi nagłówkami: „Przyłożenie głowicy” (lewe 550 px grafiki) i „USG” (prawe 1450 px).
+   Wysokość sceny = nagłówek + wysokość grafiki, tak żeby odstęp do legendy był taki sam jak między kolumnami. */
+.obraz { --head-h: 34px; }
 .obraz__stage {
   flex: none;
-  height: min(calc(100cqh - var(--leg-h) - var(--gap)), calc(100cqw / var(--ar)));
+  height: min(calc(100cqh - var(--leg-h) - var(--gap)), calc((100cqw - var(--gap)) / var(--ar) + var(--head-h)));
   margin: 0; position: relative;
   container-type: size;
-  display: flex; align-items: center;
+  display: flex; align-items: flex-start; gap: var(--gap);
+  --img-h: min(calc(100cqh - var(--head-h)), calc((100cqw - var(--gap)) / var(--ar)));
 }
-/* ramka ma dokładnie rozmiar grafiki (2:1); opisy leżą na niej w % współrzędnych */
-.obraz__frame {
-  --ar: 2;
-  --img-h: min(100cqh, 100cqw / var(--ar));
-  position: relative; flex: none;
-  height: var(--img-h); width: calc(var(--img-h) * var(--ar));
-  container-type: inline-size;
-}
-.obraz__frame img { width: 100%; height: 100%; max-width: none; border-radius: var(--radius); }
-/* „oś krótka”: nad grafiką, w jednym rzędzie z przyciskami (wyśrodkowane w pionie z ich tekstem),
-   od lewej krawędzi części USG. 19 px = połowa wysokości przycisku. */
-.obraz__os {
-  position: absolute; z-index: 1;
-  left: 27.5%;
-  bottom: calc(100% + var(--gap) + 19px); transform: translateY(50%);
-  width: max-content; max-width: calc(72.5cqw - 270px);   /* nie wchodzi pod przyciski po prawej */
-  font-size: 13.5px; line-height: 1.3; color: var(--text);
-  pointer-events: none;
-}
-/* wąska ramka: podpis wraca na obraz (w rzędzie z przyciskami nie ma miejsca) */
-@container (max-width: 950px) {
-  .obraz__os {
-    top: 10px; bottom: auto; transform: none; left: calc(27.5% + 12px);
-    width: auto; max-width: calc(72.5cqw - 24px);
-    font-size: 13px; background: rgba(0,0,0,.6); padding: 2px 10px; border-radius: 12px;
-  }
-}
+.obraz__part { flex: none; display: flex; flex-direction: column; overflow: visible; }
+.obraz__part .card__head { height: var(--head-h); box-sizing: border-box; align-items: center; border-radius: var(--radius) var(--radius) 0 0; }
+.obraz__frame { position: relative; flex: none; height: var(--img-h); }
+.obraz__frame--foto { width: calc(var(--img-h) * .55); }
+.obraz__frame--usg  { width: calc(var(--img-h) * 1.45); }
+/* przycięcie: wewnątrz leży cała grafika 2:1, przesunięta tak, żeby było widać właściwą część */
+.obraz__frame--foto, .obraz__frame--usg { overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
+.obraz__full { position: absolute; top: 0; height: 100%; container-type: inline-size; }
+.obraz__frame--foto .obraz__full { left: 0; width: calc(2000% / 5.5); }
+.obraz__frame--usg  .obraz__full { left: calc(-550% / 14.5); width: calc(2000% / 14.5); }
+.obraz__full img { display: block; width: 100%; height: 100%; max-width: none; }
+/* podpowiedzi opisów mogą wychodzić poza panel USG */
+.obraz__frame--usg:has(.lab:hover, .lab:focus-visible, .lab.is-pinned) { overflow: visible; }
 
 /* ---------- WARSTWA OPISÓW ---------- */
 .labels { position: absolute; inset: 0; pointer-events: none; }
@@ -405,11 +393,12 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .lightbox.is-frame > img { display: none; }
 .lightbox.is-frame .lightbox__frame { display: block; }
 .lightbox .obraz__frame {
+  position: relative; container-type: inline-size;
   height: auto; aspect-ratio: 2 / 1;
   width: min(calc(100vw - 32px), calc((100vh - 32px) * 2));
   cursor: zoom-out;
 }
-.lightbox .obraz__frame img { cursor: zoom-out; }
+.lightbox .obraz__frame img { display: block; width: 100%; height: 100%; cursor: zoom-out; }
 .lightbox .lab__tip { font-size: 15px; }
 .lightbox .obraz__os {
   top: 10px; bottom: auto; transform: none; left: calc(27.5% + 12px); max-width: none;
@@ -466,8 +455,14 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .tab { flex: 1; text-align: center; }
 
   .obraz { height: auto; container-type: normal; }
-  .obraz__stage { flex: none; height: auto; container-type: normal; display: block; }
-  .obraz__frame { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .obraz__stage { flex: none; height: auto; container-type: normal; }
+  .obraz__part--foto { flex: 550 1 0; min-width: 0; }
+  .obraz__part--usg { flex: 1450 1 0; min-width: 0; }
+  .obraz__part .card__head { padding: 4px 10px; }
+  .obraz__part .card__label { font-size: 11px; line-height: 1.1; white-space: normal; }
+  .obraz__frame--foto, .obraz__frame--usg { width: 100%; height: auto; }
+  .obraz__frame--foto { aspect-ratio: 550 / 1000; }
+  .obraz__frame--usg { aspect-ratio: 1450 / 1000; }
   .obraz__os { top: 6px; left: calc(27.5% + 8px); font-size: 11px; }
   .toggle { padding: 8px 14px; }
   .legend { flex: none; min-height: 0; }
