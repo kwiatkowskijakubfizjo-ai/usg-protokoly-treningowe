@@ -539,7 +539,8 @@
         return;
       }
       if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
-      if (k === "w" && data) {                                                         // W: wprowadzenie
+      if ((k === "w" || (k === "tab" && !e.shiftKey)) && data && $("notebox").hidden) {  // W lub Tab: wprowadzenie
+        e.preventDefault();
         var intro = data.sekcje.find(function (x) { return x.wstep; });
         if (intro) location.hash = base() + intro.id;
         return;
