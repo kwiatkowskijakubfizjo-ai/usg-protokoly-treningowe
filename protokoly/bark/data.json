@@ -1,5 +1,5 @@
 {
-  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'usg' 1600x1000 px, 'zdjecia' 660x1200 px, 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie.",
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie.",
   "tytul": "BARK - PROTOKÓŁ TRENINGOWY",
   "sekcje": [
     {
@@ -14,8 +14,7 @@
       ],
       "obraz": {
         "os": "oś krótka",
-        "zdjecia": "img/01-zdjecia.jpg",
-        "usg": "img/01-usg.jpg",
+        "grafika": "img/01-obraz.jpg",
         "legenda": [
           "asterisk * - LHBT",
           "DELT - deltoideus muscle",
@@ -34,8 +33,7 @@
       ],
       "obraz": {
         "os": "oś krótka - dla ramienia, oś długa - dla ścięgna końcowego PM",
-        "zdjecia": "img/02-zdjecia.jpg",
-        "usg": "img/02-usg.jpg",
+        "grafika": "img/02-obraz.jpg",
         "legenda": [
           "asterisk * - pectoralis major tendon",
           "DELT - deltoideus muscle",
@@ -55,8 +53,7 @@
       ],
       "obraz": {
         "os": "oś krótka",
-        "zdjecia": "img/03-zdjecia.jpg",
-        "usg": "img/03-usg.jpg",
+        "grafika": "img/03-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
           "DELT - deltoideus muscle, PM - pectoralis major tendon",
@@ -77,8 +74,7 @@
       ],
       "obraz": {
         "os": "oś krótka",
-        "zdjecia": "img/04-zdjecia.jpg",
-        "usg": "img/04-usg.jpg",
+        "grafika": "img/04-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - LHBT==, white - glenohumeral ligament",
           "lat - lateral, SupraS - supraspinatus muscle, HUM - humerus, SubS - subscapularis muscle, med - medial"
@@ -99,8 +95,7 @@
       ],
       "obraz": {
         "os": "oś krótka",
-        "zdjecia": "img/05-zdjecia.jpg",
-        "usg": "img/05-usg.jpg",
+        "grafika": "img/05-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - subacromial-subdeltoid bursa==, white - articular cartilage of humeral head",
           "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, LT - lesser tubercle, med - medial"
@@ -120,8 +115,7 @@
       ],
       "obraz": {
         "os": "oś długa",
-        "zdjecia": "img/06-zdjecia.jpg",
-        "usg": "img/06-usg.jpg",
+        "grafika": "img/06-obraz.jpg",
         "legenda": [
           "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, med - medial"
         ]

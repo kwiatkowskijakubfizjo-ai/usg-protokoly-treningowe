@@ -93,16 +93,13 @@
   // ---------- widoki sekcji ----------
   function viewObraz(s) {
     var o = s.obraz || {};
-    // Stałe wymiary grafik: zdjęcia 660×1200 px, USG 1600×1000 px (16:10)
+    // Jedna grafika 2000×1000 px: zdjęcia (lewe 550 px) + USG (prawe 1450 px)
     return '<div class="obraz">' +
-      '<div class="obraz__stage">' +
-        '<div class="obraz__photos"><img class="zoomable" src="' + esc(src(pid, o.zdjecia)) +
-          '" alt="Ustawienie głowicy i prowadzący" loading="lazy"></div>' +
-        '<figure class="obraz__usg">' +
-          (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
-          '<img class="zoomable" src="' + esc(src(pid, o.usg)) + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
-        "</figure>" +
-      "</div>" +
+      '<figure class="obraz__stage">' +
+        '<img class="zoomable" src="' + esc(src(pid, o.grafika)) + '" alt="Ustawienie głowicy i obraz USG: ' +
+          esc(plain(s.tytul)) + '">' +
+        (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
+      "</figure>" +
       '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>" +
       "</div>";
   }

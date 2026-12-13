@@ -82,7 +82,7 @@ kbd {
   background: #0e0f08;
   display: grid; place-items: center;
 }
-.tile__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .2s; }
+.tile__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% center; opacity: .85; transition: opacity .2s; }
 .tile__placeholder { font: 900 96px var(--head); color: #2a2b1c; }
 .tile__body {
   flex: none; display: flex; flex-direction: column; gap: 2px;
@@ -201,31 +201,32 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .zoomable { cursor: zoom-in; }
 
 /* ---------- OBRAZ (jak slajd w PDF-ie) ---------- */
-/* STAŁE WYMIARY GRAFIK (przygotowuj pliki w tych rozmiarach):
-     zdjęcia  660 × 1200 px      USG  1600 × 1000 px (16:10)
-   Obie ramki mają zawsze tę samą wysokość, dopasowaną do ekranu. */
+/* JEDNA GRAFIKA, STAŁY WYMIAR: 2000 × 1000 px (2:1)
+     lewe 550 px = zdjęcia (głowica + prowadzący), prawe 1450 px = USG z opisami.
+   Ramka wypełnia całe miejsce między zakładkami a legendą; grafika jest do niej
+   dopasowana (bez przycinania) i przyklejona do lewej, nadmiar to czarne tło. */
 .obraz {
-  --ar-photos: 0.55;   /* 660 / 1200  */
-  --ar-usg: 1.6;       /* 1600 / 1000 */
+  --ar: 2;             /* 2000 / 1000 */
+  --photo-part: .275;  /* 550 / 2000  */
   --fs-leg: 13.5px;
   --leg-h: calc(3 * 1.5 * var(--fs-leg) + 2 * .3 * var(--fs-leg) + 24px);  /* 3 linie legendy */
   height: 100%;
-  container-type: size;
   display: flex; flex-direction: column;
   gap: var(--gap);
 }
-.obraz__stage { flex: none; display: flex; gap: var(--gap); }
-.obraz__photos, .obraz__usg {
-  --h: min(100cqh - var(--leg-h) - var(--gap), (100cqw - var(--gap)) / (var(--ar-photos) + var(--ar-usg)));
-  height: var(--h);
-  flex: none;
+.obraz__stage {
+  flex: 1; min-height: 0;
+  margin: 0; position: relative;
+  container-type: size;
   border-radius: var(--radius); overflow: hidden; background: #000;
 }
-.obraz__photos { width: calc(var(--h) * var(--ar-photos)); }
-.obraz__usg { width: calc(var(--h) * var(--ar-usg)); margin: 0; position: relative; }
-.obraz__photos img, .obraz__usg img { width: 100%; height: 100%; object-fit: contain; }
-.obraz__usg figcaption {
-  position: absolute; top: 10px; left: 12px; z-index: 1;
+.obraz__stage img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+/* „oś krótka” w lewym górnym rogu części USG */
+.obraz__stage figcaption {
+  --img-h: min(100cqh, 100cqw / var(--ar));
+  position: absolute; z-index: 1;
+  top: calc((100cqh - var(--img-h)) / 2 + 10px);
+  left: calc(var(--img-h) * var(--ar) * var(--photo-part) + 12px);
   font-size: 13px; color: var(--text);
   background: rgba(0,0,0,.6); padding: 2px 10px; border-radius: 999px;
 }
@@ -320,11 +321,10 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .tabs { flex: 1; }
   .tab { flex: 1; text-align: center; }
 
-  .obraz { height: auto; container-type: normal; }
-  .obraz__stage { display: contents; }
-  .obraz__usg { order: -2; width: 100%; height: auto; aspect-ratio: 16 / 10; }
-  .legend { order: -1; height: auto; }
-  .obraz__photos { width: 100%; max-width: 320px; height: auto; aspect-ratio: 660 / 1200; align-self: center; }
+  .obraz { height: auto; }
+  .obraz__stage { flex: none; container-type: normal; aspect-ratio: 2 / 1; }
+  .obraz__stage figcaption { top: 6px; left: calc(27.5% + 8px); font-size: 11px; }
+  .legend { height: auto; }
 
   .nagranie { height: auto; grid-template-columns: 1fr; }
   .nagranie__video { order: -1; }
