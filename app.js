@@ -215,8 +215,8 @@
     $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
     $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
     $("hint-pw-text").innerHTML =
-      (s.pozycja_obraz ? '<img class="hint__img" src="' + esc(src(pid, s.pozycja_obraz)) +
-        '" alt="Schemat pozycji wyjściowej pacjenta">' : "") +
+      (s.pozycja_obraz ? '<div class="hint__fig"><img class="hint__img" src="' + esc(src(pid, s.pozycja_obraz)) +
+        '" alt="Schemat pozycji wyjściowej pacjenta"></div>' : "") +
       (s.pozycja ? "<p>" + fmt(s.pozycja) + "</p>" : "");
     $("hint-badanie-text").innerHTML = paras(s.badanie);
     closeInfo();
