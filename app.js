@@ -197,7 +197,9 @@
     $("protocol").hidden = false;
 
     // menu
+    // menu: kliknięcie innej sekcji zostawia tę samą zakładkę (Obraz / Nagranie)
     Array.prototype.forEach.call(document.querySelectorAll(".menu__list a"), function (a) {
+      a.setAttribute("href", base() + a.dataset.id + (tab === "nagranie" ? "/nagranie" : ""));
       if (+a.dataset.id === s.id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
