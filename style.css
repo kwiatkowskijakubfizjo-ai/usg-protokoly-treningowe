@@ -12,6 +12,7 @@
   --menu-w: 270px;
   --side-w: 340px;
   --fs: 14.5px;
+  --pad-y: 36px;   /* margines od góry i dołu ekranu */
   --head: "Lato", "Segoe UI", Arial, sans-serif;
   --body: "Sanchez", Georgia, serif;
 }
@@ -32,7 +33,7 @@ kbd {
   display: grid;
   grid-template-columns: var(--menu-w) minmax(0, 1fr);
   gap: var(--gap);
-  padding: var(--gap);
+  padding: var(--pad-y) var(--gap);
   height: 100vh;
   height: 100dvh;
   max-width: 1600px;
@@ -198,7 +199,7 @@ kbd {
 
 /* ---------- NISKIE EKRANY LAPTOPA (np. 1280×650 z paskami przeglądarki) ---------- */
 @media (max-height: 720px) {
-  :root { --gap: 10px; --fs: 13.5px; --side-w: 320px; }
+  :root { --gap: 10px; --fs: 13.5px; --side-w: 320px; --pad-y: 24px; }
   .menu__title { padding: 16px 18px; font-size: 14px; }
   .menu__list a { font-size: 12.5px; }
   .card__body { padding: 11px 16px; }
