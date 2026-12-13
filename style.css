@@ -246,11 +246,6 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .toggle[aria-pressed="true"] .toggle__switch { background: var(--yellow); }
 .toggle[aria-pressed="true"] .toggle__switch::after { transform: translateX(16px); background: var(--black); }
 .toggle:hover { color: var(--text); }
-/* suwak po prawej: chowa przyciski Oś, Opisy, PW pacjenta i Badanie */
-.topbar .toggle--tools { margin-left: 0; padding: 9px 12px; }
-.topbar.tools-off #hint-os, .topbar.tools-off #toggle-labels,
-.topbar.tools-off #hint-pw, .topbar.tools-off #hint-badanie { display: none; }
-.topbar.tools-off > .hint:not(.hint--info) { margin-left: auto; }
 .toggle[aria-pressed="true"]:hover { color: var(--yellow); }
 
 /* ---------- WSPÓLNE ---------- */
