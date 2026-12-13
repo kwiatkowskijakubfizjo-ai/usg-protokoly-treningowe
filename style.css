@@ -156,7 +156,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .menu__list a.is-soon { opacity: .5; }
 
 /* ---------- GÓRNY PASEK: zakładki + skróty + nawigacja ---------- */
-.topbar { display: flex; align-items: center; gap: 12px; flex: none; }
+.topbar { display: flex; align-items: center; gap: 8px; flex: none; }
 .tabs { display: flex; gap: 8px; }
 .tab {
   font-family: var(--head);
@@ -186,7 +186,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 }
 .hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--text); }
 /* ikony w przyciskach górnego paska (rysunkowy kontur): Obraz, Nagranie, Opisy, PW pacjenta (krzesło), Badanie (głowica liniowa), Skróty */
-.tab, .hint__btn { display: inline-flex; align-items: center; gap: 7px; padding-left: 14px; padding-right: 18px; }
+.tab, .hint__btn { display: inline-flex; align-items: center; gap: 7px; padding-left: 13px; padding-right: 15px; white-space: nowrap; }
 .hint__ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hint__pop {
   display: none;
@@ -220,7 +220,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   display: inline-flex; align-items: center; gap: 8px;
   font: 900 13px var(--head); text-transform: uppercase; letter-spacing: .05em;
   background: var(--panel); color: var(--muted);
-  border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 9px 13px; cursor: pointer;
 }
 .toggle[hidden] { display: none; }
 /* przełącznik przy prawej krawędzi, tuż na lewo od „Skróty” */
@@ -427,6 +427,11 @@ a.tile:hover .tile__cover img { opacity: 1; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .note.is-empty { color: var(--muted); }
+/* przycisk „Notatka” w pasku przycisków; żółta kropka = do tej sekcji jest już notatka */
+.note-btn { cursor: pointer; position: relative; }
+.note-btn[hidden] { display: none; }
+.note-btn:hover, .note-btn:focus-visible { color: var(--text); }
+.note-btn.has-note::after { content: ""; position: absolute; top: 7px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
 .note:hover, .note:focus-visible { border-color: var(--yellow); outline: none; }
 /* większe okno do pisania notatki */
 .notebox { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 20px; }

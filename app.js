@@ -281,6 +281,11 @@
         '" alt="Schemat pozycji wyjściowej pacjenta"></div>' : "") +
       (s.pozycja ? "<p>" + fmt(s.pozycja) + "</p>" : "");
     $("hint-badanie-text").innerHTML = paras(s.badanie);
+    // Notatka: przycisk w pasku przycisków otwiera okno notatki do tej sekcji
+    var bn = $("btn-note");
+    bn.hidden = bare;
+    bn.dataset.sec = s.id;
+    bn.classList.toggle("has-note", !!getNotes()[s.id]);
     closeInfo();
     tO.setAttribute("aria-selected", String(tab === "obraz"));
     tN.setAttribute("aria-selected", String(tab === "nagranie"));
@@ -380,6 +385,7 @@
     function openNote(btn) {
       nbBtn = btn;
       var sec = data.sekcje.find(function (x) { return String(x.id) === btn.dataset.sec; });
+      if (!sec) return;
       $("notebox-title").textContent = "Notatka – " + sec.id + ". " + plain(sec.tytul);
       nbText.value = getNotes()[sec.id] || "";
       nb.hidden = false;
@@ -393,8 +399,12 @@
     nbText.addEventListener("input", function () {
       var v = nbText.value.trim();
       setNote(nbBtn.dataset.sec, v);
-      nbBtn.textContent = v || "Dodaj notatkę…";
-      nbBtn.classList.toggle("is-empty", !v);
+      if (nbBtn.classList.contains("note")) {          // pole w spisie treści
+        nbBtn.textContent = v || "Dodaj notatkę…";
+        nbBtn.classList.toggle("is-empty", !v);
+      } else {                                          // przycisk „Notatka” w pasku przycisków
+        nbBtn.classList.toggle("has-note", !!v);
+      }
     });
     $("notebox-close").addEventListener("click", closeNote);
     nb.addEventListener("click", function (e) { if (e.target === nb) closeNote(); });
@@ -403,6 +413,7 @@
       var b = e.target.closest && e.target.closest(".note");
       if (b) openNote(b);
     });
+    $("btn-note").addEventListener("click", function (e) { e.stopPropagation(); closeInfo(); openNote(this); });
     // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
       h.querySelector(".hint__btn").addEventListener("click", function (e) {
