@@ -14,7 +14,7 @@
         "Szczyty guzków powinny być ustawione na tej samej wysokości."
       ],
       "obraz": {
-        "os": "Oś krótka",
+        "os": "Oś krótka (SAX)",
         "grafika": "img/01-obraz.jpg",
         "legenda": [
           "asterisk * - LHBT",
@@ -86,7 +86,7 @@
         "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego piersiowego większego."
       ],
       "obraz": {
-        "os": ["Oś krótka - dla ramienia", "Oś długa - dla ścięgna końcowego PM"],
+        "os": ["Oś krótka (SAX) - dla ramienia", "Oś długa (LAX) - dla ścięgna końcowego PM"],
         "grafika": "img/02-obraz.jpg",
         "legenda": [
           "asterisk * - pectoralis major tendon",
@@ -159,7 +159,7 @@
         "Pod nim przyśrodkowo będzie już dobrze widoczny brzusiec głowy krótkiej, a bocznie będzie dopiero zbierający się brzusiec głowy długiej."
       ],
       "obraz": {
-        "os": "Oś krótka",
+        "os": "Oś krótka (SAX)",
         "grafika": "img/03-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
@@ -234,7 +234,7 @@
         "Ostatnim krokiem będzie obrócenie głowicy z pozycji bliskiej pł. poprzecznej prawie do płaszczyzny strzałkowej."
       ],
       "obraz": {
-        "os": "Oś krótka",
+        "os": "Oś krótka (SAX)",
         "grafika": "img/04-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - LHBT==, white - glenohumeral ligament",
@@ -311,7 +311,7 @@
         "Przy badaniu zwrócić uwagę na kaletkę podbarkowo-podnaramienną."
       ],
       "obraz": {
-        "os": "Oś krótka",
+        "os": "Oś krótka (SAX)",
         "grafika": "img/05-obraz.jpg",
         "legenda": [
           "asterisks *: ==yellow - subacromial-subdeltoid bursa==, white - articular cartilage of humeral head",
@@ -413,7 +413,7 @@
         "Żeby mieć pewność, że obrazujemy to ścięgno, przesuwamy głowicę przyśrodkowo, tak aby zobrazować LHBT w bruździe (ma charakterystyczny wygląd)."
       ],
       "obraz": {
-        "os": "Oś długa",
+        "os": "Oś długa (LAX)",
         "grafika": "img/06-obraz.jpg",
         "legenda": [
           "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, med - medial"
