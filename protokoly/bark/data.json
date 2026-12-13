@@ -86,7 +86,7 @@
         "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego piersiowego większego."
       ],
       "obraz": {
-        "os": ["Oś krótka - dla ramienia,", "Oś długa - dla ścięgna końcowego PM"],
+        "os": ["Oś krótka - dla ramienia", "Oś długa - dla ścięgna końcowego PM"],
         "grafika": "img/02-obraz.jpg",
         "legenda": [
           "asterisk * - pectoralis major tendon",
@@ -155,7 +155,7 @@
       "pozycja_obraz": "img/01-pozycja.svg?v=5",
       "badanie": [
         "Głowica przyłożona jak do lokalizowania LHBT w bruździe w osi krótkiej.",
-        "Śledzimy dystalnie LHB, aż dotrzemy do ścięgna końcowego PM.",
+        "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego PM.",
         "Pod nim przyśrodkowo będzie już dobrze widoczny brzusiec głowy krótkiej, a bocznie będzie dopiero zbierający się brzusiec głowy długiej."
       ],
       "obraz": {
