@@ -180,6 +180,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
   padding: 9px 22px; cursor: help;
 }
 .hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--text); }
+/* ikony w przyciskach PW pacjenta (krzesło) i Badanie (głowica liniowa) – rysunkowy kontur */
+.hint--info .hint__btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 16px; }
+.hint__ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hint__pop {
   display: none;
   position: absolute; z-index: 20; right: 0; top: calc(100% + 8px);
