@@ -1,5 +1,5 @@
 {
-  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie.",
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie. Opisy na obrazie USG to osobna warstwa: 'etykiety' w sekcji 'obraz'. Każda etykieta: t = tekst (lub * dla gwiazdki), x i y = środek w % szerokości i wysokości grafiki 2000x1000, rozm = względny rozmiar napisu (domyślnie 1), opis = pełna nazwa pokazywana po najechaniu, kolor (tylko dla *) = zolty lub bialy. Grafiki 'obraz' są czyste, bez wpisanych opisów.",
   "tytul": "BARK - PROTOKÓŁ TRENINGOWY",
   "sekcje": [
     {
@@ -19,9 +19,59 @@
           "asterisk * - LHBT",
           "DELT - deltoideus muscle",
           "lat - lateral, GT - greater tubercle, SI - sulcus intertubercularis, LT - lesser tubercle, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "DELT",
+            "x": 57.97,
+            "y": 16.33,
+            "opis": "deltoideus muscle"
+          },
+          {
+            "t": "*",
+            "x": 62.35,
+            "y": 38.12,
+            "kolor": "bialy",
+            "opis": "long head biceps tendon (LHBT)"
+          },
+          {
+            "t": "lat",
+            "x": 29.03,
+            "y": 51.59,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "GT",
+            "x": 47.33,
+            "y": 50.76,
+            "opis": "greater tubercle"
+          },
+          {
+            "t": "SI",
+            "x": 61.03,
+            "y": 48.83,
+            "opis": "sulcus intertubercularis"
+          },
+          {
+            "t": "LT",
+            "x": 71.98,
+            "y": 51.69,
+            "opis": "lesser tubercle"
+          },
+          {
+            "t": "med",
+            "x": 97.5,
+            "y": 51.9,
+            "rozm": 0.84,
+            "opis": "medial"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/01-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/01-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 2,
@@ -38,9 +88,59 @@
           "asterisk * - pectoralis major tendon",
           "DELT - deltoideus muscle",
           "lat - lateral, HUM - humerus, LHBT - long head biceps tendon, SH - short head of biceps belly, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "DELT",
+            "x": 51.77,
+            "y": 32.18,
+            "opis": "deltoideus muscle"
+          },
+          {
+            "t": "lat",
+            "x": 29.01,
+            "y": 58.72,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "med",
+            "x": 97.53,
+            "y": 58.77,
+            "rozm": 0.84,
+            "opis": "medial"
+          },
+          {
+            "t": "*",
+            "x": 77.72,
+            "y": 63.89,
+            "kolor": "bialy",
+            "opis": "pectoralis major tendon"
+          },
+          {
+            "t": "LHBT",
+            "x": 67.8,
+            "y": 74.48,
+            "opis": "long head biceps tendon"
+          },
+          {
+            "t": "HUM",
+            "x": 56.78,
+            "y": 83.55,
+            "opis": "humerus"
+          },
+          {
+            "t": "SH",
+            "x": 86.1,
+            "y": 79.29,
+            "opis": "short head of biceps belly"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/02-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/02-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 3,
@@ -58,9 +158,60 @@
           "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
           "DELT - deltoideus muscle, PM - pectoralis major tendon",
           "lat - lateral, HUM - humerus, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "DELT",
+            "x": 51.34,
+            "y": 32.75,
+            "opis": "deltoideus muscle"
+          },
+          {
+            "t": "PM",
+            "x": 76.74,
+            "y": 57.42,
+            "opis": "pectoralis major tendon"
+          },
+          {
+            "t": "lat",
+            "x": 29.08,
+            "y": 60.09,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "med",
+            "x": 97.5,
+            "y": 59.09,
+            "rozm": 0.84,
+            "opis": "medial"
+          },
+          {
+            "t": "*",
+            "x": 66.77,
+            "y": 67.57,
+            "kolor": "zolty",
+            "opis": "long head biceps belly"
+          },
+          {
+            "t": "*",
+            "x": 82.52,
+            "y": 74.84,
+            "kolor": "bialy",
+            "opis": "short head biceps belly"
+          },
+          {
+            "t": "HUM",
+            "x": 50.68,
+            "y": 83.36,
+            "opis": "humerus"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/03-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/03-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 4,
@@ -78,9 +229,62 @@
         "legenda": [
           "asterisks *: ==yellow - LHBT==, white - glenohumeral ligament",
           "lat - lateral, SupraS - supraspinatus muscle, HUM - humerus, SubS - subscapularis muscle, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "lat",
+            "x": 29.07,
+            "y": 50.14,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "SupraS",
+            "x": 45.23,
+            "y": 48.08,
+            "rozm": 0.84,
+            "opis": "supraspinatus muscle"
+          },
+          {
+            "t": "*",
+            "x": 60.73,
+            "y": 46.44,
+            "kolor": "zolty",
+            "opis": "long head biceps tendon (LHBT)"
+          },
+          {
+            "t": "HUM",
+            "x": 61.73,
+            "y": 73.15,
+            "opis": "humerus"
+          },
+          {
+            "t": "med",
+            "x": 97.48,
+            "y": 50.13,
+            "rozm": 0.84,
+            "opis": "medial"
+          },
+          {
+            "t": "*",
+            "x": 70.89,
+            "y": 50.5,
+            "kolor": "bialy",
+            "opis": "glenohumeral ligament"
+          },
+          {
+            "t": "SubS",
+            "x": 87.4,
+            "y": 70.71,
+            "rozm": 0.84,
+            "opis": "subscapularis muscle"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/04-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/04-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 5,
@@ -99,9 +303,88 @@
         "legenda": [
           "asterisks *: ==yellow - subacromial-subdeltoid bursa==, white - articular cartilage of humeral head",
           "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, LT - lesser tubercle, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "*",
+            "x": 57.93,
+            "y": 30.3,
+            "kolor": "zolty",
+            "opis": "subacromial-subdeltoid bursa"
+          },
+          {
+            "t": "lat",
+            "x": 29.05,
+            "y": 39.87,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "*",
+            "x": 51.46,
+            "y": 49.69,
+            "kolor": "bialy",
+            "opis": "articular cartilage of humeral head"
+          },
+          {
+            "t": "SupraS",
+            "x": 66.38,
+            "y": 36.21,
+            "rozm": 0.84,
+            "opis": "supraspinatus tendon"
+          },
+          {
+            "t": "med",
+            "x": 97.47,
+            "y": 39.89,
+            "rozm": 0.84,
+            "opis": "medial"
+          },
+          {
+            "t": "*",
+            "x": 59.98,
+            "y": 43.89,
+            "kolor": "bialy",
+            "opis": "articular cartilage of humeral head"
+          },
+          {
+            "t": "*",
+            "x": 57.04,
+            "y": 45.21,
+            "kolor": "bialy",
+            "opis": "articular cartilage of humeral head"
+          },
+          {
+            "t": "*",
+            "x": 54.23,
+            "y": 47.26,
+            "kolor": "bialy",
+            "opis": "articular cartilage of humeral head"
+          },
+          {
+            "t": "GT",
+            "x": 66.58,
+            "y": 54.9,
+            "opis": "greater tubercle"
+          },
+          {
+            "t": "HUM",
+            "x": 63.74,
+            "y": 82.05,
+            "opis": "humerus"
+          },
+          {
+            "t": "LT",
+            "x": 88.49,
+            "y": 87.65,
+            "opis": "lesser tubercle"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/05-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/05-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 6,
@@ -118,9 +401,47 @@
         "grafika": "img/06-obraz.jpg",
         "legenda": [
           "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, med - medial"
+        ],
+        "etykiety": [
+          {
+            "t": "SupraS",
+            "x": 75.14,
+            "y": 41.39,
+            "rozm": 0.84,
+            "opis": "supraspinatus tendon"
+          },
+          {
+            "t": "lat",
+            "x": 29.04,
+            "y": 51.78,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "med",
+            "x": 97.48,
+            "y": 51.82,
+            "rozm": 0.84,
+            "opis": "medial"
+          },
+          {
+            "t": "GT",
+            "x": 63.48,
+            "y": 54.95,
+            "opis": "greater tubercle"
+          },
+          {
+            "t": "HUM",
+            "x": 74.52,
+            "y": 75.64,
+            "opis": "humerus"
+          }
         ]
       },
-      "nagranie": { "kadr": "img/06-nagranie.jpg", "wideo": "" }
+      "nagranie": {
+        "kadr": "img/06-nagranie.jpg",
+        "wideo": ""
+      }
     },
     {
       "id": 7,

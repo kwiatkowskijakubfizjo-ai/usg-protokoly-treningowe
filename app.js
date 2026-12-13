@@ -11,6 +11,8 @@
   var pid = null;         // bieżący protokół
   var data = null;        // jego data.json
   var prevHash = null, nextHash = null;   // sąsiednie sekcje (strzałki ↑ ↓)
+  var labelsOn = true;                    // czy opisy na obrazie są widoczne
+  try { labelsOn = localStorage.getItem("usg-opisy") !== "0"; } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- pomocnicze ----------
@@ -92,17 +94,51 @@
   }
 
   // ---------- widoki sekcji ----------
+  // Opisy na obrazie USG to osobna warstwa: przyciski ustawione w % współrzędnych grafiki 2000×1000.
+  var STAR = '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4" ' +
+    'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+
+  function labelsHtml(list) {
+    return (list || []).map(function (l) {
+      var star = l.t === "*";
+      var cls = "lab" + (star ? " lab--ast lab--" + (l.kolor || "bialy") : "");
+      if (l.x > 78) cls += " lab--r"; else if (l.x < 22) cls += " lab--l";   // podpowiedź nie wychodzi poza obraz
+      if (l.y > 72) cls += " lab--up";
+      var name = l.opis ? (star ? "" : l.t + " – ") + l.opis : (star ? "gwiazdka" : l.t);
+      return '<button type="button" class="' + cls + '" style="left:' + l.x + "%;top:" + l.y + "%" + (l.rozm ? ";--z:" + l.rozm : "") + '" aria-label="' + esc(name) + '">' +
+        (star ? STAR : '<span class="lab__t">' + esc(l.t) + "</span>") +
+        (l.opis ? '<span class="lab__tip" aria-hidden="true">' + (star ? "" : "<strong>" + esc(l.t) + "</strong> ") + esc(l.opis) + "</span>" : "") +
+        "</button>";
+    }).join("");
+  }
+
   function viewObraz(s) {
     var o = s.obraz || {};
-    // Jedna grafika 2000×1000 px: zdjęcia (lewe 550 px) + USG (prawe 1450 px)
-    return '<div class="obraz">' +
+    // Jedna czysta grafika 2000×1000 px: zdjęcia (lewe 550 px) + USG (prawe 1450 px); opisy leżą nad nią jako osobna warstwa
+    return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
       '<figure class="obraz__stage">' +
-        '<img class="zoomable" src="' + esc(src(pid, o.grafika)) + '" alt="Ustawienie głowicy i obraz USG: ' +
-          esc(plain(s.tytul)) + '">' +
-        (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
+        '<div class="obraz__frame">' +
+          '<img class="zoomable" src="' + esc(src(pid, o.grafika)) + '" alt="Ustawienie głowicy i obraz USG: ' +
+            esc(plain(s.tytul)) + '">' +
+          (o.os ? '<span class="obraz__os">' + fmt(o.os) + "</span>" : "") +
+          '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
+        "</div>" +
       "</figure>" +
       '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>" +
       "</div>";
+  }
+
+  // pokaż / ukryj warstwę opisów (pamiętane w przeglądarce)
+  function setLabels(on) {
+    labelsOn = on;
+    try { localStorage.setItem("usg-opisy", on ? "1" : "0"); } catch (e) {}
+    $("toggle-labels").setAttribute("aria-pressed", String(on));
+    var ob = document.querySelector(".obraz");
+    if (ob) ob.classList.toggle("labels-off", !on);
+    unpin();
+  }
+  function unpin() {
+    Array.prototype.forEach.call(document.querySelectorAll(".lab.is-pinned"), function (b) { b.classList.remove("is-pinned"); });
   }
 
   function viewNagranie(s) {
@@ -163,6 +199,8 @@
     tO.href = base() + s.id;
     tN.href = base() + s.id + "/nagranie";
     tO.hidden = tN.hidden = !!s.wkrotce;
+    $("toggle-labels").hidden = !!s.wkrotce || tab !== "obraz";
+    $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     tO.setAttribute("aria-selected", String(tab === "obraz"));
     tN.setAttribute("aria-selected", String(tab === "nagranie"));
 
@@ -181,6 +219,7 @@
   // ---------- router ----------
   function route() {
     $("lightbox").hidden = true;
+    $("lightbox-frame").innerHTML = "";
     var h = location.hash.replace(/^#\/?/, "");
 
     // stare adresy (#/1, #/1/nagranie) -> #/bark/...
@@ -216,17 +255,37 @@
 
   // ---------- lightbox + klawiatura ----------
   function initEvents() {
-    var lb = $("lightbox"), img = lb.querySelector("img");
+    var lb = $("lightbox"), img = lb.querySelector("img"), lbFrame = $("lightbox-frame");
     document.addEventListener("click", function (e) {
       var t = e.target;
+      var lab = t.closest && t.closest(".lab");
+      if (lab) {
+        // kliknięcie / dotknięcie opisu przypina podpowiedź (na ekranach dotykowych nie ma najechania)
+        var was = lab.classList.contains("is-pinned");
+        unpin();
+        if (!was) lab.classList.add("is-pinned");
+        return;
+      }
+      unpin();
       if (t.classList && t.classList.contains("zoomable")) {
-        img.src = t.currentSrc || t.src;
-        img.alt = t.alt;
+        var frame = t.closest(".obraz__frame");
+        if (frame) {
+          // powiększenie obrazu USG razem z warstwą opisów
+          lbFrame.innerHTML = frame.outerHTML;
+          lbFrame.querySelector("img").classList.remove("zoomable");
+          lb.classList.toggle("labels-off", !labelsOn);
+          lb.classList.add("is-frame");
+        } else {
+          img.src = t.currentSrc || t.src;
+          img.alt = t.alt;
+          lb.classList.remove("is-frame");
+        }
         lb.hidden = false;
       } else if (!lb.hidden && lb.contains(t)) {
         lb.hidden = true;
       }
     });
+    $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
     $("menu-toggle").addEventListener("click", function () {
       setMenuOpen(!$("menu").classList.contains("is-open"));
     });
@@ -258,6 +317,7 @@
         if (p && !p.wkrotce) location.hash = "#/" + p.id + "/1";
         return;
       }
+      if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
       if (/^[1-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
         location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
       }

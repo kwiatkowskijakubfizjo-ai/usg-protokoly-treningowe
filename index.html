@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Sanchez:ital@0;1&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -58,12 +58,16 @@
           <a class="tab" role="tab" id="tab-obraz" href="#" title="Skrót: ←">Obraz</a>
           <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: →">Nagranie</a>
         </div>
+        <button class="toggle" id="toggle-labels" type="button" aria-pressed="true" title="Pokaż / ukryj opisy na obrazie (O)" hidden>
+          <span class="toggle__dot" aria-hidden="true"></span>Opisy
+        </button>
         <div class="hint">
           <button class="hint__btn" type="button" aria-label="Skróty klawiszowe"><kbd>⌘</kbd> Skróty</button>
           <ul class="hint__pop">
             <li><span><kbd>↑</kbd><kbd>↓</kbd></span> poprzednia / następna sekcja</li>
             <li><span><kbd>←</kbd><kbd>→</kbd></span> obraz / nagranie</li>
             <li><span><kbd>1</kbd>–<kbd>8</kbd></span> skok do sekcji</li>
+            <li><span><kbd>O</kbd></span> pokaż / ukryj opisy na obrazie</li>
             <li><span><kbd>Backspace</kbd></span> wszystkie protokoły</li>
           </ul>
         </div>
@@ -76,8 +80,9 @@
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" aria-label="Zamknij">×</button>
     <img alt="">
+    <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
