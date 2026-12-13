@@ -107,7 +107,7 @@
       var name = l.opis ? (star ? "" : l.t + " – ") + l.opis : (star ? "gwiazdka" : l.t);
       return '<button type="button" class="' + cls + '" style="left:' + l.x + "%;top:" + l.y + "%" + (l.rozm ? ";--z:" + l.rozm : "") + '" aria-label="' + esc(name) + '">' +
         (star ? STAR : '<span class="lab__t">' + esc(l.t) + "</span>") +
-        (l.opis ? '<span class="lab__tip" aria-hidden="true">' + (star ? "" : "<strong>" + esc(l.t) + "</strong> ") + esc(l.opis) + "</span>" : "") +
+        (l.opis ? '<span class="lab__tip" aria-hidden="true">' + esc(l.opis) + "</span>" : "") +
         "</button>";
     }).join("");
   }
