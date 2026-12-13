@@ -66,7 +66,6 @@ kbd {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
 }
 .home__grid > li { min-height: 0; display: flex; }
-.home__keys { flex: none; margin: 0; text-align: right; }
 .home__error { grid-column: 1 / -1; background: var(--panel); border-radius: var(--radius); padding: 40px; text-align: center; color: var(--muted); }
 .home__error strong { display: block; color: var(--yellow); font: 900 20px var(--head); margin-bottom: 6px; }
 
@@ -169,7 +168,32 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .tab:hover { color: var(--text); }
 .tab[aria-selected="true"] { background: var(--yellow); color: var(--black); }
 .tab[hidden] { display: none; }
-.keys { margin: 0 0 0 auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* przycisk „Skróty”: lista skrótów klawiszowych pokazuje się po najechaniu */
+.hint { position: relative; margin-left: auto; }
+.hint__btn {
+  font: 700 12px var(--head);
+  letter-spacing: .04em;
+  background: var(--panel); color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 16px; cursor: help;
+}
+.hint__btn kbd { border: 0; padding: 0; margin: 0 4px 0 0; font-size: 12px; color: inherit; }
+.hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--yellow); border-color: var(--yellow); }
+.hint__pop {
+  display: none;
+  position: absolute; z-index: 20; right: 0; top: calc(100% + 8px);
+  list-style: none; margin: 0; padding: 14px 18px;
+  min-width: 300px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+  font-size: 13px; color: var(--text); white-space: nowrap;
+}
+.hint--up .hint__pop { top: auto; bottom: calc(100% + 8px); }
+.hint:hover .hint__pop, .hint:focus-within .hint__pop { display: block; }
+.hint__pop li { display: flex; align-items: center; gap: 14px; padding: 4px 0; }
+.hint__pop li span { flex: none; min-width: 92px; }
+.home__keys { flex: none; display: flex; justify-content: flex-end; }
 
 /* ---------- WSPÓLNE ---------- */
 .card { background: var(--panel); border-radius: var(--radius); overflow: hidden; }
@@ -201,11 +225,15 @@ a.tile:hover .tile__cover img { opacity: 1; }
   --fs-leg: 13.5px;
   --leg-h: calc(3 * 1.5 * var(--fs-leg) + 2 * .3 * var(--fs-leg) + 24px);  /* 3 linie legendy */
   height: 100%;
+  container-type: size;
   display: flex; flex-direction: column;
   gap: var(--gap);
 }
+/* wysokość sceny = dokładnie wysokość grafiki (2:1), żeby odstęp do legendy
+   był taki sam jak odstęp między kolumnami; legenda dostaje całą resztę miejsca */
 .obraz__stage {
-  flex: 1; min-height: 0;
+  flex: none;
+  height: min(calc(100cqh - var(--leg-h) - var(--gap)), calc(100cqw / var(--ar)));
   margin: 0; position: relative;
   container-type: size;
   display: flex; align-items: center;
@@ -225,10 +253,10 @@ a.tile:hover .tile__cover img { opacity: 1; }
   background: rgba(0,0,0,.6); padding: 2px 10px; border-radius: 999px;
 }
 
-/* Legenda: zawsze wysokość 3 linii tekstu, tekst wyśrodkowany w pionie */
-.legend { flex: none; font-size: var(--fs-leg); height: var(--leg-h); }
+/* Legenda: minimum 3 linie tekstu, rośnie do końca ekranu, tekst wyśrodkowany w pionie */
+.legend { flex: 1 1 auto; min-height: var(--leg-h); font-size: var(--fs-leg); display: flex; flex-direction: column; }
 .legend .card__body {
-  height: 100%; padding: 12px 18px;
+  flex: 1; padding: 12px 18px;
   display: flex; flex-direction: column; justify-content: center; gap: .3em;
 }
 .legend p { margin: 0; line-height: 1.5; }
@@ -282,7 +310,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .card__body { padding: 11px 16px; }
   .obraz { --fs-leg: 12.5px; }
 }
-@media (max-width: 1200px) { .keys { display: none; } }
+@media (hover: none) { .hint { display: none; } }
 
 /* ---------- MAŁE OKNO / TELEFON: zwykłe przewijanie ---------- */
 @media (max-width: 900px), (max-height: 520px) {
@@ -311,15 +339,15 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .menu__list li { display: block; min-height: 0; }
   .menu__list a { padding: 13px 16px; }
 
-  .keys { display: none; }
+  .hint { display: none; }
   .tabs { flex: 1; }
   .tab { flex: 1; text-align: center; }
 
-  .obraz { height: auto; }
-  .obraz__stage { flex: none; container-type: normal; }
+  .obraz { height: auto; container-type: normal; }
+  .obraz__stage { flex: none; height: auto; container-type: normal; }
   .obraz__stage img { width: 100%; height: auto; }
   .obraz__stage figcaption { top: 6px; left: calc(27.5% + 8px); font-size: 11px; }
-  .legend { height: auto; }
+  .legend { flex: none; min-height: 0; }
 
   .nagranie { height: auto; grid-template-columns: 1fr; }
   .nagranie__video { order: -1; }

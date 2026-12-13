@@ -236,7 +236,15 @@
       if (inField || e.ctrlKey || e.metaKey || e.altKey || !list) return;
       var onHome = !$("home").hidden;
 
+      // Esc zamyka tylko powiększenie / menu (w trybie pełnoekranowym Safari i tak wychodzi z fullscreen)
       if (e.key === "Escape") {
+        if (!lb.hidden) { lb.hidden = true; return; }
+        if ($("menu").classList.contains("is-open")) { setMenuOpen(false); return; }
+        return;
+      }
+      // Backspace: zamknij powiększenie / menu, a potem wróć do listy protokołów
+      if (e.key === "Backspace") {
+        e.preventDefault();
         if (!lb.hidden) { lb.hidden = true; return; }
         if ($("menu").classList.contains("is-open")) { setMenuOpen(false); return; }
         if (!onHome) location.hash = "#/";

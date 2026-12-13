@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Sanchez:ital@0;1&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -24,14 +24,21 @@
       <p class="home__sub" id="home-sub"></p>
     </header>
     <ul class="home__grid" id="home-grid"></ul>
-    <p class="home__keys keys" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> wybór protokołu</p>
+    <div class="home__keys">
+      <div class="hint hint--up">
+        <button class="hint__btn" type="button" aria-label="Skróty klawiszowe"><kbd>⌘</kbd> Skróty</button>
+        <ul class="hint__pop">
+          <li><span><kbd>1</kbd>–<kbd>4</kbd></span> wybór protokołu</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <!-- PROTOKÓŁ -->
   <div class="app" id="protocol" hidden>
     <!-- MENU 1-8 -->
     <aside class="menu" id="menu">
-      <a class="menu__back" href="#/" title="Skrót: Esc">‹ Wszystkie protokoły</a>
+      <a class="menu__back" href="#/" title="Skrót: Backspace">‹ Wszystkie protokoły</a>
       <div class="menu__head">
         <h1 class="menu__title" id="app-title"></h1>
         <button class="menu__toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-list">
@@ -51,7 +58,15 @@
           <a class="tab" role="tab" id="tab-obraz" href="#" title="Skrót: ←">Obraz</a>
           <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: →">Nagranie</a>
         </div>
-        <p class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> sekcje · <kbd>←</kbd><kbd>→</kbd> obraz / nagranie · <kbd>1</kbd>–<kbd>8</kbd> skok · <kbd>Esc</kbd> protokoły</p>
+        <div class="hint">
+          <button class="hint__btn" type="button" aria-label="Skróty klawiszowe"><kbd>⌘</kbd> Skróty</button>
+          <ul class="hint__pop">
+            <li><span><kbd>↑</kbd><kbd>↓</kbd></span> poprzednia / następna sekcja</li>
+            <li><span><kbd>←</kbd><kbd>→</kbd></span> obraz / nagranie</li>
+            <li><span><kbd>1</kbd>–<kbd>8</kbd></span> skok do sekcji</li>
+            <li><span><kbd>Backspace</kbd></span> wszystkie protokoły</li>
+          </ul>
+        </div>
       </div>
       <div id="view" class="view" aria-live="polite"></div>
     </main>
@@ -63,6 +78,6 @@
     <img alt="">
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
