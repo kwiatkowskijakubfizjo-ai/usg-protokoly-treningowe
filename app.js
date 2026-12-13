@@ -10,6 +10,7 @@
   var cache = {};         // id -> data.json
   var pid = null;         // bieżący protokół
   var data = null;        // jego data.json
+  var prevHash = null, nextHash = null;   // sąsiednie sekcje (strzałki ↑ ↓)
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- pomocnicze ----------
@@ -171,13 +172,8 @@
     // poprzednia / następna (ta sama zakładka)
     var suffix = tab === "nagranie" ? "/nagranie" : "";
     var prev = data.sekcje[idx - 1], next = data.sekcje[idx + 1];
-    $("prev").href = prev ? base() + prev.id + suffix : "#";
-    $("prev").setAttribute("aria-disabled", String(!prev));
-    $("prev").title = prev ? prev.id + ". " + plain(prev.tytul) : "";
-    $("next").href = next ? base() + next.id + suffix : "#";
-    $("next").setAttribute("aria-disabled", String(!next));
-    $("next").title = next ? next.id + ". " + plain(next.tytul) : "";
-    $("pager-pos").textContent = s.id + " / " + data.sekcje.length;
+    prevHash = prev ? base() + prev.id + suffix : null;
+    nextHash = next ? base() + next.id + suffix : null;
 
     document.title = s.id + ". " + plain(s.tytul) + " – " + plain(data.tytul);
   }
@@ -261,8 +257,8 @@
       if (e.key === "ArrowLeft" && !$("tab-obraz").hidden) { e.preventDefault(); location.hash = $("tab-obraz").hash; }
       if (e.key === "ArrowRight" && !$("tab-nagranie").hidden) { e.preventDefault(); location.hash = $("tab-nagranie").hash; }
       // ↑ ↓ : poprzednia / następna sekcja
-      if (e.key === "ArrowUp" && $("prev").getAttribute("aria-disabled") === "false") { e.preventDefault(); location.hash = $("prev").hash; }
-      if (e.key === "ArrowDown" && $("next").getAttribute("aria-disabled") === "false") { e.preventDefault(); location.hash = $("next").hash; }
+      if (e.key === "ArrowUp" && prevHash) { e.preventDefault(); location.hash = prevHash; }
+      if (e.key === "ArrowDown" && nextHash) { e.preventDefault(); location.hash = nextHash; }
     });
   }
 
