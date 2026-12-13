@@ -186,24 +186,38 @@
     try { localStorage.setItem("usg-poziom-" + pid, JSON.stringify(all)); } catch (e) {}
     return all[id];
   }
-  function levelsHtml(id, cur) {
-    return '<div class="lvl" role="group" aria-label="Poziom opanowania">' + LEVELS.map(function (name, i) {
-      return '<button type="button" class="lvl__b lvl__b--' + i + '" data-sec="' + id + '" data-lvl="' + i + '" aria-pressed="' + (cur === i) + '">' + name + "</button>";
-    }).join("") + "</div>";
+  function getNotes() {
+    try { return JSON.parse(localStorage.getItem("usg-notatki-" + pid)) || {}; } catch (e) { return {}; }
+  }
+  function setNote(id, text) {
+    var all = getNotes();
+    if (text) all[id] = text; else delete all[id];
+    try { localStorage.setItem("usg-notatki-" + pid, JSON.stringify(all)); } catch (e) {}
   }
 
-  // sekcja 0: wprowadzenie (tekst z "tresc" + automatyczny spis treści z poziomem opanowania)
+  // sekcja 0: wprowadzenie (tekst z "tresc" + spis treści: sekcja | poziom opanowania | notatka)
   function viewIntro(s) {
-    var lv = getLevels();
-    var toc = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
-      return '<li class="toc__row"><a href="' + base() + x.id + '"' + (x.wkrotce ? ' class="is-soon"' : "") + ">" +
-        '<span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a>" +
-        (x.wkrotce ? "" : levelsHtml(x.id, lv[x.id])) + "</li>";
+    var lv = getLevels(), notes = getNotes();
+    var rows = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
+      var cells = LEVELS.map(function (name, i) {
+        return '<td class="toc__lv">' + (x.wkrotce ? "" :
+          '<button type="button" class="chk chk--' + i + '" role="checkbox" aria-checked="' + (lv[x.id] === i) +
+          '" aria-label="' + name + '" title="' + name + '" data-sec="' + x.id + '" data-lvl="' + i + '"></button>') + "</td>";
+      }).join("");
+      return '<tr' + (x.wkrotce ? ' class="is-soon"' : "") + '>' +
+        '<td class="toc__name"><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></td>" +
+        cells +
+        '<td class="toc__note">' + (x.wkrotce ? "" :
+          '<input class="note" type="text" data-sec="' + x.id + '" placeholder="Dodaj notatkę…" aria-label="Notatka do sekcji ' + x.id +
+          '" value="' + esc(notes[x.id] || "") + '">') + "</td></tr>";
     }).join("");
     return '<section class="card intro">' +
       '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
       '<div class="card__body">' + paras(s.tresc) +
-        '<h2 class="intro__h">Spis treści</h2><ol class="toc">' + toc + "</ol>" +
+        '<h2 class="intro__h">Spis treści</h2>' +
+        '<table class="toc"><thead><tr><th class="toc__name">Sekcja</th>' +
+          LEVELS.map(function (name, i) { return '<th class="toc__lv toc__lv--' + i + '">' + name + "</th>"; }).join("") +
+          '<th class="toc__note">Notatka</th></tr></thead><tbody>' + rows + "</tbody></table>" +
       "</div></section>";
   }
 
@@ -325,10 +339,11 @@
     var lb = $("lightbox"), img = lb.querySelector("img"), lbFrame = $("lightbox-frame");
     document.addEventListener("click", function (e) {
       var t = e.target;
-      var lvl = t.closest && t.closest(".lvl__b");
-      if (lvl) {
-        var cur = setLevel(lvl.dataset.sec, +lvl.dataset.lvl);
-        Array.prototype.forEach.call(lvl.parentNode.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.lvl === cur)); });
+      var chk = t.closest && t.closest(".chk");
+      if (chk) {
+        // jeden poziom na wiersz; ponowne kliknięcie zaznaczonego czyści wybór
+        var cur = setLevel(chk.dataset.sec, +chk.dataset.lvl);
+        Array.prototype.forEach.call(chk.closest("tr").querySelectorAll(".chk"), function (b) { b.setAttribute("aria-checked", String(+b.dataset.lvl === cur)); });
         return;
       }
       var lab = t.closest && t.closest(".lab");
@@ -360,6 +375,10 @@
       }
     });
     $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
+    // notatki w spisie treści zapisują się w trakcie pisania
+    $("view").addEventListener("input", function (e) {
+      if (e.target.classList.contains("note")) setNote(e.target.dataset.sec, e.target.value.trim());
+    });
     // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
       h.querySelector(".hint__btn").addEventListener("click", function (e) {
