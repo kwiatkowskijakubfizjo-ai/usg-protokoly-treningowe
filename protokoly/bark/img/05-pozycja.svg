@@ -47,9 +47,6 @@
   <!-- spodenki (nad tułowiem, żeby zakryć dół brzucha) -->
   <path fill="#2b2c22" d="M160 232L232 236C238 248 252 252 268 252L270 292L176 292C162 290 157 272 160 232Z"/>
 
-  <!-- oś tułowia (odniesienie dla wyprostu) -->
-  <path d="M200 146V210" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="5 4"/>
-
   <!-- badana kończyna: ramię w wyproście (łokieć za tułowiem), ręka na linii pośladka -->
   <path fill="url(#arm)" stroke="#ffed00" stroke-width="2.5" stroke-linejoin="round"
         d="M186.9 130.4C190 118 214 118 220 134L215.1 149.6L166 215L177.4 253C180 258 184 260 188 266C190 270 188 275 184 273C182 272 181 271 180.5 270C182 276 182 282 180 287C179 289 177 289 176 286C176 289 174 292 172 291C170 291 169 290 168.5 288C168 291 166 292 164 291C161 290 159 286 159 281C157 273 159 265 161.5 259L140.9 216.5C137 210 137 206 141.2 204.7Z"/>
@@ -59,9 +56,6 @@
     <path d="M164.5 290C164 285 164 280 164.5 276M168.5 288C168 283 168 279 168.5 275M172.5 290.5C172.5 285 172.5 280 173 275"/>
     <path d="M180.5 270C179.5 266 178.8 263 178.2 260"/>
   </g>
-
-  <!-- kąt wyprostu: od osi tułowia do krawędzi ramienia -->
-  <path d="M200 210A70 70 0 0 1 174.5 205.2" fill="none" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="5 4"/>
 
   <!-- podpisy na ciemnych „pigułkach” dla czytelności -->
   <g font-size="15" font-weight="700" text-anchor="middle">
@@ -73,10 +67,8 @@
     <text x="90" y="269" fill="#f2f2ee">ręka na linii</text>
     <text x="90" y="287" fill="#f2f2ee">pośladka</text>
 
-    <rect x="244" y="198" width="88" height="28" rx="14" fill="#000" fill-opacity=".8" stroke="#55564a"/>
-    <text x="288" y="218" fill="#ffed00" font-size="17">wyprost</text>
+
   </g>
   <path d="M146 150H175" stroke="#f2f2ee" stroke-width="1.5"/>
-  <path d="M244 212H203" stroke="#f2f2ee" stroke-width="1.5"/>
   <path d="M146 273H160" stroke="#f2f2ee" stroke-width="1.5"/>
 </svg>
