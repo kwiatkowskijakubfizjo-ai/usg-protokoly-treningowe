@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 14 438 420" width="438" height="420" font-family="Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 14 438 398" width="438" height="398" font-family="Arial, sans-serif">
   <defs>
     <linearGradient id="skin" x1="0" x2="1">
       <stop offset="0" stop-color="#b98a6e"/>
@@ -29,8 +29,6 @@
 
   <!-- nogi -->
   <path fill="url(#leg)" d="M172 252C200 250 260 252 312 254C330 255 338 268 335 284L331 380L354 388C359 392 357 399 348 399L306 399L304 386L307 300C300 292 290 290 280 290L176 290C164 289 159 276 163 264Z"/>
-  <!-- spodenki -->
-  <path fill="#2b2c22" d="M160 232L232 236C238 248 252 252 268 252L270 292L176 292C162 290 157 272 160 232Z"/>
 
   <!-- tułów, szyja, głowa -->
   <path fill="url(#skin)" d="M168 62C166 38 186 27 204 30C221 34 229 48 227 62L233 76L226 80L227 88L224 92L225 99C222 107 212 111 204 109L206 124C216 130 228 137 232 152C238 172 234 192 226 203C222 222 226 242 230 258L232 238L160 234C158 214 160 190 164 166C165 146 166 128 172 116C171 98 168 82 168 62Z"/>
@@ -45,10 +43,13 @@
     <path d="M206 126C212 132 220 136 226 140"/>
   </g>
 
+  <!-- spodenki (nad tułowiem, żeby zakryć dół brzucha) -->
+  <path fill="#2b2c22" d="M160 232L232 236C238 248 252 252 268 252L270 292L176 292C162 290 157 272 160 232Z"/>
+
   <!-- badana kończyna: ramię przy tułowiu, łokieć 90°, przedramię w supinacji -->
   <path fill="url(#arm)" stroke="#ffed00" stroke-width="2.5" stroke-linejoin="round"
         d="M182 140C184 124 212 120 220 138C224 160 222 190 218 212C234 208 270 209 300 211C312 211 322 211 332 210C338 208 344 209 346 213L346 218C332 224 314 227 300 228C270 231 232 237 206 237C192 235 186 222 186 206C184 182 180 160 182 140Z"/>
-  <!-- kciuk (dłoń ku górze) -->
+  <!-- kciuk (ręka ku górze) -->
   <path fill="#e8c1a5" stroke="#ffed00" stroke-width="2" d="M306 212C310 201 321 198 326 204C322 209 316 212 309 214Z"/>
   <!-- zarys bicepsa i zgięcia łokcia -->
   <g fill="none" stroke="#a87c62" stroke-width="1.4" stroke-linecap="round">
@@ -57,7 +58,7 @@
   </g>
 
   <!-- kąt 90° -->
-  <path d="M200 168A46 46 0 0 1 246 214" fill="none" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M223 174.2A46 46 0 0 1 245.5 207.5" fill="none" stroke="#f2f2ee" stroke-width="2" stroke-dasharray="5 4"/>
   <rect x="232" y="150" width="48" height="28" rx="14" fill="#000" fill-opacity=".8" stroke="#55564a"/>
   <text x="256" y="170" text-anchor="middle" fill="#ffed00" font-size="18" font-weight="700">90°</text>
 
@@ -72,12 +73,11 @@
     <text x="102" y="171" fill="#f2f2ee">przy tułowiu</text>
 
     <rect x="350" y="140" width="90" height="46" rx="10" fill="#000" fill-opacity=".8" stroke="#55564a"/>
-    <text x="395" y="159" fill="#f2f2ee">dłoń</text>
+    <text x="395" y="159" fill="#f2f2ee">ręka</text>
     <text x="395" y="177" fill="#f2f2ee">ku górze</text>
 
     <rect x="236" y="256" width="96" height="26" rx="13" fill="#000" fill-opacity=".8" stroke="#55564a"/>
     <text x="284" y="274" fill="#ffed00">supinacja</text>
   </g>
   <path d="M158 157H182" stroke="#f2f2ee" stroke-width="1.5"/>
-  <text x="255" y="428" text-anchor="middle" fill="#ffed00" font-size="18" font-weight="700">Pozycja kelnera</text>
 </svg>
