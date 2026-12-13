@@ -13,6 +13,8 @@
   var prevHash = null, nextHash = null;   // sąsiednie sekcje (strzałki ↑ ↓)
   var labelsOn = true;                    // czy opisy na obrazie są widoczne
   try { labelsOn = localStorage.getItem("usg-opisy") !== "0"; } catch (e) {}
+  var toolsOn = true;                     // czy przyciski Oś / Opisy / PW pacjenta / Badanie są widoczne
+  try { toolsOn = localStorage.getItem("usg-przyciski") !== "0"; } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- pomocnicze ----------
@@ -322,6 +324,16 @@
       }
     });
     $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
+    // suwak po prawej: pokaż / ukryj przyciski (pamiętane w przeglądarce)
+    function setTools(on) {
+      toolsOn = on;
+      try { localStorage.setItem("usg-przyciski", on ? "1" : "0"); } catch (e) {}
+      $("toggle-tools").setAttribute("aria-pressed", String(on));
+      document.querySelector("#protocol .topbar").classList.toggle("tools-off", !on);
+      if (!on) closeInfo();
+    }
+    setTools(toolsOn);
+    $("toggle-tools").addEventListener("click", function () { setTools(!toolsOn); });
     // PW pacjenta / Badanie: na komputerze po najechaniu, na dotyku po kliknięciu
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
       h.querySelector(".hint__btn").addEventListener("click", function (e) {

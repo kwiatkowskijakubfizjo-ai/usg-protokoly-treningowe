@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -82,6 +82,7 @@
             <li><span><kbd>Backspace</kbd></span> wszystkie protokoły</li>
           </ul>
         </div>
+        <button class="toggle toggle--tools" id="toggle-tools" type="button" aria-pressed="true" aria-label="Pokaż / ukryj przyciski: Oś, Opisy, PW pacjenta, Badanie" title="Pokaż / ukryj przyciski"><span class="toggle__switch" aria-hidden="true"></span></button>
       </div>
       <div id="view" class="view" aria-live="polite"></div>
     </main>
@@ -94,6 +95,6 @@
     <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=39"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>
