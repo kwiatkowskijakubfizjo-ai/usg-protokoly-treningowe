@@ -1,0 +1,142 @@
+{
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a.",
+  "tytul": "BARK - PROTOKÓŁ TRENINGOWY",
+  "sekcje": [
+    {
+      "id": 1,
+      "tytul": "Lokalizacja LHBT w bruździe międzyguzkowej (oś krótka)",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "badanie": [
+        "Przyłóż głowicę ok. 2 cm poniżej końca barkowego obojczyka i wycentruj obraz, aby bruzda była pośrodku obrazu.",
+        "Głowica powinna być odchylona od pł. horyzontalnej w dół o około 20–30° (wtedy jest pod kątem prostym względem kości). __Kość musi świecić!__",
+        "Na tej wysokości LHBT powinna być przykryta więzadłem poprzecznym kości ramiennej (_transverse humeral ligament_).",
+        "Szczyty guzków powinny być ustawione na tej samej wysokości."
+      ],
+      "obraz": {
+        "os": "oś krótka",
+        "zdjecia": "img/01-zdjecia.jpg",
+        "usg": "img/01-usg.jpg",
+        "legenda": [
+          "asterisk * - LHBT",
+          "DELT - deltoideus muscle",
+          "lat - lateral, GT - greater tubercle, SI - sulcus intertubercularis, LT - lesser tubercle, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/01-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 2,
+      "tytul": "Ścięgno końcowe mięśnia piersiowego większego",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "badanie": [
+        "Głowica przyłożona jak do lokalizowania LHBT w bruździe w osi krótkiej.",
+        "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego piersiowego większego."
+      ],
+      "obraz": {
+        "os": "oś krótka - dla ramienia, oś długa - dla ścięgna końcowego PM",
+        "zdjecia": "img/02-zdjecia.jpg",
+        "usg": "img/02-usg.jpg",
+        "legenda": [
+          "asterisk * - pectoralis major tendon",
+          "DELT - deltoideus muscle",
+          "lat - lateral, HUM - humerus, LHBT - long head biceps tendon, SH - short head of biceps belly, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/02-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 3,
+      "tytul": "Brzuśce bicepsa pod ścięgnem końcowym mięśnia piersiowego większego",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "badanie": [
+        "Głowica przyłożona jak do lokalizowania LHBT w bruździe w osi krótkiej.",
+        "Śledzimy dystalnie LHB, aż dotrzemy do ścięgna końcowego PM.",
+        "Pod nim przyśrodkowo będzie już dobrze widoczny brzusiec głowy krótkiej, a bocznie będzie dopiero zbierający się brzusiec głowy długiej."
+      ],
+      "obraz": {
+        "os": "oś krótka",
+        "zdjecia": "img/03-zdjecia.jpg",
+        "usg": "img/03-usg.jpg",
+        "legenda": [
+          "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
+          "DELT - deltoideus muscle, PM - pectoralis major tendon",
+          "lat - lateral, HUM - humerus, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/03-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 4,
+      "tytul": "Interwał rotatorów w osi krótkiej",
+      "pozycja": "Ramię przy tułowiu, łokieć zgięty do 90°, przedramię w supinacji (pozycja kelnera).",
+      "badanie": [
+        "Głowicę ustawiamy tak jak do badania LHBT w bruździe międzyguzkowej w osi krótkiej.",
+        "Potem jedziemy do góry i zatrzymujemy się w momencie, w którym guzek mniejszy znika, a widoczny jest nadal guzek większy.",
+        "W tej pozycji przyśrodkowa część głowicy zostaje w miejscu, a boczną unosimy do momentu, aż zniknie z ekranu guzek większy.",
+        "Ostatnim krokiem będzie obrócenie głowicy z pozycji bliskiej pł. poprzecznej prawie do płaszczyzny strzałkowej."
+      ],
+      "obraz": {
+        "os": "oś krótka",
+        "zdjecia": "img/04-zdjecia.jpg",
+        "usg": "img/04-usg.jpg",
+        "legenda": [
+          "asterisks *: ==yellow - LHBT==, white - glenohumeral ligament",
+          "lat - lateral, SupraS - supraspinatus muscle, HUM - humerus, SubS - subscapularis muscle, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/04-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 5,
+      "tytul": "Supraspinatus w osi krótkiej + subacromial-subdeltoid bursa",
+      "pozycja": "Ramię w wyproście (ręka mniej więcej na linii pośladka). Taka pozycja „wyciąga” ścięgno SupraS spod wyrostka barkowego.",
+      "badanie": [
+        "Głowicę ustawiamy jak do badania LHBT w osi krótkiej, ale z uwzględnieniem zmiany pozycji kości ramiennej.",
+        "Jeśli widzimy bruzdę, zjeżdżamy do boku, aby dobrze widzieć guzek większy.",
+        "Potem jedziemy proksymalnie po guzku większym, jednocześnie zmieniając kąt przyłożenia głowicy, aby ciągle obrazować pod kątem 90°.",
+        "Ścięgno końcowe (słońce) będzie wschodzić zza szczytu (guzka większego).",
+        "Przy badaniu zwrócić uwagę na kaletkę podbarkowo-podnaramienną."
+      ],
+      "obraz": {
+        "os": "oś krótka",
+        "zdjecia": "img/05-zdjecia.jpg",
+        "usg": "img/05-usg.jpg",
+        "legenda": [
+          "asterisks *: ==yellow - subacromial-subdeltoid bursa==, white - articular cartilage of humeral head",
+          "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, LT - lesser tubercle, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/05-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 6,
+      "tytul": "Supraspinatus w osi długiej",
+      "pozycja": "Ramię w wyproście (ręka mniej więcej na linii pośladka). Taka pozycja „wyciąga” ścięgno SupraS spod wyrostka barkowego.",
+      "badanie": [
+        "Głowicę ustawiamy tak, aby ścięgno SupraS było widoczne w osi krótkiej.",
+        "Następnie obracamy głowicę o 90° i w ten sposób powinniśmy otrzymać widok w osi długiej.",
+        "Ścięgno końcowe SupraS widzimy poprawnie dopiero, kiedy na obrazie zobaczymy równolegle przebiegające włókna.",
+        "Żeby mieć pewność, że obrazujemy to ścięgno, przesuwamy głowicę przyśrodkowo, tak aby zobrazować LHBT w bruździe (ma charakterystyczny wygląd)."
+      ],
+      "obraz": {
+        "os": "oś długa",
+        "zdjecia": "img/06-zdjecia.jpg",
+        "usg": "img/06-usg.jpg",
+        "legenda": [
+          "lat - lateral, SupraS - supraspinatus tendon, GT - greater tubercle, HUM - humerus, med - medial"
+        ]
+      },
+      "nagranie": { "kadr": "img/06-nagranie.jpg", "wideo": "" }
+    },
+    {
+      "id": 7,
+      "tytul": "W przygotowaniu",
+      "wkrotce": true
+    },
+    {
+      "id": 8,
+      "tytul": "W przygotowaniu",
+      "wkrotce": true
+    }
+  ]
+}
