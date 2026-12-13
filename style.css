@@ -129,8 +129,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
   padding: 9px 20px;
   border-radius: 999px;
   background: var(--yellow); color: var(--black);
-  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
 }
+.menu__title span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu nav {
   flex: 1; min-height: 0; display: flex;
   background: var(--panel);
