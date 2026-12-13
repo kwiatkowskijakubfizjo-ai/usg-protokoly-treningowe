@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Sanchez:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -47,12 +48,12 @@
     <main class="content">
       <div class="topbar">
         <div class="tabs" role="tablist">
-          <a class="tab" role="tab" id="tab-obraz" href="#" title="Skrót: O">Obraz</a>
-          <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: N">Nagranie</a>
+          <a class="tab" role="tab" id="tab-obraz" href="#" title="Skrót: ←">Obraz</a>
+          <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: →">Nagranie</a>
         </div>
-        <p class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> sekcje · <kbd>O</kbd><kbd>N</kbd> zakładki · <kbd>1</kbd>–<kbd>8</kbd> skok · <kbd>Esc</kbd> protokoły</p>
+        <p class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> sekcje · <kbd>←</kbd><kbd>→</kbd> obraz / nagranie ·<kbd>1</kbd>–<kbd>8</kbd> skok · <kbd>Esc</kbd> protokoły</p>
         <div class="pager">
-          <a class="pager__btn" id="prev" href="#" aria-label="Poprzednia sekcja">‹</a>
+          <a class="pager__btn" id="prev" href="#" aria-label="Poprzednia sekcja (↑)">‹</a>
           <span class="pager__pos" id="pager-pos"></span>
           <a class="pager__btn" id="next" href="#" aria-label="Następna sekcja">›</a>
         </div>
@@ -67,6 +68,6 @@
     <img alt="">
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

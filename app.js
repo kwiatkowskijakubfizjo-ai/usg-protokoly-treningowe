@@ -93,16 +93,17 @@
   // ---------- widoki sekcji ----------
   function viewObraz(s) {
     var o = s.obraz || {};
+    // Stałe wymiary grafik: zdjęcia 660×1200 px, USG 1600×1000 px (16:10)
     return '<div class="obraz">' +
-      '<div class="obraz__photos"><img class="zoomable" src="' + esc(src(pid, o.zdjecia)) +
-        '" alt="Ustawienie głowicy i prowadzący" loading="lazy"></div>' +
-      '<figure class="obraz__usg" style="margin:0">' +
-        (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
-        '<img class="zoomable" src="' + esc(src(pid, o.usg)) + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
-      "</figure>" +
-      (o.legenda && o.legenda.length
-        ? '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>"
-        : "") +
+      '<div class="obraz__stage">' +
+        '<div class="obraz__photos"><img class="zoomable" src="' + esc(src(pid, o.zdjecia)) +
+          '" alt="Ustawienie głowicy i prowadzący" loading="lazy"></div>' +
+        '<figure class="obraz__usg">' +
+          (o.os ? "<figcaption>" + fmt(o.os) + "</figcaption>" : "") +
+          '<img class="zoomable" src="' + esc(src(pid, o.usg)) + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
+        "</figure>" +
+      "</div>" +
+      '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>" +
       "</div>";
   }
 
@@ -256,13 +257,15 @@
         if (p && !p.wkrotce) location.hash = "#/" + p.id + "/1";
         return;
       }
-      if (k === "o" && !$("tab-obraz").hidden) location.hash = $("tab-obraz").hash;
-      if (k === "n" && !$("tab-nagranie").hidden) location.hash = $("tab-nagranie").hash;
       if (/^[1-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
         location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
       }
-      if (e.key === "ArrowLeft" && $("prev").getAttribute("aria-disabled") === "false") location.hash = $("prev").hash;
-      if (e.key === "ArrowRight" && $("next").getAttribute("aria-disabled") === "false") location.hash = $("next").hash;
+      // ← → : zakładki Obraz / Nagranie
+      if (e.key === "ArrowLeft" && !$("tab-obraz").hidden) { e.preventDefault(); location.hash = $("tab-obraz").hash; }
+      if (e.key === "ArrowRight" && !$("tab-nagranie").hidden) { e.preventDefault(); location.hash = $("tab-nagranie").hash; }
+      // ↑ ↓ : poprzednia / następna sekcja
+      if (e.key === "ArrowUp" && $("prev").getAttribute("aria-disabled") === "false") { e.preventDefault(); location.hash = $("prev").hash; }
+      if (e.key === "ArrowDown" && $("next").getAttribute("aria-disabled") === "false") { e.preventDefault(); location.hash = $("next").hash; }
     });
   }
 

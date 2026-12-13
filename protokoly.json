@@ -10,20 +10,20 @@
       "okladka": "img/01-usg.jpg"
     },
     {
-      "id": "protokol-2",
-      "nazwa": "Protokół 2",
+      "id": "lokiec",
+      "nazwa": "ŁOKIEĆ",
       "opis": "W przygotowaniu",
       "wkrotce": true
     },
     {
-      "id": "protokol-3",
-      "nazwa": "Protokół 3",
+      "id": "biodro",
+      "nazwa": "BIODRO",
       "opis": "W przygotowaniu",
       "wkrotce": true
     },
     {
-      "id": "protokol-4",
-      "nazwa": "Protokół 4",
+      "id": "kolano",
+      "nazwa": "KOLANO",
       "opis": "W przygotowaniu",
       "wkrotce": true
     }

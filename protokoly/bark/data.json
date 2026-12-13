@@ -1,5 +1,5 @@
 {
-  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a.",
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Wymiary grafik: 'usg' 1600x1000 px, 'zdjecia' 660x1200 px, 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie.",
   "tytul": "BARK - PROTOKÓŁ TRENINGOWY",
   "sekcje": [
     {
