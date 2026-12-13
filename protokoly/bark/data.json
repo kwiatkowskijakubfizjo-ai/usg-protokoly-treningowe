@@ -72,7 +72,7 @@
         "kadr": "img/01-nagranie.jpg",
         "wideo": "https://www.youtube.com/watch?v=Us_8gKPbrdk",
         "od": "0:31",
-        "do": "2:43"
+        "do": "2:57"
       }
     },
     {
@@ -141,7 +141,9 @@
       },
       "nagranie": {
         "kadr": "img/02-nagranie.jpg",
-        "wideo": ""
+        "wideo": "https://www.youtube.com/watch?v=Us_8gKPbrdk",
+        "od": "2:59",
+        "do": "4:13"
       }
     },
     {
