@@ -180,9 +180,9 @@
   function getLevels() {
     try { return JSON.parse(localStorage.getItem("usg-poziom-" + pid)) || {}; } catch (e) { return {}; }
   }
-  function setLevel(id, lvl) {
+  function setLevel(id, lvl, keep) {
     var all = getLevels();
-    if (all[id] === lvl) delete all[id]; else all[id] = lvl;   // ponowne kliknięcie czyści wybór
+    if (lvl === null || (!keep && all[id] === lvl)) delete all[id]; else all[id] = lvl;   // ponowne kliknięcie czyści wybór
     try { localStorage.setItem("usg-poziom-" + pid, JSON.stringify(all)); } catch (e) {}
     return all[id];
   }
@@ -206,15 +206,34 @@
       '<div class="card__body">' + paras(s.tresc) + '<ol class="toclist">' + items + "</ol></div></section>";
   }
 
+  function sliderHtml(id, v) {
+    var has = typeof v === "number";
+    return '<div class="lvs' + (has ? " lvs--" + v : "") + '" role="slider" tabindex="0" data-sec="' + id + '" aria-label="Poziom zaawansowania – sekcja ' + id +
+      '" aria-valuemin="0" aria-valuemax="3"' + (has ? ' aria-valuenow="' + v + '" aria-valuetext="' + LEVELS[v] + '"' : ' aria-valuetext="nie wybrano"') + '>' +
+      '<div class="lvs__track"><div class="lvs__fill" style="width:' + (has ? v / 3 * 100 : 0) + '%"></div>' +
+      LEVELS.map(function (name, i) { return '<span class="lvs__dot' + (has && i <= v ? " is-on" : "") + '" style="left:' + (i / 3 * 100) + '%" title="' + name + '"></span>'; }).join("") +
+      '</div><span class="lvs__name">' + (has ? LEVELS[v] : "—") + "</span></div>";
+  }
+  function updateSlider(el, v) {
+    var has = typeof v === "number";
+    el.className = "lvs" + (has ? " lvs--" + v : "");
+    el.querySelector(".lvs__fill").style.width = (has ? v / 3 * 100 : 0) + "%";
+    Array.prototype.forEach.call(el.querySelectorAll(".lvs__dot"), function (d, i) { d.classList.toggle("is-on", has && i <= v); });
+    el.querySelector(".lvs__name").textContent = has ? LEVELS[v] : "—";
+    el.setAttribute("aria-valuetext", has ? LEVELS[v] : "nie wybrano");
+    if (has) el.setAttribute("aria-valuenow", v); else el.removeAttribute("aria-valuenow");
+  }
+  function sliderAt(el, clientX) {
+    var r = el.querySelector(".lvs__track").getBoundingClientRect();
+    return Math.max(0, Math.min(3, Math.round((clientX - r.left) / r.width * 3)));
+  }
+
   // Wprowadzenie → zakładka „Postęp”: sekcja | poziom opanowania | notatka
   function viewIntro(s) {
     var lv = getLevels(), notes = getNotes();
     var rows = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
-      var cells = LEVELS.map(function (name, i) {
-        return '<td class="toc__lv">' + (x.wkrotce ? "" :
-          '<button type="button" class="chk chk--' + i + '" role="checkbox" aria-checked="' + (lv[x.id] === i) +
-          '" aria-label="' + name + '" title="' + name + '" data-sec="' + x.id + '" data-lvl="' + i + '"></button>') + "</td>";
-      }).join("");
+      // suwak: 4 punkty = 4 poziomy; brak wyboru = szary
+      var cells = '<td class="toc__lv">' + (x.wkrotce ? "" : sliderHtml(x.id, lv[x.id])) + "</td>";
       return '<tr' + (x.wkrotce ? ' class="is-soon"' : "") + '>' +
         '<td class="toc__name"><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></td>" +
         cells +
@@ -226,7 +245,7 @@
       '<div class="card__head"><span class="card__label">Postęp</span></div>' +
       '<div class="card__body">' +
         '<table class="toc"><thead><tr><th class="toc__name">Sekcja</th>' +
-          LEVELS.map(function (name, i) { return '<th class="toc__lv toc__lv--' + i + '">' + name + "</th>"; }).join("") +
+          '<th class="toc__lv">Poziom zaawansowania</th>' +
           '<th class="toc__note">Notatka</th></tr></thead><tbody>' + rows + "</tbody></table>" +
       "</div></section>";
   }
@@ -366,15 +385,37 @@
   // ---------- lightbox + klawiatura ----------
   function initEvents() {
     var lb = $("lightbox"), img = lb.querySelector("img"), lbFrame = $("lightbox-frame");
+    // suwak poziomu: przeciąganie / kliknięcie punktu; kliknięcie wybranego punktu czyści wybór; ← → na klawiaturze
+    var drag = null;
+    document.addEventListener("pointerdown", function (e) {
+      var el = e.target.closest && e.target.closest(".lvs");
+      if (!el) return;
+      e.preventDefault(); el.focus();
+      var v = sliderAt(el, e.clientX), before = getLevels()[el.dataset.sec];
+      drag = { el: el, moved: false, start: v, before: before };
+      updateSlider(el, setLevel(el.dataset.sec, v, true));
+      try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var v = sliderAt(drag.el, e.clientX);
+      if (v !== getLevels()[drag.el.dataset.sec]) { drag.moved = true; updateSlider(drag.el, setLevel(drag.el.dataset.sec, v, true)); }
+    });
+    document.addEventListener("pointerup", function () {
+      if (drag && !drag.moved && drag.before === drag.start) updateSlider(drag.el, setLevel(drag.el.dataset.sec, null));
+      drag = null;
+    });
+    document.addEventListener("keydown", function (e) {
+      var el = e.target.closest && e.target.closest(".lvs");
+      if (!el || !/^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Delete|Backspace)$/.test(e.key)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var cur = getLevels()[el.dataset.sec], v;
+      if (e.key === "Delete" || e.key === "Backspace") v = null;
+      else v = typeof cur !== "number" ? 0 : Math.max(0, Math.min(3, cur + (/Right|Up/.test(e.key) ? 1 : -1)));
+      updateSlider(el, setLevel(el.dataset.sec, v, true));
+    }, true);
     document.addEventListener("click", function (e) {
       var t = e.target;
-      var chk = t.closest && t.closest(".chk");
-      if (chk) {
-        // jeden poziom na wiersz; ponowne kliknięcie zaznaczonego czyści wybór
-        var cur = setLevel(chk.dataset.sec, +chk.dataset.lvl);
-        Array.prototype.forEach.call(chk.closest("tr").querySelectorAll(".chk"), function (b) { b.setAttribute("aria-checked", String(+b.dataset.lvl === cur)); });
-        return;
-      }
       var lab = t.closest && t.closest(".lab");
       if (lab) {
         // kliknięcie / dotknięcie opisu przypina podpowiedź (na ekranach dotykowych nie ma najechania)
