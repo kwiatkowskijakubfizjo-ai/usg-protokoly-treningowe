@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -38,8 +38,8 @@
   <div class="app" id="protocol" hidden>
     <!-- MENU 1-8 -->
     <aside class="menu" id="menu">
-      <a class="menu__back" href="#/" title="Skrót: Backspace">‹ Wszystkie protokoły</a>
       <div class="menu__head">
+        <a class="menu__back" href="#/" aria-label="Wszystkie protokoły" title="Wszystkie protokoły (Backspace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12L14.5 18"/></svg></a>
         <h1 class="menu__title" id="app-title"></h1>
         <button class="menu__toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-list">
           <span id="menu-current">Menu</span>
