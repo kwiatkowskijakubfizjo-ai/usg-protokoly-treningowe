@@ -196,6 +196,17 @@
   }
 
   // sekcja 0: wprowadzenie (tekst z "tresc" + spis treści: sekcja | poziom opanowania | notatka)
+  // Wprowadzenie → zakładka „Spis treści”: lista sekcji
+  function viewToc(s) {
+    var items = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
+      return '<li' + (x.wkrotce ? ' class="is-soon"' : "") + '><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></li>";
+    }).join("");
+    return '<section class="card intro">' +
+      '<div class="card__head"><span class="card__label">Spis treści</span></div>' +
+      '<div class="card__body">' + paras(s.tresc) + '<ol class="toclist">' + items + "</ol></div></section>";
+  }
+
+  // Wprowadzenie → zakładka „Postęp”: sekcja | poziom opanowania | notatka
   function viewIntro(s) {
     var lv = getLevels(), notes = getNotes();
     var rows = data.sekcje.filter(function (x) { return x.id !== s.id; }).map(function (x) {
@@ -212,9 +223,8 @@
           (notes[x.id] ? "Pokaż" : "Dodaj notatkę…") + "</button>") + "</td></tr>";
     }).join("");
     return '<section class="card intro">' +
-      '<div class="card__head"><span class="card__label">' + fmt(s.tytul) + "</span></div>" +
-      '<div class="card__body">' + paras(s.tresc) +
-        '<h2 class="intro__h">Spis treści</h2>' +
+      '<div class="card__head"><span class="card__label">Postęp</span></div>' +
+      '<div class="card__body">' +
         '<table class="toc"><thead><tr><th class="toc__name">Sekcja</th>' +
           LEVELS.map(function (name, i) { return '<th class="toc__lv toc__lv--' + i + '">' + name + "</th>"; }).join("") +
           '<th class="toc__note">Notatka</th></tr></thead><tbody>' + rows + "</tbody></table>" +
@@ -242,6 +252,9 @@
     $("menu-toggle").setAttribute("aria-expanded", String(open));
   }
 
+  var tabHtml = null;
+  var ICO_TOC = '<svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5H20M9 12H20M9 17.5H20"/><path d="M4.5 6.5H5M4.5 12H5M4.5 17.5H5"/></svg>';
+  var ICO_POSTEP = '<svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20H20"/><path d="M7 16V12M12 16V8M17 16V4.5"/></svg>';
   function renderProtocol(sectionId, tab) {
     var idx = sectionId === null ? 0 : data.sekcje.findIndex(function (s) { return s.id === sectionId; });
     if (idx < 0) idx = 0;
@@ -264,8 +277,19 @@
     var tO = $("tab-obraz"), tN = $("tab-nagranie");
     tO.href = base() + s.id;
     tN.href = base() + s.id + "/nagranie";
-    var bare = !!(s.wkrotce || s.wstep);   // wprowadzenie i sekcje „w przygotowaniu”: bez zakładek i przycisków
-    tO.hidden = tN.hidden = bare;
+    var bare = !!(s.wkrotce || s.wstep);   // wprowadzenie i sekcje „w przygotowaniu”: bez przycisków sekcji
+    // we wprowadzeniu zakładki to „Spis treści” i „Postęp”
+    if (!tabHtml) tabHtml = [tO.innerHTML, tN.innerHTML];
+    if (s.wstep) {
+      tO.innerHTML = ICO_TOC + "Spis treści";
+      tN.innerHTML = ICO_POSTEP + "Postęp";
+      tN.href = base() + s.id + "/postep";
+      tO.title = "Skrót: ←"; tN.title = "Skrót: →";
+    } else {
+      tO.innerHTML = tabHtml[0]; tN.innerHTML = tabHtml[1];
+    }
+    if (s.wstep && tab === "nagranie") tab = "obraz";
+    tO.hidden = tN.hidden = !!s.wkrotce;
     $("toggle-labels").hidden = bare;
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
@@ -288,10 +312,10 @@
     bn.classList.toggle("has-note", !!getNotes()[s.id]);
     closeInfo();
     tO.setAttribute("aria-selected", String(tab === "obraz"));
-    tN.setAttribute("aria-selected", String(tab === "nagranie"));
+    tN.setAttribute("aria-selected", String(tab === "nagranie" || (s.wstep && tab === "postep")));
 
     // treść
-    $("view").innerHTML = s.wstep ? viewIntro(s) : s.wkrotce ? viewSoon(s) : tab === "nagranie" ? viewNagranie(s) : viewObraz(s);
+    $("view").innerHTML = s.wstep ? (tab === "postep" ? viewIntro(s) : viewToc(s)) : s.wkrotce ? viewSoon(s) : tab === "nagranie" ? viewNagranie(s) : viewObraz(s);
 
     // poprzednia / następna (ta sama zakładka)
     var suffix = tab === "nagranie" ? "/nagranie" : "";
@@ -311,7 +335,7 @@
     // stare adresy (#/1, #/1/nagranie) -> #/bark/...
     if (/^\d+(\/|$)/.test(h)) { location.replace("#/bark/" + h); return; }
 
-    var m = h.match(/^([\w-]+)(?:\/(\d+))?(?:\/(obraz|nagranie))?/);
+    var m = h.match(/^([\w-]+)(?:\/(\d+))?(?:\/(obraz|nagranie|postep))?/);
     var p = m && findProt(m[1]);
     if (!p || p.wkrotce) {
       if (h) { location.replace("#/"); return; }
@@ -480,7 +504,7 @@
         return;
       }
       if (/^[0-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
-        location.hash = base() + k + ($("tab-nagranie").getAttribute("aria-selected") === "true" ? "/nagranie" : "");
+        location.hash = base() + k + (/\/nagranie$/.test(location.hash) ? "/nagranie" : "");
       }
       // ← → : zakładki Obraz / Nagranie
       if (e.key === "ArrowLeft" && !$("tab-obraz").hidden) { e.preventDefault(); location.hash = $("tab-obraz").hash; }

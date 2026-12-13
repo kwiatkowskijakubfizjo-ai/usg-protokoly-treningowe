@@ -387,6 +387,12 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .intro .card__body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px; }
 .intro__h { font-family: var(--head); font-weight: 900; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--yellow); margin: 0 0 10px; }
 .intro .card__body > p + .intro__h { margin-top: 18px; }
+/* zakładka „Spis treści” we wprowadzeniu */
+.toclist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.toclist a { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; border-radius: 10px; background: #1b1c12; color: var(--text); text-decoration: none; font-size: 15px; }
+.toclist a:hover, .toclist a:focus-visible { background: #2a2b1a; color: var(--yellow); outline: none; }
+.toclist .toc__nr { color: var(--yellow); font-weight: 700; min-width: 1.4em; }
+.toclist .is-soon a { color: var(--muted); }
 /* spis treści: sekcja | 4 kolumny poziomu | notatka */
 .toc { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
 .toc th {
