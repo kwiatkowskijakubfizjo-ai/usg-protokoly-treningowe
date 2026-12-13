@@ -171,15 +171,15 @@ a.tile:hover .tile__cover img { opacity: 1; }
 
 /* przycisk „Skróty”: lista skrótów klawiszowych pokazuje się po najechaniu */
 .hint { position: relative; margin-left: auto; }
+/* ten sam wygląd co zakładki Obraz / Nagranie i przełącznik Opisy */
 .hint__btn {
-  font: 700 12px var(--head);
-  letter-spacing: .04em;
+  font: 900 13px var(--head);
+  text-transform: uppercase; letter-spacing: .05em;
   background: var(--panel); color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px;
-  padding: 7px 16px; cursor: help;
+  border: 0; border-radius: 999px;
+  padding: 9px 22px; cursor: help;
 }
-.hint__btn kbd { border: 0; padding: 0; margin: 0 4px 0 0; font-size: 12px; color: inherit; }
-.hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--yellow); border-color: var(--yellow); }
+.hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--text); }
 .hint__pop {
   display: none;
   position: absolute; z-index: 20; right: 0; top: calc(100% + 8px);
@@ -203,6 +203,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
   border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer;
 }
 .toggle[hidden] { display: none; }
+/* przełącznik przy prawej krawędzi, tuż na lewo od „Skróty” */
+.topbar .toggle:not([hidden]) { margin-left: auto; }
+.topbar .toggle:not([hidden]) + .hint { margin-left: 0; }
 /* suwak wł. / wył. */
 .toggle__switch {
   position: relative; flex: none;
