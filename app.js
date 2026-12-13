@@ -169,7 +169,7 @@
   function viewNagranie(s) {
     return '<div class="nagranie">' +
       '<section class="card nagranie__video">' +
-        '<div class="card__head"><span class="card__label">Nagranie</span><span class="card__sub">' +
+        '<div class="card__head"><span class="card__label">Wybrany fragment nagrania z YT</span><span class="card__sub">' +
           s.id + ". " + fmt(s.tytul) + "</span></div>" +
         '<div class="video">' + videoHtml(s.nagranie) + "</div>" +
       "</section>" +
