@@ -180,8 +180,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
   padding: 9px 22px; cursor: help;
 }
 .hint:hover .hint__btn, .hint:focus-within .hint__btn { color: var(--text); }
-/* ikony w przyciskach PW pacjenta (krzesło) i Badanie (głowica liniowa) – rysunkowy kontur */
-.hint--info .hint__btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 16px; }
+/* ikony w przyciskach górnego paska (rysunkowy kontur): Obraz, Nagranie, Opisy, PW pacjenta (krzesło), Badanie (głowica liniowa), Skróty */
+.tab, .hint__btn { display: inline-flex; align-items: center; gap: 7px; padding-left: 14px; padding-right: 18px; }
 .hint__ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hint__pop {
   display: none;
@@ -301,7 +301,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   pointer-events: none;
 }
 /* wąska ramka: podpis wraca na obraz (w rzędzie z przyciskami nie ma miejsca) */
-@container (max-width: 880px) {
+@container (max-width: 950px) {
   .obraz__os {
     top: 10px; bottom: auto; transform: none; left: calc(27.5% + 12px);
     width: auto; max-width: calc(72.5cqw - 24px);
