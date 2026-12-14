@@ -568,7 +568,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .obraz__part--foto { position: relative; z-index: 2; }   /* nad warstwą pełnej grafiki z karty USG, żeby suwak dało się chwycić */
 .zslide { position: absolute; left: 12%; right: 12%; top: 72%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .zslide__track { position: relative; width: 100%; height: 22px; }
-.zslide__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #3a3b28; }
+.zslide__track::before { content: ""; position: absolute; left: 11px; right: 11px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #3a3b28; }
 .zslide__tick { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #5a5b45; pointer-events: none; }
 .zslide__input { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: grab; }
 .zslide__input:active { cursor: grabbing; }

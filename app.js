@@ -133,7 +133,7 @@
   function zestawHtml(n, cur) {
     if (n < 2) return "";
     var ticks = "";
-    for (var i = 0; i < n; i++) ticks += '<span class="zslide__tick" style="left:' + (i / (n - 1) * 100) + '%"></span>';
+    for (var i = 0; i < n; i++) ticks += '<span class="zslide__tick" style="left:calc(11px + (100% - 22px) * ' + (i / (n - 1)) + ')"></span>';
     return '<div class="zslide"><div class="zslide__track">' + ticks +
       '<input type="range" class="zslide__input" min="0" max="' + (n - 1) + '" step="1" value="' + cur +
       '" aria-label="Pozycja głowicy (Z)" title="Przesuń, aby zmienić pozycję głowicy (Z)"></div>' +
