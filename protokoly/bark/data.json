@@ -21,52 +21,102 @@
       ],
       "obraz": {
         "os": "Oś krótka (SAX)",
-        "grafika": "img/01-klatka-10.jpg?v=1",
+        "grafika": "img/01-klatka-20.jpg?v=2",
         "legenda": [],
         "etykiety": [],
         "zestawy": [
           {
-            "grafika": "img/01-klatka-09.jpg?v=1",
+            "grafika": "img/01-klatka-19.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-08.jpg?v=1",
+            "grafika": "img/01-klatka-18.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-07.jpg?v=1",
+            "grafika": "img/01-klatka-17.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-06.jpg?v=1",
+            "grafika": "img/01-klatka-16.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-05.jpg?v=1",
+            "grafika": "img/01-klatka-15.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-04.jpg?v=1",
+            "grafika": "img/01-klatka-14.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-03.jpg?v=1",
+            "grafika": "img/01-klatka-13.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-02.jpg?v=1",
+            "grafika": "img/01-klatka-12.jpg?v=2",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/01-klatka-01.jpg?v=1",
+            "grafika": "img/01-klatka-11.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-10.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-09.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-08.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-07.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-06.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-05.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-04.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-03.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-02.jpg?v=2",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-01.jpg?v=2",
             "legenda": [],
             "etykiety": []
           }
