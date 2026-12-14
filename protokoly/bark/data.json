@@ -73,6 +73,58 @@
             "rozm": 0.84,
             "opis": "medial"
           }
+        ],
+        "zestawy": [
+          {
+            "grafika": "img/01-klatka-01.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-02.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-03.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-04.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-05.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-06.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-07.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-08.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-09.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/01-klatka-10.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          }
         ]
       },
       "nagranie": {
