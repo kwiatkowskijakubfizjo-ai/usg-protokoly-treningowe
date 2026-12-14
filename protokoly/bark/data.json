@@ -478,27 +478,52 @@
           "Oś krótka (SAX)",
           "Oś długa (LAX) - od 2:45 do 3:00"
         ],
-        "grafika": "img/07-obraz.jpg?v=2",
+        "grafika": "img/07-klatka-01.jpg?v=1",
         "legenda": [],
         "etykiety": [],
         "zestawy": [
           {
-            "grafika": "img/07-obraz-2.jpg?v=1",
+            "grafika": "img/07-klatka-02.jpg?v=1",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/07-obraz-3.jpg?v=1",
+            "grafika": "img/07-klatka-03.jpg?v=1",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/07-obraz-4.jpg?v=1",
+            "grafika": "img/07-klatka-04.jpg?v=1",
             "legenda": [],
             "etykiety": []
           },
           {
-            "grafika": "img/07-obraz-5.jpg?v=1",
+            "grafika": "img/07-klatka-05.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-klatka-06.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-klatka-07.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-klatka-08.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-klatka-09.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-klatka-10.jpg?v=1",
             "legenda": [],
             "etykiety": []
           }
