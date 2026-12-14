@@ -92,7 +92,10 @@
         "Śledzimy dystalnie LHBT, aż dotrzemy do ścięgna końcowego piersiowego większego."
       ],
       "obraz": {
-        "os": ["Oś krótka (SAX) - dla ramienia", "Oś długa (LAX) - dla ścięgna końcowego PM"],
+        "os": [
+          "Oś krótka (SAX) - dla ramienia",
+          "Oś długa (LAX) - dla ścięgna końcowego PM"
+        ],
         "grafika": "img/02-obraz.jpg?v=3",
         "legenda": [
           "asterisk * - pectoralis major tendon",
@@ -471,13 +474,31 @@
       "id": 7,
       "tytul": "Infraspinatus w obu osiach",
       "obraz": {
-        "os": ["Oś krótka (SAX)", "Oś długa (LAX) - od 2:45 do 3:00"],
+        "os": [
+          "Oś krótka (SAX)",
+          "Oś długa (LAX) - od 2:45 do 3:00"
+        ],
         "grafika": "img/07-obraz.jpg?v=2",
         "legenda": [],
         "etykiety": [],
         "zestawy": [
           {
             "grafika": "img/07-obraz-2.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-obraz-3.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-obraz-4.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/07-obraz-5.jpg?v=1",
             "legenda": [],
             "etykiety": []
           }
