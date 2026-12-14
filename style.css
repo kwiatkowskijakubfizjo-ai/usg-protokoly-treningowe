@@ -561,3 +561,5 @@ a.tile:hover .tile__cover img { opacity: 1; }
 
 /* gdy otwarta jest podpowiedź (PW pacjenta / Badanie), odtwarzacz nie przechwytuje kursora – podpowiedź zamyka się po zjechaniu */
 .app:has(.hint--info.is-open) .video iframe, .app:has(.hint--info.is-open) .video video { pointer-events: none; }
+/* podpowiedź bez treści (sekcje w przygotowaniu) */
+.hint__todo { color: var(--muted); font-style: italic; margin: 0; }

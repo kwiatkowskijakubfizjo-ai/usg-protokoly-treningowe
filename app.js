@@ -240,7 +240,7 @@
       return '<tr' + (x.wkrotce ? ' class="is-soon"' : "") + '>' +
         '<td class="toc__name"><a href="' + base() + x.id + '"><span class="toc__nr">' + x.id + ".</span>" + fmt(x.tytul) + "</a></td>" +
         cells +
-        '<td class="toc__note">' + (x.wkrotce ? "" :
+        '<td class="toc__note">' + (x.wkrotce && !notes[x.id] ? "" :
           '<button type="button" class="note' + (notes[x.id] ? " has-note" : " is-empty") + '" data-sec="' + x.id + '" aria-label="Notatka do sekcji ' + x.id + '">' +
           (notes[x.id] ? "Pokaż" : "Dodaj notatkę…") + "</button>") + "</td></tr>";
     }).join("");
@@ -299,7 +299,8 @@
     var tO = $("tab-obraz"), tN = $("tab-nagranie");
     tO.href = base() + s.id;
     tN.href = base() + s.id + "/nagranie";
-    var bare = !!(s.wkrotce || s.wstep);   // wprowadzenie i sekcje „w przygotowaniu”: bez przycisków sekcji
+    var bare = !!s.wstep;   // wprowadzenie: bez przycisków sekcji; pozostałe sekcje (też „w przygotowaniu”) mają pełny pasek
+    var TODO = '<p class="hint__todo">W przygotowaniu</p>';
     // we wprowadzeniu zakładki to „Spis treści” i „Postęp”
     if (!tabHtml) tabHtml = [tO.innerHTML, tN.innerHTML];
     if (s.wstep) {
@@ -311,22 +312,21 @@
       tO.innerHTML = tabHtml[0]; tN.innerHTML = tabHtml[1];
     }
     if (s.wstep && tab === "nagranie") tab = "obraz";
-    tO.hidden = tN.hidden = !!s.wkrotce;
-    $("toggle-labels").hidden = bare || !(s.obraz && s.obraz.grafika);
+    tO.hidden = tN.hidden = false;
+    $("toggle-labels").hidden = bare;
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
     var os = s.obraz && s.obraz.os;
-    $("hint-os").hidden = bare || !os;
-    // "os" może być tekstem albo listą linii
-    $("hint-os-text").innerHTML = os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : "";
-    var showInfo = !bare;
-    $("hint-pw").hidden = !(showInfo && (s.pozycja || s.pozycja_obraz));
-    $("hint-badanie").hidden = !(showInfo && s.badanie && s.badanie.length);
+    $("hint-os").hidden = bare;
+    // "os" może być tekstem albo listą linii; brak treści = „W przygotowaniu”
+    $("hint-os-text").innerHTML = os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : TODO;
+    $("hint-pw").hidden = bare;
+    $("hint-badanie").hidden = bare;
     $("hint-pw-text").innerHTML =
       (s.pozycja_obraz ? '<div class="hint__fig"><img class="hint__img" src="' + esc(src(pid, s.pozycja_obraz)) +
         '" alt="Schemat pozycji wyjściowej pacjenta"></div>' : "") +
-      (s.pozycja ? "<p>" + fmt(s.pozycja) + "</p>" : "");
-    $("hint-badanie-text").innerHTML = paras(s.badanie);
+      (s.pozycja ? "<p>" + fmt(s.pozycja) + "</p>" : "") || TODO;
+    $("hint-badanie-text").innerHTML = (s.badanie && s.badanie.length) ? paras(s.badanie) : TODO;
     // Notatka: przycisk w pasku przycisków otwiera okno notatki do tej sekcji
     var bn = $("btn-note");
     bn.hidden = bare;
@@ -337,7 +337,9 @@
     tN.setAttribute("aria-selected", String(tab === "nagranie" || (s.wstep && tab === "postep")));
 
     // treść
-    $("view").innerHTML = s.wstep ? (tab === "postep" ? viewIntro(s) : viewToc(s)) : s.wkrotce ? viewSoon(s) : tab === "nagranie" ? viewNagranie(s) : viewObraz(s);
+    $("view").innerHTML = s.wstep ? (tab === "postep" ? viewIntro(s) : viewToc(s)) :
+      tab === "nagranie" ? (s.nagranie ? viewNagranie(s) : viewSoon(s)) :
+      s.wkrotce ? viewSoon(s) : viewObraz(s);
 
     // poprzednia / następna (ta sama zakładka)
     var suffix = tab === "nagranie" ? "/nagranie" : "";
