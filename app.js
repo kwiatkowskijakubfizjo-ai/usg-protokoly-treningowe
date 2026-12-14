@@ -593,6 +593,16 @@
       if (/^[0-9]$/.test(k) && data && data.sekcje.some(function (s) { return s.id === +k; })) {
         location.hash = base() + k + (/\/nagranie$/.test(location.hash) ? "/nagranie" : "");
       }
+      // Shift + ← → : poprzednia / następna pozycja głowicy (punkty suwaka)
+      if (e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        var zr = document.querySelector(".zslide__input");
+        if (zr) {
+          e.preventDefault();
+          var zn = +zr.max + 1, zt = zIdx + (e.key === "ArrowRight" ? 1 : -1);
+          if (zt >= 0 && zt < zn) setZestaw(zt);
+        }
+        return;
+      }
       // ← → : zakładki Obraz / Nagranie
       if (e.key === "ArrowLeft" && !$("tab-obraz").hidden) { e.preventDefault(); location.hash = $("tab-obraz").hash; }
       if (e.key === "ArrowRight" && !$("tab-nagranie").hidden) { e.preventDefault(); location.hash = $("tab-nagranie").hash; }
