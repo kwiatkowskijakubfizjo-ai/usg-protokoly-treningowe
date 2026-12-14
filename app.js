@@ -129,11 +129,15 @@
   function zestawy(o) {
     return [{ grafika: o.grafika, etykiety: o.etykiety, legenda: o.legenda }].concat(o.zestawy || []);
   }
+  // suwak pod zdjęciem przyłożenia głowicy: imituje przesuwanie głowicy (każda pozycja = zestaw zdjęć)
   function zestawHtml(n, cur) {
     if (n < 2) return "";
-    var b = "";
-    for (var i = 0; i < n; i++) b += '<button type="button" class="zset' + (i === cur ? " is-on" : "") + '" data-z="' + i + '" aria-pressed="' + (i === cur) + '" title="Zestaw ' + (i + 1) + ' (Z)">' + (i + 1) + "</button>";
-    return '<span class="zsets" role="group" aria-label="Zestaw obrazów">' + b + "</span>";
+    var ticks = "";
+    for (var i = 0; i < n; i++) ticks += '<span class="zslide__tick" style="left:' + (i / (n - 1) * 100) + '%"></span>';
+    return '<div class="zslide"><div class="zslide__track">' + ticks +
+      '<input type="range" class="zslide__input" min="0" max="' + (n - 1) + '" step="1" value="' + cur +
+      '" aria-label="Pozycja głowicy (Z)" title="Przesuń, aby zmienić pozycję głowicy (Z)"></div>' +
+      '<div class="zslide__lbl">Pozycja głowicy <b class="zslide__n">' + (cur + 1) + " / " + n + "</b></div></div>";
   }
   function viewObraz(s) {
     var o0 = s.obraz || {};
@@ -141,6 +145,8 @@
     var zs = zestawy(o0);
     if (zIdx >= zs.length) zIdx = 0;
     var o = zs[zIdx], sw = zestawHtml(zs.length, zIdx);
+    // wczytaj z wyprzedzeniem pozostałe zestawy, żeby przesuwanie było płynne
+    zs.forEach(function (z) { if (z.grafika) { var p = new Image(); p.src = src(pid, z.grafika); } });
     // sekcja z samym nagraniem: w zakładce Obraz informacja zamiast pustej grafiki
     if (!o.grafika) return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
       '</strong>Obraz do tej sekcji jest jeszcze w przygotowaniu. Nagranie znajdziesz w zakładce <a href="' + base() + s.id + '/nagranie">Nagranie</a>.</div>';
@@ -150,13 +156,14 @@
     return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
       '<figure class="obraz__stage">' +
         '<section class="card obraz__part obraz__part--foto">' +
-          '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span>' + sw + "</div>" +
+          '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span></div>' +
           '<div class="obraz__frame obraz__frame--foto"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Przyłożenie głowicy: ' + esc(plain(s.tytul)) + '">' +
           "</div></div>" +
+          sw +
         "</section>" +
         '<section class="card obraz__part obraz__part--usg">' +
-          '<div class="card__head"><span class="card__label">USG</span>' + sw + "</div>" +
+          '<div class="card__head"><span class="card__label">USG</span></div>' +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
             '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
@@ -172,7 +179,13 @@
     if (!s || !document.querySelector(".obraz")) return;
     var n = zestawy(s.obraz || {}).length;
     zIdx = ((i % n) + n) % n;
-    $("view").innerHTML = viewObraz(s);
+    // podmiana na miejscu (bez przebudowy widoku), żeby nie przerwać przeciągania suwaka
+    var o = zestawy(s.obraz || {})[zIdx], url = src(pid, o.grafika);
+    Array.prototype.forEach.call(document.querySelectorAll(".obraz__part img"), function (im) { im.src = url; });
+    var lab = document.querySelector(".obraz .labels"); if (lab) lab.innerHTML = labelsHtml(o.etykiety);
+    var leg = document.querySelector(".obraz .legend .card__body"); if (leg) leg.innerHTML = paras(o.legenda);
+    var r = document.querySelector(".zslide__input"); if (r && +r.value !== zIdx) r.value = zIdx;
+    var nEl = document.querySelector(".zslide__n"); if (nEl) nEl.textContent = (zIdx + 1) + " / " + n;
   }
 
   // pokaż / ukryj warstwę opisów (pamiętane w przeglądarce)
@@ -413,6 +426,9 @@
   // ---------- lightbox + klawiatura ----------
   function initEvents() {
     var lb = $("lightbox"), img = lb.querySelector("img"), lbFrame = $("lightbox-frame");
+    document.addEventListener("input", function (e) {
+      if (e.target.classList && e.target.classList.contains("zslide__input")) setZestaw(+e.target.value);
+    });
     // suwak poziomu: przeciąganie / kliknięcie punktu; kliknięcie wybranego punktu czyści wybór; ← → na klawiaturze
     var drag = null;
     document.addEventListener("pointerdown", function (e) {
@@ -444,8 +460,6 @@
     }, true);
     document.addEventListener("click", function (e) {
       var t = e.target;
-      var zb = t.closest && t.closest(".zset");
-      if (zb) { setZestaw(+zb.dataset.z); return; }
       var lab = t.closest && t.closest(".lab");
       if (lab) {
         // kliknięcie / dotknięcie opisu przypina podpowiedź (na ekranach dotykowych nie ma najechania)
