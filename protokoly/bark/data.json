@@ -22,7 +22,11 @@
       "obraz": {
         "os": "Oś krótka (SAX)",
         "grafika": "img/01-klatka-30.jpg?v=3",
-        "legenda": [],
+        "legenda": [
+          "asterisk * - LHBT",
+          "DELT - deltoideus muscle",
+          "lat - lateral, GT - greater tubercle, SI - sulcus intertubercularis, LT - lesser tubercle, med - medial"
+        ],
         "etykiety": [],
         "zestawy": [
           {
