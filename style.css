@@ -139,7 +139,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
   overflow-y: auto;
   scrollbar-width: none;
 }
-.menu__list li { flex: 1 0 auto; display: flex; min-height: 44px; }   /* przy wielu sekcjach lista się przewija, przyciski się nie zgniatają */
+.menu__list li { flex: 1 0 auto; display: flex; min-height: clamp(56px, 8.4vh, 76px); }   /* przy wielu sekcjach lista się przewija, przyciski się nie zgniatają */
 .menu__list a {
   flex: 1;
   display: flex; align-items: center;
