@@ -470,6 +470,11 @@
     {
       "id": 7,
       "tytul": "Infraspinatus w obu osiach",
+      "obraz": {
+        "grafika": "img/07-obraz.jpg?v=1",
+        "legenda": [],
+        "etykiety": []
+      },
       "nagranie": {
         "wideo": "https://www.youtube.com/watch?v=WzCnmptsMQ8",
         "od": "0:24",
