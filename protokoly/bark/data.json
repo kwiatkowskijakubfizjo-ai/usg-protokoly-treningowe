@@ -205,7 +205,7 @@
           "Oś krótka (SAX) - dla ramienia",
           "Oś długa (LAX) - dla ścięgna końcowego PM"
         ],
-        "grafika": "img/02-klatka-01.jpg?v=1",
+        "grafika": "img/02-klatka-06.jpg?v=1",
         "legenda": [
           "asterisk * - pectoralis major tendon",
           "DELT - deltoideus muscle",
@@ -213,31 +213,6 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/02-klatka-02.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-03.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-04.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-05.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-06.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
           {
             "grafika": "img/02-klatka-07.jpg?v=1",
             "legenda": [],
