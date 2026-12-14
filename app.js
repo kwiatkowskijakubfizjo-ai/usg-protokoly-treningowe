@@ -124,8 +124,23 @@
     }).join("");
   }
 
+  // zestawy obrazów: pierwszy = pola „grafika/etykiety/legenda”, kolejne w „zestawy”
+  var zIdx = 0, zSec = null;
+  function zestawy(o) {
+    return [{ grafika: o.grafika, etykiety: o.etykiety, legenda: o.legenda }].concat(o.zestawy || []);
+  }
+  function zestawHtml(n, cur) {
+    if (n < 2) return "";
+    var b = "";
+    for (var i = 0; i < n; i++) b += '<button type="button" class="zset' + (i === cur ? " is-on" : "") + '" data-z="' + i + '" aria-pressed="' + (i === cur) + '" title="Zestaw ' + (i + 1) + ' (Z)">' + (i + 1) + "</button>";
+    return '<span class="zsets" role="group" aria-label="Zestaw obrazów">' + b + "</span>";
+  }
   function viewObraz(s) {
-    var o = s.obraz || {};
+    var o0 = s.obraz || {};
+    if (zSec !== s.id) { zSec = s.id; zIdx = 0; }
+    var zs = zestawy(o0);
+    if (zIdx >= zs.length) zIdx = 0;
+    var o = zs[zIdx], sw = zestawHtml(zs.length, zIdx);
     // sekcja z samym nagraniem: w zakładce Obraz informacja zamiast pustej grafiki
     if (!o.grafika) return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
       '</strong>Obraz do tej sekcji jest jeszcze w przygotowaniu. Nagranie znajdziesz w zakładce <a href="' + base() + s.id + '/nagranie">Nagranie</a>.</div>';
@@ -135,13 +150,13 @@
     return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
       '<figure class="obraz__stage">' +
         '<section class="card obraz__part obraz__part--foto">' +
-          '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span></div>' +
+          '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span>' + sw + "</div>" +
           '<div class="obraz__frame obraz__frame--foto"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Przyłożenie głowicy: ' + esc(plain(s.tytul)) + '">' +
           "</div></div>" +
         "</section>" +
         '<section class="card obraz__part obraz__part--usg">' +
-          '<div class="card__head"><span class="card__label">USG</span></div>' +
+          '<div class="card__head"><span class="card__label">USG</span>' + sw + "</div>" +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
             '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
@@ -150,6 +165,14 @@
       "</figure>" +
       '<div class="card legend"><div class="card__body">' + paras(o.legenda) + "</div></div>" +
       "</div>";
+  }
+
+  function setZestaw(i) {
+    var s = data && data.sekcje.find(function (x) { return x.id === zSec; });
+    if (!s || !document.querySelector(".obraz")) return;
+    var n = zestawy(s.obraz || {}).length;
+    zIdx = ((i % n) + n) % n;
+    $("view").innerHTML = viewObraz(s);
   }
 
   // pokaż / ukryj warstwę opisów (pamiętane w przeglądarce)
@@ -421,6 +444,8 @@
     }, true);
     document.addEventListener("click", function (e) {
       var t = e.target;
+      var zb = t.closest && t.closest(".zset");
+      if (zb) { setZestaw(+zb.dataset.z); return; }
       var lab = t.closest && t.closest(".lab");
       if (lab) {
         // kliknięcie / dotknięcie opisu przypina podpowiedź (na ekranach dotykowych nie ma najechania)
@@ -544,6 +569,7 @@
         return;
       }
       if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
+      if (k === "z") { setZestaw(zIdx + 1); return; }                                     // Z: następny zestaw obrazów
       if ((k === "w" || (k === "tab" && !e.shiftKey)) && data && $("notebox").hidden) {  // W lub Tab: wprowadzenie
         e.preventDefault();
         var intro = data.sekcje.find(function (x) { return x.wstep; });

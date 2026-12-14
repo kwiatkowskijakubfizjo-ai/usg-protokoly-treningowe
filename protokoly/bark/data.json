@@ -474,7 +474,14 @@
         "os": ["Oś krótka (SAX)", "Oś długa (LAX) - od 2:45 do 3:00"],
         "grafika": "img/07-obraz.jpg?v=2",
         "legenda": [],
-        "etykiety": []
+        "etykiety": [],
+        "zestawy": [
+          {
+            "grafika": "img/07-obraz-2.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          }
+        ]
       },
       "nagranie": {
         "wideo": "https://www.youtube.com/watch?v=WzCnmptsMQ8",

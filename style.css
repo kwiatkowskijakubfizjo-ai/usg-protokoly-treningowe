@@ -563,3 +563,13 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .app:has(.hint--info.is-open) .video iframe, .app:has(.hint--info.is-open) .video video { pointer-events: none; }
 /* podpowiedź bez treści (sekcje w przygotowaniu) */
 .hint__todo { color: var(--muted); font-style: italic; margin: 0; }
+
+/* przełącznik zestawów obrazów w nagłówku karty (1 / 2 / …) */
+.obraz__part .card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zsets { display: inline-flex; gap: 4px; }
+.zset {
+  min-width: 22px; height: 20px; padding: 0 6px; border: 1.5px solid rgba(0,0,0,.55); border-radius: 999px;
+  background: transparent; color: var(--black); font: 900 11px var(--head); cursor: pointer; line-height: 1;
+}
+.zset:hover { background: rgba(0,0,0,.12); }
+.zset.is-on { background: var(--black); color: var(--yellow); border-color: var(--black); }
