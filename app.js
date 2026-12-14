@@ -126,6 +126,9 @@
 
   function viewObraz(s) {
     var o = s.obraz || {};
+    // sekcja z samym nagraniem: w zakładce Obraz informacja zamiast pustej grafiki
+    if (!o.grafika) return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
+      '</strong>Obraz do tej sekcji jest jeszcze w przygotowaniu. Nagranie znajdziesz w zakładce <a href="' + base() + s.id + '/nagranie">Nagranie</a>.</div>';
     var img = esc(src(pid, o.grafika));
     // Jedna grafika 2000×1000 px, pokazana w dwóch panelach: lewe 550 px (przyłożenie głowicy)
     // i prawe 1450 px (USG). Warstwa opisów ma rozmiar całej grafiki, więc współrzędne zostają w % całości.
@@ -309,7 +312,7 @@
     }
     if (s.wstep && tab === "nagranie") tab = "obraz";
     tO.hidden = tN.hidden = !!s.wkrotce;
-    $("toggle-labels").hidden = bare;
+    $("toggle-labels").hidden = bare || !(s.obraz && s.obraz.grafika);
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
     var os = s.obraz && s.obraz.os;

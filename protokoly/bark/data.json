@@ -469,12 +469,16 @@
     },
     {
       "id": 7,
-      "tytul": "Infraspinatus w osi krótkiej",
-      "wkrotce": true
+      "tytul": "Infraspinatus w obu osiach",
+      "nagranie": {
+        "wideo": "https://www.youtube.com/watch?v=WzCnmptsMQ8",
+        "od": "0:24",
+        "do": "3:48"
+      }
     },
     {
       "id": 8,
-      "tytul": "Infraspinatus w osi długiej",
+      "tytul": "W przygotowaniu",
       "wkrotce": true
     },
     {
