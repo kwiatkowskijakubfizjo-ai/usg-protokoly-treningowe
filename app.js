@@ -286,7 +286,7 @@
     // menu: kliknięcie innej sekcji zostawia tę samą zakładkę (Obraz / Nagranie)
     Array.prototype.forEach.call(document.querySelectorAll(".menu__list a"), function (a) {
       a.setAttribute("href", base() + a.dataset.id + (tab === "nagranie" ? "/nagranie" : ""));
-      if (+a.dataset.id === s.id) a.setAttribute("aria-current", "page");
+      if (+a.dataset.id === s.id) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest" }); }
       else a.removeAttribute("aria-current");
     });
     $("menu-current").textContent = s.id + " / " + data.sekcje[data.sekcje.length - 1].id;

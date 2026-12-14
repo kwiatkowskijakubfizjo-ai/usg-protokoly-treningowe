@@ -137,8 +137,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
   list-style: none; margin: 0; padding: 0;
   flex: 1; display: flex; flex-direction: column; gap: var(--gap);
   overflow-y: auto;
+  scrollbar-width: none;
 }
-.menu__list li { flex: 1 1 0; display: flex; min-height: 44px; }
+.menu__list li { flex: 1 0 auto; display: flex; min-height: 44px; }   /* przy wielu sekcjach lista się przewija, przyciski się nie zgniatają */
 .menu__list a {
   flex: 1;
   display: flex; align-items: center;
@@ -154,6 +155,7 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .menu__list a:hover { color: var(--text); background: #222314; }
 .menu__list a[aria-current="page"] { background: var(--yellow); color: var(--black); }
 .menu__list a.is-soon { opacity: .5; }
+.menu__list::-webkit-scrollbar { display: none; }
 
 /* ---------- GÓRNY PASEK: zakładki + skróty + nawigacja ---------- */
 .topbar { display: flex; align-items: center; gap: 8px; flex: none; }
