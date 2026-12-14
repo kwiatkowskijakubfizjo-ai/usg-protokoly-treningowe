@@ -471,6 +471,7 @@
       "id": 7,
       "tytul": "Infraspinatus w obu osiach",
       "obraz": {
+        "os": ["Oś krótka (SAX)", "Oś długa (LAX) - od 2:45 do 3:00"],
         "grafika": "img/07-obraz.jpg?v=2",
         "legenda": [],
         "etykiety": []
