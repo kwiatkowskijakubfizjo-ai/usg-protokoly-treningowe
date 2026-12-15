@@ -654,6 +654,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
   --leg-h: 0px;
 }
 .obraz.is-zoom .legend { display: none; }
+/* w powiększeniu karty (zdjęcie głowicy + USG) stoją na środku ekranu: równe marginesy z lewej i prawej */
+@media (min-width: 901px) { .obraz.is-zoom .obraz__stage { justify-content: center; } }
 .obraz.is-zoom .zoomable { cursor: zoom-out; }
 .obraz.is-zoom .lab__tip { font-size: 15px; }
 .obraz.is-zoom .obraz__close {
