@@ -539,58 +539,309 @@
       ],
       "obraz": {
         "os": "Oś krótka (SAX)",
-        "grafika": "img/03-obraz.jpg?v=3",
+        "grafika": "img/03-klatka-01.jpg?v=1",
+        "legenda_stala": true,
         "legenda": [
           "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
           "DELT - deltoideus muscle, PM - pectoralis major tendon",
           "lat - lateral, HUM - humerus, med - medial"
         ],
-        "etykiety": [
+        "etykiety": [],
+        "zestawy": [
           {
-            "t": "DELT",
-            "x": 51.34,
-            "y": 32.75,
-            "opis": "deltoideus muscle"
+            "grafika": "img/03-klatka-02.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "PM",
-            "x": 76.74,
-            "y": 57.42,
-            "opis": "pectoralis major tendon"
+            "grafika": "img/03-klatka-03.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "lat",
-            "x": 29.08,
-            "y": 60.09,
-            "rozm": 0.84,
-            "opis": "lateral"
+            "grafika": "img/03-klatka-04.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "med",
-            "x": 97.5,
-            "y": 59.09,
-            "rozm": 0.84,
-            "opis": "medial"
+            "grafika": "img/03-klatka-05.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "*",
-            "x": 66.77,
-            "y": 67.57,
-            "kolor": "zolty",
-            "opis": "long head biceps belly"
+            "grafika": "img/03-klatka-06.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "*",
-            "x": 82.52,
-            "y": 74.84,
-            "kolor": "bialy",
-            "opis": "short head biceps belly"
+            "grafika": "img/03-klatka-07.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           },
           {
-            "t": "HUM",
-            "x": 50.68,
-            "y": 83.36,
-            "opis": "humerus"
+            "grafika": "img/03-klatka-08.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-09.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-10.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-11.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-12.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-13.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-14.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-15.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-16.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-17.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-18.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-19.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-20.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-21.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-22.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-23.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-24.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-25.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-26.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-27.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-28.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-29.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-30.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-31.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-32.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-33.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-34.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-35.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-36.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-37.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-38.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-39.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-40.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-41.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-42.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-43.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-44.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-45.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-46.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-47.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-48.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-49.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-50.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-51.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-52.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-53.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-54.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-55.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-56.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-57.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-58.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-59.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
+          },
+          {
+            "grafika": "img/03-klatka-60.jpg?v=1",
+            "legenda": [],
+            "etykiety": []
           }
         ]
       },
