@@ -220,6 +220,18 @@
             "legenda": [],
             "etykiety": []
           }
+        ],
+        "kierunki": [
+          {
+            "nazwa": "Anizotropia"
+          },
+          {
+            "nazwa": "Proksymalnie–Dystalnie",
+            "grafika": "img/01-proksymalnie-dystalnie.jpg?v=1",
+            "legenda": [],
+            "etykiety": [],
+            "zestawy": []
+          }
         ]
       },
       "nagranie": {
@@ -2879,6 +2891,18 @@
             "grafika": "img/07-klatka-100.jpg?v=1",
             "legenda": [],
             "etykiety": []
+          }
+        ],
+        "kierunki": [
+          {
+            "nazwa": "Oś długa"
+          },
+          {
+            "nazwa": "Oś krótka",
+            "grafika": "img/07-os-krotka.jpg?v=1",
+            "legenda": [],
+            "etykiety": [],
+            "zestawy": []
           }
         ]
       },
