@@ -540,7 +540,6 @@
       "obraz": {
         "os": "Oś krótka (SAX)",
         "grafika": "img/03-klatka-01.jpg?v=1",
-        "legenda_stala": true,
         "legenda": [
           "asterisks *: ==yellow - long head biceps belly==, white - short head biceps belly",
           "DELT - deltoideus muscle, PM - pectoralis major tendon",

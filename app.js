@@ -128,8 +128,8 @@
   var zIdx = 0, zSec = null;
   function zestawy(o) {
     var zs = [{ grafika: o.grafika, etykiety: o.etykiety, legenda: o.legenda }].concat(o.zestawy || []);
-    // „legenda_stala”: legenda sekcji zostaje w pasku legendy na każdej pozycji suwaka
-    if (o.legenda_stala) zs = zs.map(function (z) { return (z.legenda && z.legenda.length) ? z : { grafika: z.grafika, etykiety: z.etykiety, legenda: o.legenda }; });
+    // legenda sekcji zostaje w pasku legendy na każdej pozycji suwaka (chyba że zestaw ma własną)
+    zs = zs.map(function (z) { return (z.legenda && z.legenda.length) ? z : { grafika: z.grafika, etykiety: z.etykiety, legenda: o.legenda }; });
     return zs;
   }
   // suwak pod zdjęciem przyłożenia głowicy: imituje przesuwanie głowicy (każda pozycja = zestaw zdjęć)
