@@ -565,7 +565,9 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .hint__todo { color: var(--muted); font-style: italic; margin: 0; }
 
 /* suwak pozycji głowicy (zestawy obrazów) – w czarnym polu pod zdjęciem */
-.obraz__part--foto { position: relative; z-index: 2; }   /* nad warstwą pełnej grafiki z karty USG, żeby suwak dało się chwycić */
+.obraz__part--foto { position: relative; z-index: 2; }
+/* cienka ramka wokół całej karty „Przyłożenie głowicy” (zdjęcie + suwak); cień zamiast obramowania, żeby nie zmieniać wymiarów */
+.obraz__stage .obraz__part--foto { box-shadow: 0 0 0 1.5px #34352a; }   /* nad warstwą pełnej grafiki z karty USG, żeby suwak dało się chwycić */
 .zslide { position: absolute; left: 12%; right: 12%; top: 72%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .zslide__track { position: relative; width: 100%; height: 22px; }
 .zslide__track::before { content: ""; position: absolute; left: 11px; right: 11px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #3a3b28; }
