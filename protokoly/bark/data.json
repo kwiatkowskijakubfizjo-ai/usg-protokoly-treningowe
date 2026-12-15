@@ -36,8 +36,8 @@
           },
           {
             "t": "*",
-            "x": 59.5,
-            "y": 45.5,
+            "x": 60.9,
+            "y": 41.0,
             "kolor": "bialy",
             "opis": "long head biceps tendon (LHBT)"
           },
@@ -56,8 +56,8 @@
           },
           {
             "t": "SI",
-            "x": 59.5,
-            "y": 63,
+            "x": 59.8,
+            "y": 60.5,
             "opis": "sulcus intertubercularis"
           },
           {
@@ -78,147 +78,553 @@
           {
             "grafika": "img/01-klatka-29.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.9,
+                "y": 41.2,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.9,
+                "y": 58.7,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-28.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.9,
+                "y": 41.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.9,
+                "y": 59.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-27.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.9,
+                "y": 41.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.9,
+                "y": 59.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-26.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 42.3,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 59.8,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-25.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 43.1,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 60.6,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-24.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 43.8,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 61.3,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-23.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.3,
+                "y": 43.9,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.3,
+                "y": 61.4,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-22.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.5,
+                "y": 44.3,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.5,
+                "y": 61.8,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-21.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.5,
+                "y": 45.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.5,
+                "y": 63.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-20.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.5,
+                "y": 46.3,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.5,
+                "y": 63.8,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-19.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 62.0,
+                "y": 46.8,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 62.0,
+                "y": 64.3,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-18.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 62.0,
+                "y": 46.9,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 62.0,
+                "y": 64.4,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-17.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.6,
+                "y": 47.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.6,
+                "y": 65.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-16.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.6,
+                "y": 49.1,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.6,
+                "y": 66.6,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-15.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.4,
+                "y": 49.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.4,
+                "y": 67.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-14.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.4,
+                "y": 50.1,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.4,
+                "y": 67.6,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-13.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.3,
+                "y": 50.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.3,
+                "y": 68.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-12.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 50.9,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 68.4,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-11.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 51.6,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 69.1,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-10.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.0,
+                "y": 52.4,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.0,
+                "y": 69.9,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-09.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.4,
+                "y": 53.1,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.4,
+                "y": 70.6,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-08.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.4,
+                "y": 54.5,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.4,
+                "y": 72.0,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-07.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 59.9,
+                "y": 55.2,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 59.9,
+                "y": 72.7,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-06.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 59.5,
+                "y": 56.9,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 59.5,
+                "y": 74.4,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-05.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 59.5,
+                "y": 57.6,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 59.5,
+                "y": 75.1,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-04.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 59.9,
+                "y": 57.6,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 59.9,
+                "y": 75.1,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-03.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.1,
+                "y": 57.7,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.1,
+                "y": 75.2,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-02.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 60.6,
+                "y": 57.9,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 60.6,
+                "y": 75.4,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           },
           {
             "grafika": "img/01-klatka-01.jpg?v=3",
             "legenda": [],
-            "etykiety": []
+            "etykiety": [
+              {
+                "t": "*",
+                "x": 61.1,
+                "y": 57.7,
+                "kolor": "bialy",
+                "opis": "long head biceps tendon (LHBT)"
+              },
+              {
+                "t": "SI",
+                "x": 61.1,
+                "y": 75.2,
+                "opis": "sulcus intertubercularis"
+              }
+            ]
           }
         ],
         "kierunki": [
