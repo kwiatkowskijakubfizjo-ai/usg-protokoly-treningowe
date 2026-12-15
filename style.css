@@ -602,13 +602,29 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .seg__btn:hover { color: var(--text); }
 .seg__btn[aria-pressed="true"] { background: var(--yellow); color: var(--black); }
 .seg__btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
-/* niska scena (karta nie mieści się pod zdjęciem): przełącznik przechodzi do żółtego paska USG */
+/* Karta „Kierunek obrazowania” pod zdjęciem głowicy zawsze się mieści: scena może urosnąć kosztem legendy,
+   a zdjęcie przycina się od dołu tylko wtedy, gdy zabraknie miejsca. Na bardzo niskich oknach przełącznik trafia do paska USG. */
 .obraz__part--usg .card__head { display: flex; justify-content: space-between; gap: 12px; }
 .seg--head { display: none; flex-direction: row; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.14); margin-right: -6px; }
 .seg--head .seg__btn { border-radius: 999px; padding: 3px 12px; font-size: 11.5px; color: rgba(0,0,0,.62); }
 .seg--head .seg__btn:hover { color: #000; }
 .seg--head .seg__btn[aria-pressed="true"] { background: #000; color: var(--yellow); }
-@container (max-height: 570px) {
+@media (min-width: 901px) and (min-height: 521px) {
+  .obraz.has-kier .obraz__stage {
+    height: min(calc(100cqh - var(--leg-h) - var(--gap)),
+                max(calc((100cqw - var(--gap)) / var(--ar) + var(--head-h)),
+                    calc(var(--head-h) + var(--img-h) * var(--foto-h, .57) + 112px + var(--gap) + 118px)));
+  }
+  .obraz.has-kier .obraz__left { height: 100%; }
+  .obraz.has-kier .obraz__part--foto { flex: 1 1 auto; min-height: 0; }
+  .obraz.has-kier .obraz__frame--foto { flex: 1 1 0; min-height: 0; height: auto; max-height: calc(var(--img-h) * var(--foto-h, .57)); }
+  .obraz.has-kier .obraz__kier { flex: none; }
+}
+@container (max-height: 500px) {
+  .obraz__kierbody { padding: 6px; }
+  .seg__btn { padding: 5px 10px; }
+}
+@media (max-height: 520px) and (min-width: 901px) {
   .obraz__kier { display: none; }
   .seg--head { display: flex; }
 }
@@ -623,3 +639,8 @@ a.tile:hover .tile__cover img { opacity: 1; }
   .seg--head { display: none !important; }
   .obraz__kier { display: block !important; }
 }
+
+/* tytuły kart w lewej kolumnie dopasowują się do jej szerokości (na wąskich oknach nie są przycinane) */
+.obraz__part--foto .card__head, .obraz__kier .card__head { --hw: calc(var(--img-h) * .55); --hp: min(18px, calc(var(--hw) * .07)); padding-left: var(--hp); padding-right: var(--hp); }
+.obraz__part--foto .card__label, .obraz__kier .card__label { font-size: clamp(8px, calc((var(--hw) - 2 * var(--hp)) / 15), 14px); }
+@media (max-width: 900px) { .obraz__part--foto .card__head, .obraz__kier .card__head { padding: 4px 10px; } .obraz__kier .card__head { padding: 8px 18px; } .obraz__part--foto .card__label { font-size: 11px; } .obraz__kier .card__label { font-size: 14px; } }

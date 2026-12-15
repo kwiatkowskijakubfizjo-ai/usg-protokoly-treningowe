@@ -184,7 +184,7 @@
     var img = esc(src(pid, o.grafika));
     // Jedna grafika 2000×1000 px, pokazana w dwóch panelach: lewe 550 px (przyłożenie głowicy)
     // i prawe 1450 px (USG). Warstwa opisów ma rozmiar całej grafiki, więc współrzędne zostają w % całości.
-    return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
+    return '<div class="obraz' + (labelsOn ? "" : " labels-off") + (o0.kierunki && o0.kierunki.length > 1 ? " has-kier" : "") + '">' +
       '<figure class="obraz__stage">' +
         '<div class="obraz__left">' +
         '<section class="card obraz__part obraz__part--foto">' +
