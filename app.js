@@ -192,6 +192,19 @@
     var nEl = document.querySelector(".zslide__n"); if (nEl) nEl.textContent = (zIdx + 1) + " / " + n;
   }
 
+  // wysokość widocznego zdjęcia w karcie „Przyłożenie głowicy”: ostatni niepusty (nieczarny) wiersz lewych 550 px grafiki
+  document.addEventListener("load", function (e) {
+    var im = e.target;
+    if (!im.closest || !im.closest(".obraz__frame--foto") || !im.naturalWidth) return;
+    try {
+      var W = 55, H = 500, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var x = c.getContext("2d"); x.drawImage(im, 0, 0, im.naturalWidth * .275, im.naturalHeight, 0, 0, W, H);
+      var d = x.getImageData(0, 0, W, H).data, last = H - 1;
+      for (var y = H - 1; y >= 0; y--) { var hit = false; for (var k = 5; k < W - 5; k++) { var j = (y * W + k) * 4; if (d[j] + d[j + 1] + d[j + 2] > 60) { hit = true; break; } } if (hit) { last = y; break; } }
+      var ob = im.closest(".obraz__part--foto"); if (ob) ob.style.setProperty("--foto-h", ((last + 1) / H).toFixed(3));
+    } catch (err) {}
+  }, true);
+
   // pokaż / ukryj warstwę opisów (pamiętane w przeglądarce)
   function setLabels(on) {
     labelsOn = on;
