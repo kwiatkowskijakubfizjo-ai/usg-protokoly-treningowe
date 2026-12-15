@@ -135,6 +135,12 @@
       ks.map(function (x, i) { return '<button type="button" class="seg__btn" data-k="' + i + '" aria-pressed="' + (i === kIdx) + '">' + fmt(x.nazwa) + "</button>"; }).join("") +
       "</div></div></section>";
   }
+  // ten sam przełącznik w żółtym pasku USG – pokazywany zamiast karty na niskich oknach (CSS)
+  function kierunkiHeadHtml(o) {
+    var ks = o.kierunki; if (!ks || ks.length < 2) return "";
+    return '<div class="seg seg--head" role="group" aria-label="Kierunek obrazowania (K)">' +
+      ks.map(function (x, i) { return '<button type="button" class="seg__btn" data-k="' + i + '" aria-pressed="' + (i === kIdx) + '">' + fmt(x.nazwa) + "</button>"; }).join("") + "</div>";
+  }
   function setKierunek(i) {
     var s = data && data.sekcje.find(function (x) { return x.id === zSec; });
     var ob = document.querySelector(".obraz");
@@ -190,7 +196,7 @@
         "</section>" + kierunkiHtml(o0) +
         "</div>" +
         '<section class="card obraz__part obraz__part--usg">' +
-          '<div class="card__head"><span class="card__label">USG</span></div>' +
+          '<div class="card__head"><span class="card__label">USG</span>' + kierunkiHeadHtml(o0) + "</div>" +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
             '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
@@ -532,9 +538,7 @@
     $("view").addEventListener("click", function (e) {
       var kb = e.target.closest && e.target.closest(".seg__btn");
       if (kb) {
-        // na niskiej scenie widać tylko aktualny kierunek – klik przełącza na następny
-        var only = Array.prototype.filter.call(kb.parentNode.children, function (x) { return x.offsetParent !== null; }).length === 1;
-        setKierunek(only ? kIdx + 1 : +kb.getAttribute("data-k"));
+        setKierunek(+kb.getAttribute("data-k"));
       }
     });
     // notatki: kliknięcie pola otwiera większe okno; tekst zapisuje się w trakcie pisania
