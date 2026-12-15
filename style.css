@@ -589,3 +589,36 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .zslide__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--yellow), 0 0 0 7px rgba(255,214,0,.25); }
 .zslide__lbl { font: 900 11px var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .zslide__lbl b { color: var(--yellow); margin-left: 4px; }
+
+
+/* ---- kierunek obrazowania (np. Przyśrodek–Bok / Przód–Tył): mała karta pod kartą „Przyłożenie głowicy” ---- */
+.obraz__left { flex: none; display: flex; flex-direction: column; gap: var(--gap); width: calc(var(--img-h) * .55); min-width: 0; }
+.obraz__kier { flex: none; position: relative; z-index: 2; }
+.obraz__kier .card__head { height: var(--head-h); box-sizing: border-box; align-items: center; }
+.obraz__kierbody { padding: 10px; }
+.seg { display: flex; flex-direction: column; gap: 2px; padding: 3px; border-radius: 16px; background: var(--panel); }
+.obraz__kier { background: #000; box-shadow: 0 0 0 1.5px #34352a; }
+.seg__btn { font: 900 12.5px var(--head); text-transform: uppercase; letter-spacing: .05em; background: transparent; color: var(--muted); border: 0; border-radius: 13px; padding: 7px 10px; white-space: nowrap; cursor: pointer; }
+.seg__btn:hover { color: var(--text); }
+.seg__btn[aria-pressed="true"] { background: var(--yellow); color: var(--black); }
+.seg__btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
+/* niska scena: bez nagłówka karty; jeden przycisk pokazuje aktualny kierunek, klik (lub K) przełącza na następny */
+@container (max-height: 570px) {
+  .obraz__kier .card__head { display: none; }
+  .obraz__kierbody { padding: 0; }
+  .seg { border-radius: 999px; }
+  .seg__btn { border-radius: 999px; padding: 7px 8px; font-size: 11px; letter-spacing: .03em; }
+  .seg__btn[aria-pressed="false"] { display: none; }
+  .seg__btn[aria-pressed="true"]::after { content: " ⇄"; }
+}
+@media (max-width: 900px) {
+  .obraz__stage { flex-wrap: wrap; }
+  .obraz__left { display: contents; }
+  .obraz__kier { flex: 1 0 100%; order: 3; }
+  .obraz__kier .card__head { display: flex; }
+  .obraz__kierbody { padding: 10px; }
+  .seg { flex-direction: row; border-radius: 999px; }
+  .seg__btn { flex: 1 1 0; border-radius: 999px; font-size: 12px; }
+  .seg__btn[aria-pressed="false"] { display: block; }
+  .seg__btn[aria-pressed="true"]::after { content: none; }
+}

@@ -1,5 +1,5 @@
 {
-  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Dla YouTube można dodać 'od' i 'do' (np. \"0:31\", \"2:43\" albo liczba sekund) - film zagra tylko ten fragment. Pole 'pozycja_obraz' (opcjonalne) = schemat pozycji wyjściowej pacjenta pokazywany w okienku PW pacjenta (np. img/01-pozycja.svg). Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie. Opisy na obrazie USG to osobna warstwa: 'etykiety' w sekcji 'obraz'. Każda etykieta: t = tekst (lub * dla gwiazdki), x i y = środek w % szerokości i wysokości grafiki 2000x1000, rozm = względny rozmiar napisu (domyślnie 1), opis = pełna nazwa pokazywana po najechaniu, kolor (tylko dla *) = zolty lub bialy. Grafiki 'obraz' są czyste, bez wpisanych opisów. Sekcja z \"wstep\": true to wprowadzenie: akapity w 'tresc', spis treści dodaje się sam.",
+  "_instrukcja": "Formatowanie w tekstach: ==tekst== = żółty, __tekst__ = podkreślenie, _tekst_ = kursywa. Pole 'wideo' może być linkiem do YouTube/Vimeo albo ścieżką do pliku .mp4 (np. video/01.mp4). Puste = pokazuje kadr z PDF-a. Dla YouTube można dodać 'od' i 'do' (np. \"0:31\", \"2:43\" albo liczba sekund) - film zagra tylko ten fragment. Pole 'pozycja_obraz' (opcjonalne) = schemat pozycji wyjściowej pacjenta pokazywany w okienku PW pacjenta (np. img/01-pozycja.svg). Wymiary grafik: 'grafika' (widok Obraz) 2000x1000 px = lewa kolumna ze zdjęciami 550 px + USG 1450 px; 'kadr' 1280x720 px. Ścieżki są względem folderu tego protokołu. Legenda mieści maksymalnie 3 linie. Opisy na obrazie USG to osobna warstwa: 'etykiety' w sekcji 'obraz'. Każda etykieta: t = tekst (lub * dla gwiazdki), x i y = środek w % szerokości i wysokości grafiki 2000x1000, rozm = względny rozmiar napisu (domyślnie 1), opis = pełna nazwa pokazywana po najechaniu, kolor (tylko dla *) = zolty lub bialy. Grafiki 'obraz' są czyste, bez wpisanych opisów. Sekcja z \"wstep\": true to wprowadzenie: akapity w 'tresc', spis treści dodaje się sam. Kierunek obrazowania (np. Przyśrodek–Bok / Przód–Tył): w 'obraz' dodaj 'kierunki': lista obiektów z 'nazwa'. Pierwszy kierunek używa pól samej sekcji 'obraz' (grafika, legenda, etykiety, zestawy), kolejne mają własne 'grafika', 'legenda', 'etykiety', 'zestawy'. Karta „Kierunek obrazowania” pojawia się tylko, gdy kierunków jest co najmniej 2.",
   "tytul": "Bark - schemat badania",
   "sekcje": [
     {
@@ -28,13 +28,51 @@
           "lat - lateral, GT - greater tubercle, SI - sulcus intertubercularis, LT - lesser tubercle, med - medial"
         ],
         "etykiety": [
-          { "t": "DELT", "x": 58, "y": 17, "opis": "deltoideus muscle" },
-          { "t": "*", "x": 59.5, "y": 45.5, "kolor": "bialy", "opis": "long head biceps tendon (LHBT)" },
-          { "t": "lat", "x": 33.2, "y": 50, "rozm": 0.84, "opis": "lateral" },
-          { "t": "GT", "x": 46, "y": 50.5, "opis": "greater tubercle" },
-          { "t": "SI", "x": 59.5, "y": 63, "opis": "sulcus intertubercularis" },
-          { "t": "LT", "x": 70, "y": 50.5, "opis": "lesser tubercle" },
-          { "t": "med", "x": 96, "y": 52, "rozm": 0.84, "opis": "medial" }
+          {
+            "t": "DELT",
+            "x": 58,
+            "y": 17,
+            "opis": "deltoideus muscle"
+          },
+          {
+            "t": "*",
+            "x": 59.5,
+            "y": 45.5,
+            "kolor": "bialy",
+            "opis": "long head biceps tendon (LHBT)"
+          },
+          {
+            "t": "lat",
+            "x": 33.2,
+            "y": 50,
+            "rozm": 0.84,
+            "opis": "lateral"
+          },
+          {
+            "t": "GT",
+            "x": 46,
+            "y": 50.5,
+            "opis": "greater tubercle"
+          },
+          {
+            "t": "SI",
+            "x": 59.5,
+            "y": 63,
+            "opis": "sulcus intertubercularis"
+          },
+          {
+            "t": "LT",
+            "x": 70,
+            "y": 50.5,
+            "opis": "lesser tubercle"
+          },
+          {
+            "t": "med",
+            "x": 96,
+            "y": 52,
+            "rozm": 0.84,
+            "opis": "medial"
+          }
         ],
         "zestawy": [
           {
@@ -2313,6 +2351,18 @@
             "grafika": "img/06-klatka-60.jpg?v=2",
             "legenda": [],
             "etykiety": []
+          }
+        ],
+        "kierunki": [
+          {
+            "nazwa": "Przyśrodek–Bok"
+          },
+          {
+            "nazwa": "Przód–Tył",
+            "grafika": "img/06-przod-tyl.jpg?v=1",
+            "legenda": [],
+            "etykiety": [],
+            "zestawy": []
           }
         ]
       },

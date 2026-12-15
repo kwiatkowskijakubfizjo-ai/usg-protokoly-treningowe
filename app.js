@@ -125,7 +125,26 @@
   }
 
   // zestawy obrazów: pierwszy = pola „grafika/etykiety/legenda”, kolejne w „zestawy”
-  var zIdx = 0, zSec = null;
+  var zIdx = 0, zSec = null, kIdx = 0;
+  // kierunek obrazowania: pierwszy kierunek = pola samej sekcji „obraz”, kolejne w „kierunki”
+  function kierunekObj(o, k) { return (k > 0 && o.kierunki && o.kierunki[k]) ? o.kierunki[k] : o; }
+  function kierunkiHtml(o) {
+    var ks = o.kierunki; if (!ks || ks.length < 2) return "";
+    return '<section class="card obraz__kier"><div class="card__head"><span class="card__label">Kierunek obrazowania</span></div>' +
+      '<div class="obraz__kierbody"><div class="seg" role="group" aria-label="Kierunek obrazowania (K)">' +
+      ks.map(function (x, i) { return '<button type="button" class="seg__btn" data-k="' + i + '" aria-pressed="' + (i === kIdx) + '">' + fmt(x.nazwa) + "</button>"; }).join("") +
+      "</div></div></section>";
+  }
+  function setKierunek(i) {
+    var s = data && data.sekcje.find(function (x) { return x.id === zSec; });
+    var ob = document.querySelector(".obraz");
+    if (!s || !ob || !s.obraz || !s.obraz.kierunki || s.obraz.kierunki.length < 2) return;
+    var n = s.obraz.kierunki.length;
+    i = ((i % n) + n) % n; if (i === kIdx) return;
+    kIdx = i; zIdx = 0;
+    var tmp = document.createElement("div"); tmp.innerHTML = viewObraz(s);
+    ob.parentNode.replaceChild(tmp.firstChild, ob);
+  }
   function zestawy(o) {
     var zs = [{ grafika: o.grafika, etykiety: o.etykiety, legenda: o.legenda }].concat(o.zestawy || []);
     // legenda sekcji zostaje w pasku legendy na każdej pozycji suwaka (chyba że zestaw ma własną)
@@ -145,12 +164,14 @@
   }
   function viewObraz(s) {
     var o0 = s.obraz || {};
-    if (zSec !== s.id) { zSec = s.id; zIdx = 0; }
-    var zs = zestawy(o0);
+    if (zSec !== s.id) { zSec = s.id; zIdx = 0; kIdx = 0; }
+    if (!o0.kierunki || kIdx >= o0.kierunki.length) kIdx = 0;
+    var zs = zestawy(kierunekObj(o0, kIdx));
     if (zIdx >= zs.length) zIdx = 0;
     var o = zs[zIdx], sw = zestawHtml(zs.length, zIdx);
     // wczytaj z wyprzedzeniem pozostałe zestawy, żeby przesuwanie było płynne
     zs.forEach(function (z) { if (z.grafika) { var p = new Image(); p.src = src(pid, z.grafika); } });
+    (o0.kierunki || []).forEach(function (kd) { if (kd.grafika) { var p = new Image(); p.src = src(pid, kd.grafika); } });
     // sekcja z samym nagraniem: w zakładce Obraz informacja zamiast pustej grafiki
     if (!o.grafika) return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
       '</strong>Obraz do tej sekcji jest jeszcze w przygotowaniu. Nagranie znajdziesz w zakładce <a href="' + base() + s.id + '/nagranie">Nagranie</a>.</div>';
@@ -159,13 +180,15 @@
     // i prawe 1450 px (USG). Warstwa opisów ma rozmiar całej grafiki, więc współrzędne zostają w % całości.
     return '<div class="obraz' + (labelsOn ? "" : " labels-off") + '">' +
       '<figure class="obraz__stage">' +
+        '<div class="obraz__left">' +
         '<section class="card obraz__part obraz__part--foto">' +
           '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span></div>' +
           '<div class="obraz__frame obraz__frame--foto"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Przyłożenie głowicy: ' + esc(plain(s.tytul)) + '">' +
           "</div></div>" +
           sw +
-        "</section>" +
+        "</section>" + kierunkiHtml(o0) +
+        "</div>" +
         '<section class="card obraz__part obraz__part--usg">' +
           '<div class="card__head"><span class="card__label">USG</span></div>' +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
@@ -181,10 +204,10 @@
   function setZestaw(i) {
     var s = data && data.sekcje.find(function (x) { return x.id === zSec; });
     if (!s || !document.querySelector(".obraz")) return;
-    var n = zestawy(s.obraz || {}).length;
+    var n = zestawy(kierunekObj(s.obraz || {}, kIdx)).length;
     zIdx = ((i % n) + n) % n;
     // podmiana na miejscu (bez przebudowy widoku), żeby nie przerwać przeciągania suwaka
-    var o = zestawy(s.obraz || {})[zIdx], url = src(pid, o.grafika);
+    var o = zestawy(kierunekObj(s.obraz || {}, kIdx))[zIdx], url = src(pid, o.grafika);
     Array.prototype.forEach.call(document.querySelectorAll(".obraz__part img"), function (im) { im.src = url; });
     var lab = document.querySelector(".obraz .labels"); if (lab) lab.innerHTML = labelsHtml(o.etykiety);
     var leg = document.querySelector(".obraz .legend .card__body"); if (leg) leg.innerHTML = paras(o.legenda);
@@ -506,6 +529,14 @@
       }
     });
     $("toggle-labels").addEventListener("click", function () { setLabels(!labelsOn); });
+    $("view").addEventListener("click", function (e) {
+      var kb = e.target.closest && e.target.closest(".seg__btn");
+      if (kb) {
+        // na niskiej scenie widać tylko aktualny kierunek – klik przełącza na następny
+        var only = Array.prototype.filter.call(kb.parentNode.children, function (x) { return x.offsetParent !== null; }).length === 1;
+        setKierunek(only ? kIdx + 1 : +kb.getAttribute("data-k"));
+      }
+    });
     // notatki: kliknięcie pola otwiera większe okno; tekst zapisuje się w trakcie pisania
     var nb = $("notebox"), nbText = $("notebox-text"), nbBtn = null;
     function openNote(btn) {
@@ -600,6 +631,7 @@
         return;
       }
       if (k === "o" && !$("toggle-labels").hidden) { setLabels(!labelsOn); return; }   // O: pokaż / ukryj opisy
+      if (k === "k" && !e.ctrlKey && !e.metaKey) { setKierunek(kIdx + 1); return; }                // K: kierunek obrazowania
       if (k === "z") { setZestaw(zIdx + 1); return; }                                     // Z: następny zestaw obrazów
       if ((k === "w" || (k === "tab" && !e.shiftKey)) && data && $("notebox").hidden) {  // W lub Tab: wprowadzenie
         e.preventDefault();
