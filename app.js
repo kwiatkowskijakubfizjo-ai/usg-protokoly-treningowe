@@ -141,6 +141,14 @@
     return '<div class="seg seg--head" role="group" aria-label="Kierunek obrazowania (K)">' +
       ks.map(function (x, i) { return '<button type="button" class="seg__btn" data-k="' + i + '" aria-pressed="' + (i === kIdx) + '">' + fmt(x.nazwa) + "</button>"; }).join("") + "</div>";
   }
+  // pełny ekran widoku Obraz (bez menu i paska przycisków)
+  function setZoom(on) {
+    var ob = document.querySelector(".obraz"); if (!ob) return;
+    ob.classList.toggle("is-zoom", !!on);
+    document.documentElement.classList.toggle("zoom-open", !!on);
+    unpin();
+  }
+  function zoomOn() { return !!document.querySelector(".obraz.is-zoom"); }
   function setKierunek(i) {
     var s = data && data.sekcje.find(function (x) { return x.id === zSec; });
     var ob = document.querySelector(".obraz");
@@ -148,8 +156,10 @@
     var n = s.obraz.kierunki.length;
     i = ((i % n) + n) % n; if (i === kIdx) return;
     kIdx = i; zIdx = 0;
+    var wasZoom = ob.classList.contains("is-zoom");
     var tmp = document.createElement("div"); tmp.innerHTML = viewObraz(s);
     ob.parentNode.replaceChild(tmp.firstChild, ob);
+    if (wasZoom) setZoom(true);
   }
   function zestawy(o) {
     var zs = [{ grafika: o.grafika, etykiety: o.etykiety, legenda: o.legenda }].concat(o.zestawy || []);
@@ -196,7 +206,8 @@
         "</section>" + kierunkiHtml(o0) +
         "</div>" +
         '<section class="card obraz__part obraz__part--usg">' +
-          '<div class="card__head"><span class="card__label">USG</span>' + kierunkiHeadHtml(o0) + "</div>" +
+          '<div class="card__head"><span class="card__label">USG</span>' + kierunkiHeadHtml(o0) +
+            '<button type="button" class="obraz__close" aria-label="Zamknij pełny ekran (Esc)" title="Zamknij pełny ekran (Esc / Backspace)">×</button></div>' +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
             '<div class="labels">' + labelsHtml(o.etykiety) + "</div>" +
@@ -436,6 +447,7 @@
   function route() {
     $("lightbox").hidden = true;
     $("lightbox-frame").innerHTML = "";
+    document.documentElement.classList.remove("zoom-open");
     var h = location.hash.replace(/^#\/?/, "");
 
     // stare adresy (#/1, #/1/nagranie) -> #/bark/...
@@ -515,20 +527,18 @@
         return;
       }
       unpin();
+      var zb = t.closest && t.closest(".obraz__close");
+      if (zb) { setZoom(false); return; }
       if (t.classList && t.classList.contains("zoomable")) {
-        var frame = t.closest(".obraz__frame");
-        if (frame) {
-          // powiększenie: cała grafika (oba panele) razem z warstwą opisów
-          var labs = document.querySelector(".obraz .labels");
-          lbFrame.innerHTML = '<div class="obraz__frame obraz__frame--lb"><img src="' + esc(t.currentSrc || t.src) + '" alt="' + esc(t.alt) + '">' +
-            '<div class="labels">' + (labs ? labs.innerHTML : "") + "</div></div>";
-          lb.classList.toggle("labels-off", !labelsOn);
-          lb.classList.add("is-frame");
-        } else {
-          img.src = t.currentSrc || t.src;
-          img.alt = t.alt;
-          lb.classList.remove("is-frame");
+        var ob = t.closest(".obraz");
+        if (ob && t.closest(".obraz__frame")) {
+          // powiększenie: cały widok Obraz (zdjęcie głowicy, suwak, kierunek, USG z opisami) na cały ekran – działa jak na stronie
+          setZoom(!ob.classList.contains("is-zoom"));
+          return;
         }
+        img.src = t.currentSrc || t.src;
+        img.alt = t.alt;
+        lb.classList.remove("is-frame");
         lb.hidden = false;
       } else if (!lb.hidden && lb.contains(t)) {
         lb.hidden = true;
@@ -615,6 +625,7 @@
       // Esc zamyka tylko powiększenie / menu (w trybie pełnoekranowym Safari i tak wychodzi z fullscreen)
       if (e.key === "Escape") {
         if (!lb.hidden) { lb.hidden = true; return; }
+        if (zoomOn()) { setZoom(false); return; }
         if ($("menu").classList.contains("is-open")) { setMenuOpen(false); return; }
         return;
       }
@@ -622,12 +633,15 @@
       if (e.key === "Backspace") {
         e.preventDefault();
         if (!lb.hidden) { lb.hidden = true; return; }
+        if (zoomOn()) { setZoom(false); return; }
         if ($("menu").classList.contains("is-open")) { setMenuOpen(false); return; }
         if (!onHome) location.hash = "#/";
         return;
       }
       if (!lb.hidden) return;
       var k = e.key.toLowerCase();
+      // w pełnym ekranie działają tylko skróty obrazu: O, K, Z i Shift + ← →
+      if (zoomOn() && !/^(o|k|z)$/.test(k) && !(e.shiftKey && /^Arrow(Left|Right)$/.test(e.key))) return;
 
       if (onHome) {
         var p = /^[1-9]$/.test(k) && list.protokoly[+k - 1];

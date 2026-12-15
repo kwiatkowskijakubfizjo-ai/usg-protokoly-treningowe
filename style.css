@@ -644,3 +644,28 @@ a.tile:hover .tile__cover img { opacity: 1; }
 .obraz__part--foto .card__head, .obraz__kier .card__head { --hw: calc(var(--img-h) * .55); --hp: min(18px, calc(var(--hw) * .07)); padding-left: var(--hp); padding-right: var(--hp); }
 .obraz__part--foto .card__label, .obraz__kier .card__label { font-size: clamp(8px, calc((var(--hw) - 2 * var(--hp)) / 15), 14px); }
 @media (max-width: 900px) { .obraz__part--foto .card__head, .obraz__kier .card__head { padding: 4px 10px; } .obraz__kier .card__head { padding: 8px 18px; } .obraz__part--foto .card__label { font-size: 11px; } .obraz__kier .card__label { font-size: 14px; } }
+
+
+/* ---- pełny ekran widoku Obraz (klik w zdjęcie / USG): ten sam widok co na stronie, bez menu i paska przycisków ---- */
+.obraz__close { display: none; }
+.obraz.is-zoom {
+  position: fixed; inset: 0; z-index: 60; height: auto; width: auto; box-sizing: border-box;
+  padding: 16px; background: #000; overflow: auto;
+  --leg-h: 0px;
+}
+.obraz.is-zoom .legend { display: none; }
+.obraz.is-zoom .zoomable { cursor: zoom-out; }
+.obraz.is-zoom .lab__tip { font-size: 15px; }
+.obraz.is-zoom .obraz__close {
+  display: block; margin-left: auto; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.14); color: #000; font: 700 24px/28px Arial, sans-serif; cursor: pointer; text-align: center;
+}
+.obraz.is-zoom .obraz__close:hover { background: #000; color: var(--yellow); }
+html.zoom-open, html.zoom-open body { overflow: hidden; }
+@media (max-width: 900px) {
+  .obraz.is-zoom .obraz__stage { flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+  .obraz.is-zoom .obraz__part--usg { order: -1; flex: 1 1 100%; }
+  .obraz.is-zoom .obraz__part--foto { flex: 0 0 48%; align-self: flex-start; height: auto; }
+  .obraz.is-zoom .obraz__kier { order: 2; flex: 1 1 100%; }
+  .obraz.is-zoom .obraz__left { display: contents; }
+}
