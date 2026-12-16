@@ -211,12 +211,14 @@
     if (!o.grafika) return '<div class="card soon"><strong>' + s.id + ". " + fmt(s.tytul) +
       '</strong>Obraz do tej sekcji jest jeszcze w przygotowaniu. Nagranie znajdziesz w zakładce <a href="' + base() + s.id + '/nagranie">Nagranie</a>.</div>';
     var img = esc(src(pid, o.grafika));
+    fhWarm();
     // Jedna grafika 2000×1000 px, pokazana w dwóch panelach: lewe 550 px (przyłożenie głowicy)
     // i prawe 1450 px (USG). Warstwa opisów ma rozmiar całej grafiki, więc współrzędne zostają w % całości.
     return '<div class="obraz' + (labelsOn ? "" : " labels-off") + (o0.kierunki && o0.kierunki.length > 1 ? " has-kier" : "") + '">' +
       '<figure class="obraz__stage">' +
         '<div class="obraz__left">' +
-        '<section class="card obraz__part obraz__part--foto">' +
+        '<section class="card obraz__part obraz__part--foto" data-fh="' + esc(fhKey(s, kIdx)) + '"' +
+          (fhCache[fhKey(s, kIdx)] ? ' style="--foto-h:' + fhCache[fhKey(s, kIdx)] + '"' : "") + ">" +
           '<div class="card__head"><span class="card__label">Przyłożenie głowicy</span></div>' +
           '<div class="obraz__frame obraz__frame--foto"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Przyłożenie głowicy: ' + esc(plain(s.tytul)) + '">' +
@@ -251,16 +253,46 @@
     var nEl = document.querySelector(".zslide__n"); if (nEl) nEl.textContent = (zIdx + 1) + " / " + n;
   }
 
-  // wysokość widocznego zdjęcia w karcie „Przyłożenie głowicy”: ostatni niepusty (nieczarny) wiersz lewych 550 px grafiki
+  // wysokość widocznego zdjęcia w karcie „Przyłożenie głowicy”: ostatni niepusty (nieczarny) wiersz lewych 550 px grafiki.
+  // Wynik jest pamiętany dla każdej sekcji i kierunku (także między wizytami), a przy pierwszym widoku Obraz
+  // liczony z wyprzedzeniem dla wszystkich sekcji – dzięki temu karta i suwak nie podskakują przy zmianie sekcji.
+  var fhCache = {};
+  try { fhCache = JSON.parse(localStorage.getItem("usg-foto-h") || "{}") || {}; } catch (e) {}
+  function fhKey(s, k) { return pid + "|" + s.id + "|" + (k || 0) + "|" + (kierunekObj(s.obraz || {}, k || 0).grafika || ""); }  // pierwsza grafika w kluczu: nowe klatki = nowy pomiar
+  function fhMeasure(im) {
+    var W = 55, H = 500, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"); x.drawImage(im, 0, 0, im.naturalWidth * .275, im.naturalHeight, 0, 0, W, H);
+    var d = x.getImageData(0, 0, W, H).data, last = H - 1;
+    for (var y = H - 1; y >= 0; y--) { var hit = false; for (var k = 5; k < W - 5; k++) { var j = (y * W + k) * 4; if (d[j] + d[j + 1] + d[j + 2] > 60) { hit = true; break; } } if (hit) { last = y; break; } }
+    return ((last + 1) / H).toFixed(3);
+  }
+  function fhStore(key, v) {
+    if (fhCache[key] === v) return;
+    fhCache[key] = v;
+    try { localStorage.setItem("usg-foto-h", JSON.stringify(fhCache)); } catch (e) {}
+  }
+  var fhWarmed = {};
+  function fhWarm() {
+    if (!data || fhWarmed[pid]) return;
+    fhWarmed[pid] = true;
+    data.sekcje.forEach(function (s) {
+      var o0 = s.obraz; if (!o0) return;
+      var ks = (o0.kierunki && o0.kierunki.length > 1) ? o0.kierunki : [null];
+      ks.forEach(function (kd, k) {
+        var g = kierunekObj(o0, k).grafika, key = fhKey(s, k);
+        if (!g || fhCache[key]) return;
+        var im = new Image();
+        im.onload = function () { try { fhStore(key, fhMeasure(im)); } catch (e) {} };
+        im.src = src(pid, g);
+      });
+    });
+  }
   document.addEventListener("load", function (e) {
     var im = e.target;
     if (!im.closest || !im.closest(".obraz__frame--foto") || !im.naturalWidth) return;
     try {
-      var W = 55, H = 500, c = document.createElement("canvas"); c.width = W; c.height = H;
-      var x = c.getContext("2d"); x.drawImage(im, 0, 0, im.naturalWidth * .275, im.naturalHeight, 0, 0, W, H);
-      var d = x.getImageData(0, 0, W, H).data, last = H - 1;
-      for (var y = H - 1; y >= 0; y--) { var hit = false; for (var k = 5; k < W - 5; k++) { var j = (y * W + k) * 4; if (d[j] + d[j + 1] + d[j + 2] > 60) { hit = true; break; } } if (hit) { last = y; break; } }
-      var ob = im.closest(".obraz__part--foto"); if (ob) ob.style.setProperty("--foto-h", ((last + 1) / H).toFixed(3));
+      var v = fhMeasure(im), ob = im.closest(".obraz__part--foto");
+      if (ob) { ob.style.setProperty("--foto-h", v); if (ob.dataset.fh) fhStore(ob.dataset.fh, v); }
     } catch (err) {}
   }, true);
 
