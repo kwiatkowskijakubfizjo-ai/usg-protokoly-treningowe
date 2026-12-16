@@ -26,611 +26,43 @@
       ],
       "obraz": {
         "os": "Oś krótka (SAX)",
-        "grafika": "img/01-klatka-30.jpg?v=3",
+        "grafika": "img/01-klatka-01.jpg?v=4",
         "legenda": [
           "asterisk * - LHBT",
           "DELT - deltoideus muscle",
           "lat - lateral, GT - greater tubercle, SI - sulcus intertubercularis, LT - lesser tubercle, med - medial"
         ],
-        "etykiety": [
-          {
-            "t": "DELT",
-            "x": 58,
-            "y": 17,
-            "opis": "deltoideus muscle"
-          },
-          {
-            "t": "*",
-            "x": 60.9,
-            "y": 41.0,
-            "kolor": "bialy",
-            "opis": "long head biceps tendon (LHBT)"
-          },
-          {
-            "t": "lat",
-            "x": 33.2,
-            "y": 50,
-            "rozm": 0.84,
-            "opis": "lateral"
-          },
-          {
-            "t": "GT",
-            "x": 46,
-            "y": 50.5,
-            "opis": "greater tubercle"
-          },
-          {
-            "t": "SI",
-            "x": 59.8,
-            "y": 60.5,
-            "opis": "sulcus intertubercularis"
-          },
-          {
-            "t": "LT",
-            "x": 70,
-            "y": 50.5,
-            "opis": "lesser tubercle"
-          },
-          {
-            "t": "med",
-            "x": 96,
-            "y": 52,
-            "rozm": 0.84,
-            "opis": "medial"
-          }
-        ],
+        "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/01-klatka-29.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.9,
-                "y": 41.2,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.9,
-                "y": 58.7,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-28.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.9,
-                "y": 41.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.9,
-                "y": 59.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-27.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.9,
-                "y": 41.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.9,
-                "y": 59.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-26.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 42.3,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 59.8,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-25.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 43.1,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 60.6,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-24.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 43.8,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 61.3,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-23.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.3,
-                "y": 43.9,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.3,
-                "y": 61.4,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-22.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.5,
-                "y": 44.3,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.5,
-                "y": 61.8,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-21.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.5,
-                "y": 45.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.5,
-                "y": 63.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-20.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.5,
-                "y": 46.3,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.5,
-                "y": 63.8,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-19.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 62.0,
-                "y": 46.8,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 62.0,
-                "y": 64.3,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-18.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 62.0,
-                "y": 46.9,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 62.0,
-                "y": 64.4,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-17.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.6,
-                "y": 47.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.6,
-                "y": 65.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-16.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.6,
-                "y": 49.1,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.6,
-                "y": 66.6,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-15.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.4,
-                "y": 49.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.4,
-                "y": 67.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-14.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.4,
-                "y": 50.1,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.4,
-                "y": 67.6,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-13.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.3,
-                "y": 50.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.3,
-                "y": 68.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-12.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 50.9,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 68.4,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-11.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 51.6,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 69.1,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-10.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.0,
-                "y": 52.4,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.0,
-                "y": 69.9,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-09.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.4,
-                "y": 53.1,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.4,
-                "y": 70.6,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-08.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.4,
-                "y": 54.5,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.4,
-                "y": 72.0,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-07.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 59.9,
-                "y": 55.2,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 59.9,
-                "y": 72.7,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-06.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 59.5,
-                "y": 56.9,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 59.5,
-                "y": 74.4,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-05.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 59.5,
-                "y": 57.6,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 59.5,
-                "y": 75.1,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-04.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 59.9,
-                "y": 57.6,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 59.9,
-                "y": 75.1,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-03.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.1,
-                "y": 57.7,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.1,
-                "y": 75.2,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-02.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 60.6,
-                "y": 57.9,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 60.6,
-                "y": 75.4,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          },
-          {
-            "grafika": "img/01-klatka-01.jpg?v=3",
-            "legenda": [],
-            "etykiety": [
-              {
-                "t": "*",
-                "x": 61.1,
-                "y": 57.7,
-                "kolor": "bialy",
-                "opis": "long head biceps tendon (LHBT)"
-              },
-              {
-                "t": "SI",
-                "x": 61.1,
-                "y": 75.2,
-                "opis": "sulcus intertubercularis"
-              }
-            ]
-          }
+          {"grafika": "img/01-klatka-02.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-03.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-04.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-05.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-06.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-07.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-08.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-09.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-10.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-11.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-12.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-13.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-14.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-15.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-16.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-17.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-18.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-19.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-20.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-21.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-22.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-23.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-24.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-25.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-26.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-27.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-28.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-29.jpg?v=4", "legenda": [], "etykiety": []},
+          {"grafika": "img/01-klatka-30.jpg?v=4", "legenda": [], "etykiety": []}
         ],
         "kierunki": [
           {
@@ -638,39 +70,69 @@
           },
           {
             "nazwa": "Proksymalnie–Dystalnie",
-            "grafika": "img/02-klatka-06.jpg?v=1",
+            "grafika": "img/01-pd-01.jpg?v=1",
             "legenda": [],
             "etykiety": [],
             "zestawy": [
-              {"grafika": "img/02-klatka-07.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-08.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-09.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-10.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-11.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-12.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-13.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-14.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-15.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-16.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-17.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-18.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-19.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-20.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-21.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-22.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-23.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-24.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-25.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-26.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-27.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-28.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-29.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-30.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-31.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-32.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-33.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-34.jpg?v=1", "legenda": [], "etykiety": []},
-              {"grafika": "img/02-klatka-35.jpg?v=1", "legenda": [], "etykiety": []}
+              {"grafika": "img/01-pd-02.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-03.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-04.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-05.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-06.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-07.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-08.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-09.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-10.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-11.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-12.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-13.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-14.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-15.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-16.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-17.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-18.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-19.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-20.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-21.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-22.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-23.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-24.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-25.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-26.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-27.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-28.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-29.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-30.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-31.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-32.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-33.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-34.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-35.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-36.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-37.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-38.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-39.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-40.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-41.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-42.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-43.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-44.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-45.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-46.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-47.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-48.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-49.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-50.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-51.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-52.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-53.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-54.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-55.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-56.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-57.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-58.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-59.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/01-pd-60.jpg?v=1", "legenda": [], "etykiety": []}
             ]
           }
         ]
@@ -704,311 +166,67 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/02-klatka-07.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-08.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-09.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-10.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-11.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-12.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-13.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-14.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-15.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-16.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-17.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-18.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-19.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-20.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-21.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-22.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-23.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-24.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-25.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-26.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-27.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-28.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-29.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-30.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-31.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-32.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-33.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-34.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-35.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-36.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-37.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-38.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-39.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-40.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-41.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-42.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-43.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-44.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-45.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-46.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-47.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-48.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-49.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-50.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-51.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-52.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-53.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-54.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-55.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-56.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-57.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-58.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-59.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-60.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-61.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-62.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-63.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-64.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-65.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-66.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/02-klatka-67.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/02-klatka-07.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-08.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-09.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-10.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-11.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-12.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-13.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-14.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-15.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-16.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-17.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-18.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-19.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-20.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-21.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-22.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-23.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-24.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-25.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-26.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-27.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-28.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-29.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-30.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-31.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-32.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-33.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-34.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-35.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-36.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-37.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-38.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-39.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-40.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-41.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-42.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-43.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-44.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-45.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-46.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-47.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-48.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-49.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-50.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-51.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-52.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-53.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-54.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-55.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-56.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-57.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-58.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-59.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-60.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-61.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-62.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-63.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-64.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-65.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-66.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/02-klatka-67.jpg?v=1", "legenda": [], "etykiety": []}
         ]
       },
       "nagranie": {
@@ -1038,301 +256,65 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/03-klatka-02.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-03.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-04.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-05.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-06.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-07.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-08.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-09.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-10.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-11.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-12.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-13.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-14.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-15.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-16.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-17.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-18.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-19.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-20.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-21.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-22.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-23.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-24.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-25.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-26.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-27.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-28.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-29.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-30.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-31.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-32.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-33.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-34.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-35.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-36.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-37.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-38.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-39.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-40.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-41.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-42.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-43.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-44.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-45.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-46.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-47.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-48.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-49.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-50.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-51.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-52.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-53.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-54.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-55.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-56.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-57.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-58.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-59.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/03-klatka-60.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/03-klatka-02.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-03.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-04.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-05.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-06.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-07.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-08.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-09.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-10.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-11.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-12.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-13.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-14.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-15.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-16.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-17.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-18.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-19.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-20.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-21.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-22.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-23.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-24.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-25.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-26.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-27.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-28.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-29.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-30.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-31.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-32.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-33.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-34.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-35.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-36.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-37.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-38.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-39.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-40.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-41.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-42.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-43.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-44.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-45.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-46.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-47.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-48.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-49.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-50.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-51.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-52.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-53.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-54.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-55.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-56.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-57.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-58.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-59.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/03-klatka-60.jpg?v=1", "legenda": [], "etykiety": []}
         ]
       },
       "nagranie": {
@@ -1362,601 +344,125 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/04-klatka-002.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-003.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-004.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-005.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-006.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-007.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-008.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-009.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-010.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-011.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-012.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-013.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-014.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-015.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-016.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-017.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-018.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-019.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-020.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-021.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-022.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-023.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-024.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-025.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-026.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-027.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-028.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-029.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-030.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-031.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-032.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-033.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-034.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-035.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-036.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-037.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-038.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-039.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-040.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-041.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-042.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-043.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-044.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-045.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-046.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-047.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-048.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-049.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-050.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-051.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-052.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-053.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-054.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-055.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-056.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-057.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-058.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-059.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-060.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-061.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-062.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-063.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-064.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-065.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-066.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-067.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-068.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-069.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-070.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-071.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-072.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-073.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-074.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-075.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-076.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-077.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-078.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-079.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-080.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-081.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-082.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-083.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-084.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-085.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-086.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-087.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-088.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-089.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-090.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-091.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-092.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-093.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-094.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-095.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-096.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-097.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-098.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-099.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-100.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-101.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-102.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-103.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-104.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-105.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-106.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-107.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-108.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-109.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-110.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-111.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-112.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-113.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-114.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-115.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-116.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-117.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-118.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-119.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/04-klatka-120.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/04-klatka-002.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-003.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-004.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-005.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-006.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-007.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-008.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-009.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-010.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-011.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-012.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-013.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-014.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-015.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-016.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-017.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-018.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-019.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-020.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-021.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-022.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-023.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-024.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-025.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-026.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-027.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-028.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-029.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-030.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-031.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-032.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-033.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-034.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-035.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-036.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-037.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-038.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-039.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-040.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-041.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-042.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-043.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-044.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-045.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-046.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-047.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-048.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-049.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-050.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-051.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-052.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-053.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-054.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-055.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-056.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-057.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-058.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-059.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-060.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-061.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-062.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-063.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-064.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-065.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-066.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-067.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-068.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-069.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-070.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-071.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-072.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-073.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-074.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-075.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-076.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-077.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-078.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-079.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-080.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-081.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-082.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-083.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-084.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-085.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-086.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-087.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-088.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-089.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-090.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-091.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-092.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-093.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-094.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-095.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-096.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-097.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-098.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-099.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-100.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-101.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-102.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-103.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-104.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-105.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-106.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-107.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-108.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-109.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-110.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-111.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-112.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-113.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-114.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-115.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-116.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-117.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-118.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-119.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/04-klatka-120.jpg?v=1", "legenda": [], "etykiety": []}
         ]
       },
       "nagranie": {
@@ -1987,501 +493,105 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/05-klatka-002.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-003.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-004.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-005.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-006.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-007.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-008.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-009.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-010.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-011.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-012.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-013.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-014.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-015.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-016.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-017.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-018.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-019.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-020.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-021.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-022.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-023.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-024.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-025.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-026.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-027.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-028.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-029.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-030.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-031.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-032.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-033.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-034.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-035.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-036.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-037.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-038.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-039.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-040.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-041.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-042.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-043.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-044.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-045.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-046.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-047.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-048.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-049.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-050.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-051.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-052.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-053.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-054.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-055.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-056.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-057.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-058.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-059.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-060.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-061.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-062.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-063.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-064.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-065.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-066.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-067.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-068.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-069.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-070.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-071.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-072.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-073.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-074.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-075.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-076.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-077.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-078.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-079.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-080.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-081.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-082.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-083.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-084.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-085.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-086.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-087.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-088.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-089.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-090.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-091.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-092.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-093.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-094.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-095.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-096.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-097.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-098.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-099.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/05-klatka-100.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/05-klatka-002.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-003.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-004.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-005.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-006.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-007.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-008.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-009.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-010.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-011.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-012.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-013.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-014.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-015.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-016.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-017.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-018.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-019.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-020.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-021.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-022.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-023.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-024.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-025.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-026.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-027.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-028.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-029.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-030.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-031.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-032.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-033.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-034.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-035.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-036.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-037.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-038.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-039.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-040.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-041.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-042.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-043.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-044.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-045.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-046.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-047.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-048.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-049.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-050.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-051.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-052.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-053.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-054.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-055.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-056.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-057.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-058.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-059.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-060.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-061.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-062.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-063.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-064.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-065.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-066.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-067.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-068.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-069.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-070.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-071.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-072.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-073.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-074.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-075.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-076.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-077.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-078.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-079.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-080.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-081.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-082.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-083.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-084.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-085.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-086.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-087.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-088.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-089.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-090.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-091.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-092.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-093.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-094.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-095.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-096.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-097.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-098.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-099.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/05-klatka-100.jpg?v=2", "legenda": [], "etykiety": []}
         ]
       },
       "nagranie": {
@@ -2510,301 +620,65 @@
         ],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/06-klatka-02.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-03.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-04.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-05.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-06.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-07.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-08.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-09.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-10.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-11.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-12.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-13.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-14.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-15.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-16.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-17.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-18.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-19.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-20.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-21.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-22.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-23.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-24.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-25.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-26.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-27.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-28.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-29.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-30.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-31.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-32.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-33.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-34.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-35.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-36.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-37.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-38.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-39.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-40.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-41.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-42.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-43.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-44.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-45.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-46.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-47.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-48.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-49.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-50.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-51.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-52.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-53.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-54.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-55.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-56.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-57.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-58.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-59.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/06-klatka-60.jpg?v=2",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/06-klatka-02.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-03.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-04.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-05.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-06.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-07.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-08.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-09.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-10.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-11.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-12.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-13.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-14.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-15.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-16.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-17.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-18.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-19.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-20.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-21.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-22.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-23.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-24.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-25.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-26.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-27.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-28.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-29.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-30.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-31.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-32.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-33.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-34.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-35.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-36.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-37.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-38.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-39.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-40.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-41.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-42.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-43.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-44.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-45.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-46.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-47.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-48.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-49.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-50.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-51.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-52.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-53.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-54.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-55.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-56.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-57.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-58.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-59.jpg?v=2", "legenda": [], "etykiety": []},
+          {"grafika": "img/06-klatka-60.jpg?v=2", "legenda": [], "etykiety": []}
         ],
         "kierunki": [
           {
@@ -2838,501 +712,105 @@
         "legenda": [],
         "etykiety": [],
         "zestawy": [
-          {
-            "grafika": "img/07-klatka-002.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-003.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-004.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-005.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-006.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-007.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-008.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-009.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-010.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-011.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-012.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-013.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-014.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-015.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-016.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-017.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-018.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-019.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-020.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-021.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-022.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-023.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-024.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-025.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-026.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-027.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-028.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-029.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-030.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-031.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-032.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-033.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-034.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-035.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-036.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-037.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-038.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-039.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-040.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-041.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-042.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-043.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-044.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-045.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-046.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-047.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-048.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-049.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-050.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-051.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-052.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-053.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-054.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-055.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-056.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-057.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-058.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-059.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-060.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-061.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-062.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-063.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-064.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-065.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-066.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-067.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-068.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-069.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-070.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-071.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-072.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-073.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-074.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-075.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-076.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-077.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-078.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-079.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-080.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-081.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-082.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-083.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-084.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-085.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-086.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-087.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-088.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-089.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-090.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-091.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-092.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-093.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-094.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-095.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-096.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-097.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-098.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-099.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          },
-          {
-            "grafika": "img/07-klatka-100.jpg?v=1",
-            "legenda": [],
-            "etykiety": []
-          }
+          {"grafika": "img/07-klatka-002.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-003.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-004.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-005.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-006.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-007.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-008.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-009.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-010.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-011.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-012.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-013.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-014.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-015.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-016.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-017.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-018.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-019.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-020.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-021.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-022.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-023.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-024.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-025.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-026.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-027.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-028.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-029.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-030.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-031.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-032.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-033.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-034.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-035.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-036.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-037.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-038.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-039.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-040.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-041.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-042.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-043.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-044.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-045.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-046.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-047.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-048.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-049.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-050.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-051.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-052.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-053.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-054.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-055.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-056.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-057.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-058.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-059.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-060.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-061.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-062.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-063.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-064.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-065.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-066.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-067.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-068.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-069.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-070.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-071.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-072.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-073.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-074.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-075.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-076.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-077.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-078.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-079.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-080.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-081.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-082.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-083.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-084.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-085.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-086.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-087.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-088.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-089.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-090.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-091.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-092.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-093.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-094.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-095.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-096.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-097.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-098.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-099.jpg?v=1", "legenda": [], "etykiety": []},
+          {"grafika": "img/07-klatka-100.jpg?v=1", "legenda": [], "etykiety": []}
         ],
         "kierunki": [
           {
