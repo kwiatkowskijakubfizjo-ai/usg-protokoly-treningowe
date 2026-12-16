@@ -487,6 +487,22 @@
     document.addEventListener("input", function (e) {
       if (e.target.classList && e.target.classList.contains("zslide__input")) setZestaw(+e.target.value);
     });
+    // dwuklik w kółko suwaka „Pozycja głowicy” → wraca na pozycję 1
+    var zHit = false, zT = 0;
+    document.addEventListener("pointerdown", function (e) {
+      var r = e.target.classList && e.target.classList.contains("zslide__input") ? e.target : null;
+      if (!r) return;
+      var b = r.getBoundingClientRect(), max = +r.max || 1;
+      var tx = b.left + 11 + (b.width - 22) * (zIdx / max);
+      var now = Date.now();
+      if (now - zT > 500) zHit = Math.abs(e.clientX - tx) <= 16;   // trafienie w kółko liczymy przy pierwszym kliknięciu
+      zT = now;
+    });
+    document.addEventListener("dblclick", function (e) {
+      var r = e.target.classList && e.target.classList.contains("zslide__input") ? e.target : null;
+      if (r && zHit) { setZestaw(0); r.value = 0; }
+      zT = 0;
+    });
     // suwak poziomu: przeciąganie / kliknięcie punktu; kliknięcie wybranego punktu czyści wybór; ← → na klawiaturze
     var drag = null;
     document.addEventListener("pointerdown", function (e) {
