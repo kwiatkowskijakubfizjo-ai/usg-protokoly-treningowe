@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@900&display=swap" rel="stylesheet">
   <!-- ?v=… zmieniaj przy każdej aktualizacji, żeby przeglądarka pobrała nowe pliki -->
-  <link rel="stylesheet" href="style.css?v=76">
+  <link rel="stylesheet" href="style.css?v=78">
 </head>
 <body>
   <!-- STRONA STARTOWA: wybór protokołu -->
@@ -68,6 +68,10 @@
           <a class="tab" role="tab" id="tab-obraz" href="#" title="Skrót: ←"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3.5 16.5L8.5 11.5L12.5 15.5L15.5 12.5L20.5 17"/><circle cx="16" cy="8.8" r="1.7"/></svg>Obraz</a>
           <a class="tab" role="tab" id="tab-nagranie" href="#" title="Skrót: →"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5L21 7.5V16.5L15.5 13.5"/></svg>Nagranie</a>
         </div>
+        <div class="hint hint--info" id="hint-leg" hidden>
+          <button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11V17M12 7.6V7.7"/></svg><span class="btxt">Legenda</span></button>
+          <div class="hint__pop hint__pop--text" id="hint-leg-text"></div>
+        </div>
         <button class="toggle" id="toggle-labels" type="button" aria-pressed="true" title="Pokaż / ukryj opisy na obrazie (O)" hidden>
           <svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V5C3.5 4.2 4.2 3.5 5 3.5H12L20.5 12L12 20.5Z"/><circle cx="8" cy="8" r="1.5"/></svg><span class="btxt">Opisy</span><span class="toggle__switch" aria-hidden="true"></span>
         </button>
@@ -107,6 +111,6 @@
     <div class="lightbox__frame" id="lightbox-frame"></div>
   </div>
 
-  <script src="app.js?v=77"></script>
+  <script src="app.js?v=78"></script>
 </body>
 </html>

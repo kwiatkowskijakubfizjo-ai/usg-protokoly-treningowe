@@ -692,3 +692,14 @@ html.zoom-open, html.zoom-open body { overflow: hidden; }
 .card__head .hint--os .hint__pop { left: auto; right: 0; }
 .obraz__part--usg .card__head .hint--os ~ .seg--head, .obraz__part--usg .card__head .hint--os ~ .obraz__close { margin-left: 8px; }
 @media (max-width: 900px) { .card__head .hint--os { display: flex; } }
+
+/* Legenda symboli (wprowadzenie) */
+.hint__pop--text .symleg { list-style: none; margin: 0; padding: 0; }
+.symleg li { display: flex; gap: 14px; align-items: flex-start; padding: 8px 0; }
+.symleg li + li { border-top: 1px solid var(--line); }
+.symleg__ico { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #000; color: var(--yellow); }
+.symleg__ico svg { width: 18px; height: 18px; }
+.symleg b { color: var(--yellow); }
+.hint__pop .symleg li span { min-width: 0; }
+.hint__pop .symleg li > span:last-child { flex: 1 1 auto; white-space: normal; }
+.hint__pop .symleg li > .symleg__ico { flex: none; min-width: 30px; }

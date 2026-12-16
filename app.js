@@ -110,6 +110,19 @@
   var STAR = '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4" ' +
     'fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 
+  // Legenda symboli we wprowadzeniu: 'legenda_symboli' = lista {symbol: gwiazdka | grot | grot-pusty, nazwa, opis}
+  var SYM = {
+    "gwiazdka": STAR,
+    "grot": '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-6 6L7 0L-6 -6Z" fill="currentColor"/></svg>',
+    "grot-pusty": '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-6 6L7 0L-6 -6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'
+  };
+  function legendaHtml(s) {
+    var l = s.legenda_symboli; if (!l || !l.length) return "";
+    return '<ul class="symleg">' + l.map(function (x) {
+      return '<li><span class="symleg__ico">' + (SYM[x.symbol] || "") + '</span><span><b>' + fmt(x.nazwa) + "</b>" + (x.opis ? "<br>" + fmt(x.opis) : "") + "</span></li>";
+    }).join("") + "</ul>";
+  }
+
   function labelsHtml(list) {
     return (list || []).map(function (l) {
       var star = l.t === "*";
@@ -416,6 +429,9 @@
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
     $("hint-pw").hidden = bare;
     $("hint-badanie").hidden = bare;
+    // Legenda symboli: tylko we wprowadzeniu
+    $("hint-leg").hidden = !bare;
+    $("hint-leg-text").innerHTML = legendaHtml(s) || TODO;
     $("hint-pw-text").innerHTML =
       (s.pozycja_obraz ? '<div class="hint__fig"><img class="hint__img" src="' + esc(src(pid, s.pozycja_obraz)) +
         '" alt="Schemat pozycji wyjściowej pacjenta"></div>' : "") +

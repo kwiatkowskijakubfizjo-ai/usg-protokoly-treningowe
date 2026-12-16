@@ -6,7 +6,12 @@
       "id": 0,
       "tytul": "Wprowadzenie",
       "wstep": true,
-      "tresc": []
+      "tresc": [],
+      "legenda_symboli": [
+        {"symbol": "gwiazdka", "nazwa": "Asterisk (*)", "opis": "Oznacza strukturę lub obszar, na który zwracamy uwagę na obrazie (np. LHBT – głowa długa mięśnia dwugłowego ramienia). Pełną nazwę zobaczysz po najechaniu."},
+        {"symbol": "grot-pusty", "nazwa": "Pusty grot strzałki (void arrowhead)", "opis": "Wskazuje punkt lub granicę struktury, o której mowa w opisie (np. brzeg kości lub przyczep ścięgna)."},
+        {"symbol": "grot", "nazwa": "Pełny grot strzałki", "opis": "Wskazuje szczegół obrazu wymagający szczególnej uwagi."}
+      ]
     },
     {
       "id": 1,
