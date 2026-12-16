@@ -135,6 +135,12 @@
       ks.map(function (x, i) { return '<button type="button" class="seg__btn" data-k="' + i + '" aria-pressed="' + (i === kIdx) + '">' + fmt(x.nazwa) + "</button>"; }).join("") +
       "</div></div></section>";
   }
+  // „Oś”: przycisk z podpowiedzią w żółtym pasku USG ("os" może być tekstem albo listą linii; brak = „W przygotowaniu”)
+  function osHtml(s) {
+    var os = s.obraz && s.obraz.os;
+    return '<div class="hint hint--os"><button class="hint__btn" type="button" aria-haspopup="true"><svg class="hint__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12H20.5M7 8.5L3.5 12L7 15.5M17 8.5L20.5 12L17 15.5"/></svg><span class="btxt">Oś</span></button>' +
+      '<div class="hint__pop hint__pop--text hint__pop--short">' + (os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : TODO) + "</div></div>";
+  }
   // ten sam przełącznik w żółtym pasku USG – pokazywany zamiast karty na niskich oknach (CSS)
   function kierunkiHeadHtml(o) {
     var ks = o.kierunki; if (!ks || ks.length < 2) return "";
@@ -206,7 +212,7 @@
         "</section>" + kierunkiHtml(o0) +
         "</div>" +
         '<section class="card obraz__part obraz__part--usg">' +
-          '<div class="card__head"><span class="card__label">USG</span>' + kierunkiHeadHtml(o0) +
+          '<div class="card__head"><span class="card__label">USG</span>' + osHtml(s) + kierunkiHeadHtml(o0) +
             '<button type="button" class="obraz__close" aria-label="Zamknij pełny ekran (Esc)" title="Zamknij pełny ekran (Esc / Backspace)">×</button></div>' +
           '<div class="obraz__frame obraz__frame--usg"><div class="obraz__full">' +
             '<img class="zoomable" src="' + img + '" alt="Obraz USG: ' + esc(plain(s.tytul)) + '">' +
@@ -408,11 +414,6 @@
     tO.hidden = tN.hidden = false;
     $("toggle-labels").hidden = bare;
     $("toggle-labels").setAttribute("aria-pressed", String(labelsOn));
-    // Oś: przycisk z podpowiedzią (tylko w zakładce Obraz)
-    var os = s.obraz && s.obraz.os;
-    $("hint-os").hidden = bare;
-    // "os" może być tekstem albo listą linii; brak treści = „W przygotowaniu”
-    $("hint-os-text").innerHTML = os ? "<p>" + [].concat(os).map(fmt).join("<br>") + "</p>" : TODO;
     $("hint-pw").hidden = bare;
     $("hint-badanie").hidden = bare;
     $("hint-pw-text").innerHTML =
@@ -624,6 +625,12 @@
       });
     });
     document.addEventListener("click", closeInfo);
+    // Oś w pasku USG (element powstaje przy każdym renderze – obsługa delegowana)
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".hint--os .hint__btn");
+      document.querySelectorAll(".hint--os.is-open").forEach(function (h) { if (!b || h !== b.parentNode) h.classList.remove("is-open"); });
+      if (b) { e.stopPropagation(); b.parentNode.classList.toggle("is-open"); }
+    }, true);
     // hover sterowany z JS (CSS :hover potrafi „zostać” po wjechaniu kursora na odtwarzacz w iframe)
     Array.prototype.forEach.call(document.querySelectorAll(".hint--info"), function (h) {
       h.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) { closeInfo(); h.classList.add("is-open"); } });
