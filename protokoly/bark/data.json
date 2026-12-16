@@ -638,10 +638,40 @@
           },
           {
             "nazwa": "Proksymalnie–Dystalnie",
-            "grafika": "img/01-proksymalnie-dystalnie.jpg?v=2",
+            "grafika": "img/02-klatka-06.jpg?v=1",
             "legenda": [],
             "etykiety": [],
-            "zestawy": []
+            "zestawy": [
+              {"grafika": "img/02-klatka-07.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-08.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-09.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-10.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-11.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-12.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-13.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-14.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-15.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-16.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-17.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-18.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-19.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-20.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-21.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-22.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-23.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-24.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-25.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-26.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-27.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-28.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-29.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-30.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-31.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-32.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-33.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-34.jpg?v=1", "legenda": [], "etykiety": []},
+              {"grafika": "img/02-klatka-35.jpg?v=1", "legenda": [], "etykiety": []}
+            ]
           }
         ]
       },
